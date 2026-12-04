@@ -1,20 +1,32 @@
-\contentsline {section}{\numberline {1}第一讲\hskip 1em\relax 偏微分方程的基本概念}{2}{section.1}%
-\contentsline {subsection}{\numberline {1.1}PDE 的定义与记号}{2}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}线性偏微分方程}{2}{subsection.1.2}%
-\contentsline {section}{\numberline {2}第二讲\hskip 1em\relax 传输方程}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}齐次方程与特征线法}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}初值问题与行波解}{3}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}变系数情形}{4}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}非齐次问题}{4}{subsection.2.4}%
-\contentsline {section}{\numberline {3}第三讲\hskip 1em\relax Laplace 方程与 Poisson 方程}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}方程与调和函数}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}物理背景与 Gauss-Green 公式}{6}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}基本解：球对称约化}{7}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Poisson 方程的解}{8}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}平均值公式}{11}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}调和函数的性质}{13}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Harnack 不等式}{17}{subsection.3.7}%
-\contentsline {subsection}{\numberline {3.8}Green 公式与 Green 函数}{17}{subsection.3.8}%
-\contentsline {subsection}{\numberline {3.9}半空间上的 Green 函数与 Poisson 公式}{19}{subsection.3.9}%
-\contentsline {subsection}{\numberline {3.10}半空间 Poisson 公式的证明}{20}{subsection.3.10}%
-\contentsline {subsection}{\numberline {3.11}球上的 Green 函数与 Poisson 公式}{22}{subsection.3.11}%
+\contentsline {section}{\numberline {1}第一讲\hskip 1em\relax 偏微分方程的基本概念}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}PDE 的定义与记号}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}线性偏微分方程}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}第二讲\hskip 1em\relax 传输方程}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}齐次方程与特征线法}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}初值问题与行波解}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}变系数情形}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}非齐次问题}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}第三讲\hskip 1em\relax Laplace 方程与 Poisson 方程}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}方程与调和函数}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}物理背景与 Gauss-Green 公式}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}基本解：球对称约化}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Poisson 方程的解}{9}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}平均值公式}{12}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}调和函数的性质}{14}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Harnack 不等式}{18}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.8}Green 公式与 Green 函数}{18}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}半空间上的 Green 函数与 Poisson 公式}{20}{subsection.3.9}%
+\contentsline {subsection}{\numberline {3.10}半空间 Poisson 公式的证明}{21}{subsection.3.10}%
+\contentsline {subsection}{\numberline {3.11}球上的 Green 函数与 Poisson 公式}{23}{subsection.3.11}%
+\contentsline {subsection}{\numberline {3.12}能量方法}{25}{subsection.3.12}%
+\contentsline {subsection}{\numberline {3.13}热传导方程的导出与基本解}{27}{subsection.3.13}%
+\contentsline {subsection}{\numberline {3.14}非齐次热方程与 Duhamel 原理}{27}{subsection.3.14}%
+\contentsline {subsection}{\numberline {3.15}抛物柱体、热球与平均值公式}{29}{subsection.3.15}%
+\contentsline {subsection}{\numberline {3.16}热方程的强极值原理}{30}{subsection.3.16}%
+\contentsline {subsection}{\numberline {3.17}无穷传播速率与有界域上的唯一性}{31}{subsection.3.17}%
+\contentsline {subsection}{\numberline {3.18}Cauchy 问题的最大值原理与唯一性}{32}{subsection.3.18}%
+\contentsline {subsection}{\numberline {3.19}能量方法与分离变量法}{33}{subsection.3.19}%
+\contentsline {section}{\numberline {4}第五讲\hskip 1em\relax 波动方程}{35}{section.4}%
+\contentsline {subsection}{\numberline {4.1}物理导出与 d'Alembert 公式}{35}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}半直线上的波动方程与奇延拓}{36}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Euler--Poisson--Darboux 方程与 Kirchhoff 公式}{37}{subsection.4.3}%

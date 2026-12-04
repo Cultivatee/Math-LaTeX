@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  16 OCT 2026 11:37
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  3 DEC 2026 12:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1649,6 +1649,98 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [9]
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 652.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 667.
+
+[10]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 706.
+
+[11]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 759.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 774.
+
+
+Overfull \hbox (3.6742pt too wide) in paragraph at lines 820--821
+ [][] 
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 787--822
+[][]  [] 
+ []
+
+[12]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 846.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 858.
+
+[13]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 869.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 890.
+
+[14]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 922.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 922.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 922.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 922.
+
+[15]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 1036.
+
+[16]
+Overfull \hbox (5.19156pt too wide) in paragraph at lines 1085--1086
+ [][] 
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1054--1087
+[][]  [] 
+ []
+
+
 Package caption Warning: Unused \captionsetup[table] on input line 121.
 See the caption package documentation for explanation.
 
@@ -1660,7 +1752,7 @@ See the caption package documentation for explanation.
 Package caption Warning: Unused \captionsetup[subfigure] on input line 129.
 See the caption package documentation for explanation.
 
-[10] (./数理统计笔记.aux)
+[17] (./数理统计笔记.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -1672,16 +1764,16 @@ Package rerunfilecheck Warning: File `数理统计笔记.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `数理统计笔记.out':
-(rerunfilecheck)             Before: 017EA5B3C007580003230C18E31F9A78;828
-(rerunfilecheck)             After:  376185DD7D2CC6FAD3E48BA7324D5766;1554.
+(rerunfilecheck)             Before: 5F918D392CD3EA9107C1517D14A09727;3256
+(rerunfilecheck)             After:  E0615186427A1CDA0ECE991CC0EAB100;3701.
  ) 
 Here is how much of TeX's memory you used:
- 33394 strings out of 468168
- 724431 string characters out of 5429579
- 1323389 words of memory out of 5000000
- 61515 multiletter control sequences out of 15000+600000
- 634484 words of font info for 107 fonts, out of 8000000 for 9000
+ 34123 strings out of 468168
+ 741126 string characters out of 5429579
+ 1325389 words of memory out of 5000000
+ 62228 multiletter control sequences out of 15000+600000
+ 642419 words of font info for 141 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,11n,111p,420b,769s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 数理统计笔记.pdf (10 pages).
+Output written on 数理统计笔记.pdf (17 pages).

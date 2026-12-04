@@ -127,1013 +127,1845 @@
 \captionsetup[subfigure]{
 	font={bf}
 }
+
 \begin{document}
-	\begin{center}
-		{\LARGE \textbf{零基础复变函数笔记}} \\[0.5cm]
-		{\large {\kaishu 石继楷 \quad 编写}} \\[0.3cm]
-		{\normalsize 2026年9月9日}
-	\end{center}
-	\tableofcontents
-	\newpage
-	\section{第一讲\quad 复数、复数列与复级数}
-	\subsection*{常用等式}
+\begin{center}
+	{\LARGE \textbf{零基础复变函数笔记}} \\[0.5cm]
+	{\large {\kaishu 石继楷 \quad 编写}} \\[0.3cm]
+	{\normalsize 2026年9月9日}
+\end{center}
+\tableofcontents
+\newpage
+\section{第一讲\quad 复数、复数列与复级数}
+\subsection*{常用等式}
+
+\begin{itemize}
+	\item $|z|^2 = z \cdot \overline{z}$
+	\item $z_1 \cdot \overline{z_2} + \overline{z_1} \cdot z_2 = 2\operatorname{Re}(z_1 \cdot \overline{z_2})$
+	\item $|z_1|^2 \cdot |z_2|^2 = |z_1 \cdot \overline{z_2}|^2$
+	\item 延伸展开式：$|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\operatorname{Re}(z_1 \cdot \overline{z_2})$
+\end{itemize}
+
+
+\subsection{辐角与三角表示}
+\begin{knowledge}{模与辐角}
 	
-	\begin{itemize}
-		\item $|z|^2 = z \cdot \overline{z}$
-		\item $z_1 \cdot \overline{z_2} + \overline{z_1} \cdot z_2 = 2\operatorname{Re}(z_1 \cdot \overline{z_2})$
-		\item $|z_1|^2 \cdot |z_2|^2 = |z_1 \cdot \overline{z_2}|^2$
-		\item 延伸展开式：$|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\operatorname{Re}(z_1 \cdot \overline{z_2})$
-	\end{itemize}
+	对$z=x+iy$，有$|z|^2=z\bar{z}=x^2+y^2$.
 	
+	当$z\neq0$时，以正实轴为始边、向量$\overrightarrow{Oz}$为终边的旋转角称为$z$的辐角，全体辐角构成集合
+	\[
+	\operatorname{Arg}z=\{\arg z+2k\pi:\ k\in Z\},
+	\]
+	其中$\arg z$称为辐角主值（本笔记约定$\arg z\in(-\pi,\pi]$）.
+	即：$\operatorname{Arg}z$是一个无穷集合，彼此相差$2k\pi$；主值$\arg z$是其中取定的一个值.
 	
-	\subsection{辐角与三角表示}
-	\begin{knowledge}{模与辐角}
-		
-		对$z=x+iy$，有$|z|^2=z\bar{z}=x^2+y^2$.
-		
-		当$z\neq0$时，以正实轴为始边、向量$\overrightarrow{Oz}$为终边的旋转角称为$z$的辐角，全体辐角构成集合
-		\[
-		\operatorname{Arg}z=\{\arg z+2k\pi:\ k\in Z\},
-		\]
-		其中$\arg z$称为辐角主值（本笔记约定$\arg z\in(-\pi,\pi]$）.
-		即：$\operatorname{Arg}z$是一个无穷集合，彼此相差$2k\pi$；主值$\arg z$是其中取定的一个值.
-		
-	\end{knowledge}
-	\category{求辐角}
-	\begin{question}
-		
-		求$\operatorname{Arg}(-1+i)$与$\operatorname{Arg}(-7-11i)$.
-		
-	\end{question}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		1$^\circ$ $-1+i$在第二象限，实部、虚部绝对值相等，故主值$\arg(-1+i)=\dfrac{3\pi}{4}$，
-		\[
-		\operatorname{Arg}(-1+i)=\left\{\dfrac{3\pi}{4}+2k\pi:\ k\in Z\right\}.
-		\]
-		2$^\circ$ $-7-11i$在第三象限. 如图，设$\overrightarrow{Oz}$与负虚半轴的夹角为$\theta$，则$\tan\theta=\dfrac{7}{11}$，故主值
-		\[
-		\arg(-7-11i)=-\dfrac{\pi}{2}-\arctan\dfrac{7}{11},
-		\]
-		\[
-		\operatorname{Arg}(-7-11i)=\left\{-\dfrac{\pi}{2}-\arctan\dfrac{7}{11}+2k\pi:\ k\in Z\right\}.
-		\]
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.5, baseline=(current bounding box.north)]
-			% 左：-1+i
-			\begin{scope}[shift={(-3.6,0)}]
-				\draw[->, gray!40] (-1.8,0) -- (1.8,0) node[right] {$x$};
-				\draw[->, gray!40] (0,-0.8) -- (0,1.8) node[above] {$y$};
-				\draw[thick, DarkRed] (0,0) -- (-1,1);
-				\draw[dashed, gray] (-1,1) -- (-1,0);
-				\draw[dashed, gray] (-1,1) -- (0,1);
-				\draw[gray] (0.45,0) arc (0:135:0.45);
-				\node[gray] at (70:0.85) {$\dfrac{3\pi}{4}$};
-				\fill (-1,1) circle (2pt) node[above left] {$-1+i$};
-			\end{scope}
-			% 右：-7-11i
-			\begin{scope}[shift={(2.2,0)}]
-				\draw[->, gray!40] (-2,0) -- (1,0) node[right] {$x$};
-				\draw[->, gray!40] (0,-2.8) -- (0,0.6) node[above] {$y$};
-				\coordinate (P) at (-1.4,-2.2);
-				\coordinate (Q) at (0,-2.2);
-				\draw[thick, DarkRed] (0,0) -- (P);
-				\draw[dashed, SkyBlue] (P) -- (Q);
-				\draw[gray] (-0.18,-2.2) -- (-0.18,-2.02) -- (0,-2.02);
-				\draw[gray] (237.5:0.55) arc (237.5:270:0.55);
-				\node[gray] at (253:0.95) {$\theta$};
-				\node[left, SkyBlue] at (0,-1.1) {$11$};
-				\node[below, SkyBlue] at (-0.7,-2.2) {$7$};
-				\fill (P) circle (2pt) node[below left] {$-7-11i$};
-				\node[below] at (-0.6,-2.85) {$\tan\theta=\dfrac{7}{11}$};
-			\end{scope}
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{三角表示}
-		
-		任一非零复数都可写成
-		\[
-		z=|z|(\cos\theta+i\sin\theta),
-		\]
-		其中$\theta\in\operatorname{Arg}z$为辐角. 三角表示把复数的两个几何量"模"与"辐角"分离出来，是研究乘法、乘方与开方的基础.
-		
-	\end{knowledge}
-	\subsection{复数乘法的几何解释}
-	\begin{knowledge}{模相乘、辐角相加}
-		
-		设$z_1=|z_1|(\cos\theta_1+i\sin\theta_1)$，$z_2=|z_2|(\cos\theta_2+i\sin\theta_2)$，则
-		\[
-		z_1z_2=|z_1||z_2|\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big).
-		\]
-		即：积的模等于模之积，积的辐角等于辐角之和.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{几何解释}
-			
-			乘$z_1$的运算：把$z_2$对应的向量逆时针旋转$\arg z_1$，再伸长$|z_1|$倍（如图）.
-			
-			特别地，乘$i$：$iz$由$z$逆时针旋转$\dfrac{\pi}{2}$得到.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-0.6,0) -- (2.6,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-0.5) -- (0,2.3) node[above] {$y$};
-			\coordinate (Z2) at (1.26,0.34);
-			\coordinate (Z1) at (0.96,1.15);
-			\coordinate (W) at (0.82,1.77);
-			\draw[thick, SkyBlue, ->] (0,0) -- (Z2);
-			\draw[thick, gray, dashed, ->] (0,0) -- (Z1);
-			\draw[thick, DarkRed, ->] (0,0) -- (W);
-			\draw[gray] (15:0.5) arc (15:65:0.5);
-			\node[gray] at (40:0.8) {$\arg z_1$};
-			\node[SkyBlue, right] at (Z2) {$z_2$};
-			\node[gray, right] at (Z1) {$z_1$};
-			\node[DarkRed, above] at (W) {$z_1z_2$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsection{复数列}
-	\begin{knowledge}{收敛的定义}
-		
-		设$z_n\in C$（$n\in N$），$\alpha\in C$. 若$\forall\varepsilon>0$，$\exists N\in N$，当$n>N$时恒有$|z_n-\alpha|<\varepsilon$，
-		则称数列$\{z_n\}$收敛于$\alpha$，记$\lim\limits_{n\to\infty}z_n=\alpha$.
-		
-		几何意义：无论邻域$D(\alpha,\varepsilon)$多小，落在其外的$z_n$至多只有有限个.
-		
-	\end{knowledge}
-	\begin{knowledge}{化为实数列}
-		
-		设$z_n=x_n+iy_n$，$\alpha=a+ib$，则
-		\[
-		\lim_{n\to\infty}z_n=\alpha \iff \lim_{n\to\infty}x_n=a \text{ 且 } \lim_{n\to\infty}y_n=b.
-		\]
-		即：复数列收敛等价于实部、虚部两个实数列同时收敛.
-		
-	\end{knowledge}
-	\begin{knowledge}{Cauchy列与完备性}
-		
-		Def：若$\forall\varepsilon>0$，$\exists N\in N$，当$n,m>N$时恒有$|z_n-z_m|<\varepsilon$，则称$\{z_n\}$为Cauchy列.
-		
-		Thm：设$z_n=x_n+iy_n$，则$\{z_n\}$是Cauchy列$\iff$ $\{x_n\},\{y_n\}$均为Cauchy列.
-		
-		Thm（Cauchy收敛准则）：若$\{z_n\}$是Cauchy列，则$\{z_n\}$收敛. 即复数域$C$是完备的.
-		
-	\end{knowledge}
-	\subsection{复级数}
-	\begin{knowledge}{级数收敛的定义}
-		
-		设$\alpha_n\in C$，称$\sum\limits_{n=0}^{\infty}\alpha_n=\alpha_0+\alpha_1+\cdots+\alpha_n+\cdots$为复级数，其部分和为$S_n=\sum\limits_{k=0}^{n}\alpha_k$.
-		
-		若$\lim\limits_{n\to\infty}S_n=S$，则称该级数收敛于$S$，记$\sum\limits_{n=0}^{\infty}\alpha_n=S$.
-		
-	\end{knowledge}
-	\begin{knowledge}{两个基本定理}
-		
-		Thm 1：设$\alpha_n=a_n+ib_n$，$S=a+ib$，则
-		\[
-		\sum_{n=0}^{\infty}\alpha_n=S \iff \sum_{n=0}^{\infty}a_n=a \text{ 且 } \sum_{n=0}^{\infty}b_n=b.
-		\]
-		
-		Thm 2（Cauchy准则）：级数$\sum\alpha_n$收敛$\iff$ $\forall\varepsilon>0$，$\exists N(\varepsilon)$，当$n>N$、$p\in N_+$时恒有
-		\[
-		|\alpha_{n+1}+\alpha_{n+2}+\cdots+\alpha_{n+p}|<\varepsilon.
-		\]
-		
-		注：由Cauchy准则立得级数收敛的必要条件$\alpha_n\to0$（$n\to\infty$）.
-		
-	\end{knowledge}
-	\subsection{复指数函数、Euler公式与De Moivre定理}
-	\begin{knowledge}{级数定义}
-		
-		\[
-		e^z=\sum_{n=0}^{\infty}\dfrac{z^n}{n!},\quad
-		\sin z=\sum_{n=0}^{\infty}\dfrac{(-1)^n z^{2n+1}}{(2n+1)!},\quad
-		\cos z=\sum_{n=0}^{\infty}\dfrac{(-1)^n z^{2n}}{(2n)!}.
-		\]
-		上述三个级数对一切$z\in C$都收敛.
-		
-	\end{knowledge}
-	\begin{knowledge}{Euler定理与De Moivre定理}
-		
-		Euler Thm：$e^{iz}=\cos z+i\sin z$；特别地，对实数$\theta$有$e^{i\theta}=\cos\theta+i\sin\theta$.
-		于是三角表示可写成指数形式$z=|z|e^{i\theta}$.
-		
-		De Moivre Thm：$(\cos\theta+i\sin\theta)^m=\cos m\theta+i\sin m\theta$（$m\in Z$）.
-		
-	\end{knowledge}
-	\category{复数开方}
-	\begin{question}
-		
-		求$-8$的全部立方根，即计算$(-8)^{\frac{1}{3}}$.
-		
-	\end{question}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		化指数形式：$-8=8(\cos\pi+i\sin\pi)=8e^{i\pi}$.
-		\[
-		(-8)^{\frac{1}{3}}=\left(8e^{i\pi}\right)^{\frac{1}{3}}=2\,e^{i\frac{\pi+2k\pi}{3}},\quad k=0,1,2.
-		\]
-		辐角依次取$\dfrac{\pi}{3},\ \dfrac{3\pi}{3}=\pi,\ \dfrac{5\pi}{3}$（若再取$k=3$，得$\dfrac{7\pi}{3}=\dfrac{\pi}{3}+2\pi$，与$k=0$重复）.
-		即三个根为
-		\[
-		w_0=1+\sqrt{3}\,i,\quad w_1=-2,\quad w_2=1-\sqrt{3}\,i.
-		\]
-		几何上它们落在以原点为心、半径$2$的圆上，相邻两根辐角相差$\dfrac{2\pi}{3}$，恰构成正三角形.
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-2.6,0) -- (2.6,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-2.4) -- (0,2.4) node[above] {$y$};
-			\draw[thick, gray] (0,0) circle (2);
-			\coordinate (W0) at (1,1.732);
-			\coordinate (W1) at (-2,0);
-			\coordinate (W2) at (1,-1.732);
-			\draw[dashed, SkyBlue] (W0) -- (W1) -- (W2) -- cycle;
-			\draw[dashed, gray] (0,0) -- (W0);
-			\draw[dashed, gray] (0,0) -- (W2);
-			\fill (W0) circle (2pt) node[above right] {$w_0$};
-			\fill (W1) circle (2pt) node[left] {$w_1$};
-			\fill (W2) circle (2pt) node[below right] {$w_2$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\section{第二讲\quad 复平面的拓扑与紧性}
-	\subsection{邻域、内点、直径与距离}
-	\begin{knowledge}{邻域与去心邻域}
-		
-		邻域：$D(a,r)=\{z:\ |z-a|<r\}$，即以$a$为心、$r$为半径的开圆盘.
-		
-		去心邻域：$D^{\circ}(a,r)=D(a,r)\setminus\{a\}=\{z:\ 0<|z-a|<r\}$.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{内点与开集}
-			
-			设$E\subset C$，$a\in C$. 若$\exists r>0$，使$D(a,r)\subset E$，则称$a$为$E$的内点.
-			
-			若$E$的每一点都是内点，则称$E$为开集.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.65, baseline=(current bounding box.north)]
-			\begin{scope}[shift={(-2.2,0)}]
-				\fill[LightBlue] (0,0) circle (1.3);
-				\draw[thick, SkyBlue] (0,0) circle (1.3);
-				\draw[gray] (0,0) -- (1.3,0) node[midway, above] {$r$};
-				\fill (0,0) circle (2pt) node[below left] {$a$};
-				\node[below] at (0,-1.7) {$D(a,r)$};
-			\end{scope}
-			\begin{scope}[shift={(2.2,0)}]
-				\fill[LightBlue] (0,0) circle (1.3);
-				\fill[white] (0,0) circle (0.18);
-				\draw[thick, SkyBlue] (0,0) circle (1.3);
-				\draw[thick, SkyBlue] (0,0) circle (0.18);
-				\fill (0,0) circle (2pt) node[below left] {$a$};
-				\node[below] at (0,-1.7) {$D^{\circ}(a,r)$};
-			\end{scope}
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{直径与距离}
-		
-		直径：$\operatorname{diam}E=\sup\{|z_1-z_2|:\ z_1,z_2\in E\}$.
-		
-		距离：$d(E,F)=\inf\{|z_1-z_2|:\ z_1\in E,\ z_2\in F\}$.
-		
-		补充：$E$有界$\iff$ $\operatorname{diam}E<+\infty$.
-		
-	\end{knowledge}
-	\subsection{Cantor定理}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{Cantor Thm}
-			
-			设$F_n\subset C$（$n=0,1,2,\cdots$）为一列闭集，满足
-			\[
-			F_0\supset F_1\supset F_2\supset\cdots,\quad \lim_{n\to\infty}\operatorname{diam}F_n=0.
-			\]
-			则$\bigcap\limits_{n=0}^{\infty}F_n$是单点集，即存在唯一的$z_0$属于一切$F_n$.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\draw[thick] (0,0) circle (1.7);
-			\draw[thick] (0.15,0.1) circle (1.15);
-			\draw[thick] (0.25,0.15) circle (0.72);
-			\draw[thick] (0.3,0.18) circle (0.4);
-			\fill (0.32,0.19) circle (2pt) node[right] {$z_0$};
-			\node at (-1.15,1.3) {$F_0$};
-			\node at (-0.55,0.9) {$F_1$};
-			\node at (-0.1,0.6) {$F_2$};
-			\node at (0.12,0.42) {$\cdots$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsection{紧性}
-	\begin{knowledge}{开覆盖与紧集}
-		
-		Def 开覆盖：设$E\subset C$，$\mathscr{F}$为开集族. 若$E$的每一点至少属于$\mathscr{F}$中某个开集，则称$\mathscr{F}$为$E$的一个开覆盖.
-		
-		有限覆盖性质：从$E$的任一开覆盖中，总可选出有限个开集$G_1,\cdots,G_n$，使$E\subset\bigcup\limits_{k=1}^{n}G_k$.
-		
-		Def 紧集：具有有限覆盖性质的集$E$称为紧集.
-		
-	\end{knowledge}
-	\begin{knowledge}{Heine-Borel Thm}
-		
-		设$E\subset C$，则$E$有界且闭$\iff$ $E$紧.
-		
-		（该定理表明在复平面上"有界闭集"与"紧集"等价，是判断紧性的核心准则.）
-		
-	\end{knowledge}
-	\begin{knowledge}{Bolzano-Weierstrass Thm}
-		
-		凡有界无穷集至少有一个极限点（聚点）；
-		
-		任意有界序列至少有一个收敛的子序列.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{Thm 1.2.5}
-			
-			设$E$紧、$F$闭，且$E\cap F=\varnothing$，则$\exists a\in E$，$b\in F$，使
-			\[
-			d(E,F)=|a-b|>0.
-			\]
-			即：不相交的紧集与闭集之间的距离可由某一对点达到，且必为正数.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\fill[LightGreen] (-1.3,0.2) circle (0.9 and 0.7);
-			\draw[thick, DarkGreen] (-1.3,0.2) circle (0.9 and 0.7);
-			\fill[LightPink] (1.5,-0.3) circle (0.8 and 0.6);
-			\draw[thick, DarkRed] (1.5,-0.3) circle (0.8 and 0.6);
-			\coordinate (A) at (-0.45,0.05);
-			\coordinate (B) at (0.72,-0.18);
-			\draw[thick, SkyBlue] (A) -- (B);
-			\fill (A) circle (2pt) node[above left] {$a$};
-			\fill (B) circle (2pt) node[below right] {$b$};
-			\node[SkyBlue] at (0.15,0.55) {$d(E,F)=|a-b|$};
-			\node[DarkGreen] at (-1.3,0.2) {$E$};
-			\node[DarkRed] at (1.5,-0.3) {$F$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsection{复球面与扩充复平面}
-	\subsubsection{直线与圆周的复方程}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{直线的复方程}
-			
-			过两点$z_1,z_2$的直线$L$的参数式为
-			\[
-			z=z_1+t(z_2-z_1)\quad(t\in R).
-			\]
-			由于乘$i$相当于逆时针旋转$90^\circ$，故$i(z_2-z_1)\perp(z_2-z_1)$，
-			\[
-			z\in L \iff \operatorname{Re}\left[i(z_2-z_1)\cdot\overline{(z-z_1)}\right]=0.
-			\]
-			利用$\operatorname{Re}w=\dfrac{w+\bar w}{2}$，上式可写成共轭对称形式
-			\[
-			\left[i(z_2-z_1)\cdot\overline{z-z_1}\right]+\overline{\left[i(z_2-z_1)\cdot\overline{z-z_1}\right]}=0.
-			\]
-			展开整理即得直线的一般复方程$\bar B z+B\bar z+C=0$（$B\in C$，$B\neq0$，$C\in R$）.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-0.5,0) -- (3.5,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-0.8) -- (0,3.2) node[above] {$y$};
-			\coordinate (Z1) at (1.6,2.4);
-			\coordinate (Z2) at (2.6,-0.2);
-			\coordinate (Z) at (2.1,1.1);
-			\draw[thick] (1.3,3.18) -- (2.8,-0.72);
-			\draw[thick, DarkRed, ->] (0,0) -- (Z1);
-			\draw[thick, DarkRed, ->] (0,0) -- (Z);
-			\draw[thick, DarkRed, ->] (0,0) -- (Z2);
-			\fill (Z1) circle (2pt) node[above right] {$z_1$};
-			\fill (Z) circle (2pt) node[right] {$z$};
-			\fill (Z2) circle (2pt) node[below right] {$z_2$};
-			\node[right] at (2.65,1.7) {$L$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{圆周的复方程}
-			
-			圆周$\partial D(z_0,R)$，圆心$z_0=a+ib$，其参数方程为
-			\[
-			z-(a+ib)=Re^{i\theta}\quad(0\le\theta\le2\pi).
-			\]
-			由$|z-z_0|^2=R^2$，即$(z-z_0)\overline{(z-z_0)}=R^2$，展开得
-			\[
-			z\bar z-\bar z_0 z-z_0\bar z+|z_0|^2-R^2=0.
-			\]
-			故圆周可表为统一形式
-			\[
-			Az\bar z+\bar B z+B\bar z+C=0\quad(A,C\in R,\ B\in C,\ A\neq0),
-			\]
-			其中以$-\dfrac{B}{A}$为圆心，$R=\dfrac{\sqrt{|B|^2-AC}}{|A|}$为半径（需$|B|^2-AC>0$）.
-			反之，当$A=0$、$B\neq0$时该形式表示直线：直线与圆周共用同一复方程.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-2.2,0) -- (2.2,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-2.2) -- (0,2.2) node[above] {$y$};
-			\draw[thick] (0,0) circle (1.6);
-			\coordinate (Z0) at (0,0);
-			\coordinate (Z) at (1.13,1.13);
-			\draw[thick, DarkRed, ->] (Z0) -- (Z);
-			\fill (Z0) circle (2pt) node[below left] {$z_0$};
-			\fill (Z) circle (2pt) node[above right] {$z$};
-			\node[gray] at (1.55,-1.55) {$\partial D(z_0,R)$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsubsection{Riemann球面与球极投影}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{Riemann球面}
-			
-			取单位球面$S=\{(x,y,u)\in R^3:\ x^2+y^2+u^2=1\}$，北极$N(0,0,1)$；把复平面取为赤道面$u=0$，即$z=x+iy\leftrightarrow(x,y,0)$.
-			
-			对$z(x,y,0)$，连$Nz$交球面于另一点$P(x',y',u')$，于是$C$与$S\setminus\{N\}$之间建立一个双射；再定义无穷远点$z=\infty$，记$C_\infty=C\cup\{\infty\}$，并规定$\infty\leftrightarrow N$，即得双射$f:C_\infty\to S$（球极投影）.
-			
-			投影公式：
-			\[
-			x'=\dfrac{z+\bar z}{|z|^2+1},\quad
-			y'=\dfrac{z-\bar z}{i(|z|^2+1)},\quad
-			u'=\dfrac{|z|^2-1}{|z|^2+1};
-			\]
-			即
-			\[
-			x'+iy'=\dfrac{2z}{1+|z|^2},\quad 1-u'=\dfrac{2}{1+|z|^2};
-			\]
-			逆变换为
-			\[
-			z=\dfrac{x'+iy'}{1-u'}.
-			\]
-			（推导用到$x^2+y^2=|z|^2=z\bar z$，$2x=z+\bar z$，$2y=\dfrac{z-\bar z}{i}$.)
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
-			\draw[thick] (0,0) circle (1.5);
-			\draw[->, gray!40] (-2.4,0) -- (2.6,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-1.9) -- (0,2.1) node[above] {$u$};
-			\coordinate (N) at (0,1.5);
-			\coordinate (Z) at (2.2,0);
-			\coordinate (P) at (1.396,0.548);
-			\draw[dashed, DarkRed] (N) -- (Z);
-			\fill (N) circle (2pt) node[above left] {$N$};
-			\fill (P) circle (2pt) node[above right] {$P(x',y',u')$};
-			\fill (Z) circle (2pt) node[below right] {$z(x,y,0)$};
-			\fill (0,0) circle (1.5pt) node[below left] {$O$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{球面圆周方程}
-		
-		球面上的圆周是$S$与平面的交线：
-		\[
-		\begin{cases}
-			x'^2+y'^2+u'^2=1,\\
-			a_1x'+a_2y'+a_3u'=a,
-		\end{cases}
-		\quad a_1^2+a_2^2+a_3^2=1,\ |a|<1.
-		\]
-		将投影公式代入平面方程，整理得
-		\[
-		Az\bar z+\bar B z+B\bar z+C=0,
-		\]
-		其中$A=a_3-a$，$B=a_1+ia_2$，$C=-(a_3+a)$（$A,C$为实，$B$为复）.
-		
-		1$^\circ$ 当$|B|^2-AC>0$且$A\neq0$时：为$C$上一个圆周；
-		
-		2$^\circ$ 若$S$上圆周过北极，则$a_3=a$，$A=0$，球极投影为$C$上一直线（半径为$\infty$的"圆周"）：
-		\[
-		(a_1+ia_2)\bar z+\overline{(a_1+ia_2)}z-2a=0;
-		\]
-		
-		3$^\circ$ $a=0$（最大圆周，即大圆）$\iff A+C=-2a=0$.
-		
-		结论：球极投影下，球面上的圆周与扩充复平面上的圆周或直线一一对应.
-		
-	\end{knowledge}
-	\subsubsection{球面距离}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{球面距离（弦距）}
-			
-			设$z_1,z_2\in C_\infty$分别对应$P_1(x_1',y_1',u_1')$，$P_2(x_2',y_2',u_2')\in S$，定义球面距离
-			\[
-			d_S(z_1,z_2)=\sqrt{(x_1'-x_2')^2+(y_1'-y_2')^2+(u_1'-u_2')^2}.
-			\]
-			代入投影公式化简得
-			\[
-			d_S(z_1,z_2)=\dfrac{2|z_1-z_2|}{\sqrt{(|z_1|^2+1)(|z_2|^2+1)}};
-			\]
-			特别地，
-			\[
-			d_S(z,\infty)=\sqrt{x'^2+y'^2+(u'-1)^2}=\dfrac{2}{\sqrt{|z|^2+1}}.
-			\]
-			注：$d_S(z_n,\infty)\to0 \iff |z_n|\to\infty$，即$z_n\to\infty$可用球面距离刻画；$d_S$使$C_\infty$成为紧度量空间.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
-			\draw[thick] (0,0) circle (1.5);
-			\draw[->, gray!40] (-2.4,0) -- (2.6,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-1.9) -- (0,2.1) node[above] {$u$};
-			\coordinate (N) at (0,1.5);
-			\coordinate (Z1) at (1.2,0);
-			\coordinate (Z2) at (2.4,0);
-			\coordinate (P1) at (1.463,-0.329);
-			\coordinate (P2) at (1.348,0.657);
-			\draw[dashed, gray] (N) -- (Z1);
-			\draw[dashed, gray] (N) -- (Z2);
-			\draw[thick, SkyBlue] (P1) -- (P2);
-			\fill (N) circle (2pt) node[above left] {$N$};
-			\fill (P1) circle (2pt) node[below right] {$P_1$};
-			\fill (P2) circle (2pt) node[above right] {$P_2$};
-			\fill (Z1) circle (2pt) node[above left] {$z_1$};
-			\fill (Z2) circle (2pt) node[above right] {$z_2$};
-			\node[SkyBlue] at (2.0,-0.55) {$d_S(z_1,z_2)$};
-		\end{tikzpicture}
-		
-	\end{minipage}
+\end{knowledge}
+\category{求辐角}
+\begin{question}
 	
-	\subsubsection{紧集上的连续函数、区域与单连通}
-	\begin{knowledge}{紧集上连续函数的两个定理}
+	求$\operatorname{Arg}(-1+i)$与$\operatorname{Arg}(-7-11i)$.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	1$^\circ$ $-1+i$在第二象限，实部、虚部绝对值相等，故主值$\arg(-1+i)=\dfrac{3\pi}{4}$，
+	\[
+	\operatorname{Arg}(-1+i)=\left\{\dfrac{3\pi}{4}+2k\pi:\ k\in Z\right\}.
+	\]
+	2$^\circ$ $-7-11i$在第三象限. 如图，设$\overrightarrow{Oz}$与负虚半轴的夹角为$\theta$，则$\tan\theta=\dfrac{7}{11}$，故主值
+	\[
+	\arg(-7-11i)=-\dfrac{\pi}{2}-\arctan\dfrac{7}{11},
+	\]
+	\[
+	\operatorname{Arg}(-7-11i)=\left\{-\dfrac{\pi}{2}-\arctan\dfrac{7}{11}+2k\pi:\ k\in Z\right\}.
+	\]
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.5, baseline=(current bounding box.north)]
+		% 左：-1+i
+		\begin{scope}[shift={(-3.6,0)}]
+			\draw[->, gray!40] (-1.8,0) -- (1.8,0) node[right] {$x$};
+			\draw[->, gray!40] (0,-0.8) -- (0,1.8) node[above] {$y$};
+			\draw[thick, DarkRed] (0,0) -- (-1,1);
+			\draw[dashed, gray] (-1,1) -- (-1,0);
+			\draw[dashed, gray] (-1,1) -- (0,1);
+			\draw[gray] (0.45,0) arc (0:135:0.45);
+			\node[gray] at (70:0.85) {$\dfrac{3\pi}{4}$};
+			\fill (-1,1) circle (2pt) node[above left] {$-1+i$};
+		\end{scope}
+		% 右：-7-11i
+		\begin{scope}[shift={(2.2,0)}]
+			\draw[->, gray!40] (-2,0) -- (1,0) node[right] {$x$};
+			\draw[->, gray!40] (0,-2.8) -- (0,0.6) node[above] {$y$};
+			\coordinate (P) at (-1.4,-2.2);
+			\coordinate (Q) at (0,-2.2);
+			\draw[thick, DarkRed] (0,0) -- (P);
+			\draw[dashed, SkyBlue] (P) -- (Q);
+			\draw[gray] (-0.18,-2.2) -- (-0.18,-2.02) -- (0,-2.02);
+			\draw[gray] (237.5:0.55) arc (237.5:270:0.55);
+			\node[gray] at (253:0.95) {$\theta$};
+			\node[left, SkyBlue] at (0,-1.1) {$11$};
+			\node[below, SkyBlue] at (-0.7,-2.2) {$7$};
+			\fill (P) circle (2pt) node[below left] {$-7-11i$};
+			\node[below] at (-0.6,-2.85) {$\tan\theta=\dfrac{7}{11}$};
+		\end{scope}
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{三角表示}
+	
+	任一非零复数都可写成
+	\[
+	z=|z|(\cos\theta+i\sin\theta),
+	\]
+	其中$\theta\in\operatorname{Arg}z$为辐角. 三角表示把复数的两个几何量"模"与"辐角"分离出来，是研究乘法、乘方与开方的基础.
+	
+\end{knowledge}
+\subsection{复数乘法的几何解释}
+\begin{knowledge}{模相乘、辐角相加}
+	
+	设$z_1=|z_1|(\cos\theta_1+i\sin\theta_1)$，$z_2=|z_2|(\cos\theta_2+i\sin\theta_2)$，则
+	\[
+	z_1z_2=|z_1||z_2|\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big).
+	\]
+	即：积的模等于模之积，积的辐角等于辐角之和.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{几何解释}
 		
-		Thm 1.4.9：设$f(z)$在紧集$E\subset C$上连续，则$f(z)$在$E$上有界.
+		乘$z_1$的运算：把$z_2$对应的向量逆时针旋转$\arg z_1$，再伸长$|z_1|$倍（如图）.
 		
-		Thm 1.4.10：设$f(z)$在紧集$E\subset C$上连续，则$|f(z)|$在$E$上能取到最大值、最小值.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{区域与单连通}
-			
-			Def 区域：非空连通开集称为区域.
-			
-			Def 单连通：设$\Omega$为区域，若$C_\infty\setminus\Omega$连通，则称$\Omega$为单连通区域（直观上即"没有洞"的区域）.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
-			\begin{scope}[shift={(-2,0)}]
-				\fill[LightBlue] (0,0) circle (1.2);
-				\draw[thick, SkyBlue] (0,0) circle (1.2);
-				\node[below] at (0,-1.55) {单连通};
-			\end{scope}
-			\begin{scope}[shift={(2,0)}]
-				\fill[LightBlue] (0,0) circle (1.2);
-				\fill[white] (0,0) circle (0.45);
-				\draw[thick, SkyBlue] (0,0) circle (1.2);
-				\draw[thick, SkyBlue] (0,0) circle (0.45);
-				\node[below] at (0,-1.55) {非单连通（有洞）};
-			\end{scope}
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\section{第三讲\quad 复变函数的微分和积分}
-	\subsection{实可微与Cauchy-Riemann条件}
-	\begin{knowledge}{实可微}
-		
-		Def：设$f$在$a$的邻域内有定义，$z=x+iy$. 若存在实常数$A,B$，使
-		\[
-		\lim_{z\to0}\frac{f(a+z)-f(a)-(Ax+By)}{|z|}=0,
-		\]
-		则称$f$在$a$处实可微.
-		
-		Thm：若$f(z)=u(x,y)+iv(x,y)$，则$f$在$a$处实可微$\iff$ $u,v$在$a$处（实）可微.
-		
-	\end{knowledge}
-	\begin{knowledge}{Wirtinger导数}
-		
-		\[
-		\frac{\partial f}{\partial z}=\frac{1}{2}\left(\frac{\partial f}{\partial x}-i\frac{\partial f}{\partial y}\right),\qquad
-		\frac{\partial f}{\partial \bar z}=\frac{1}{2}\left(\frac{\partial f}{\partial x}+i\frac{\partial f}{\partial y}\right).
-		\]
-		例：$f(z)=z=x+iy$：$\dfrac{\partial f}{\partial z}=\dfrac{1}{2}(1-i^2)=1$；$\dfrac{\partial f}{\partial \bar z}=\dfrac{1}{2}(1+i^2)=0$.
-		
-		关键：$\dfrac{\partial f}{\partial \bar z}=0$才可导、解析.
-		
-	\end{knowledge}
-	\begin{knowledge}{可微性与解析性的判断}
-		
-		设$f(z)=u(x,y)+iv(x,y)$.
-		
-		1$^\circ$ 可微性（Cauchy-Riemann条件）：
-		\[
-		u_x=v_y,\qquad u_y=-v_x.
-		\]
-		
-		2$^\circ$ 若C-R方程成立，且$f$在$a$的某邻域内处处可微（$u_x,u_y,v_x,v_y$在邻域内连续即足够），则$f$在$a$处解析.
-		
-	\end{knowledge}
-	\subsection{复积分的定义与路径依赖例题}
-	\begin{knowledge}{积分的定义}
-		
-		设$f(z)=u(x,y)+iv(x,y)$，定义
-		\[
-		\int_C f(z)\,dz=\int_C u\,dx-v\,dy+i\int_C u\,dy+v\,dx.
-		\]
+		特别地，乘$i$：$iz$由$z$逆时针旋转$\dfrac{\pi}{2}$得到.
 		
 	\end{knowledge}
-	\category{积分的路径依赖}
-	\begin{question}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.6,0) -- (2.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.5) -- (0,2.3) node[above] {$y$};
+		\coordinate (Z2) at (1.26,0.34);
+		\coordinate (Z1) at (0.96,1.15);
+		\coordinate (W) at (0.82,1.77);
+		\draw[thick, SkyBlue, ->] (0,0) -- (Z2);
+		\draw[thick, gray, dashed, ->] (0,0) -- (Z1);
+		\draw[thick, DarkRed, ->] (0,0) -- (W);
+		\draw[gray] (15:0.5) arc (15:65:0.5);
+		\node[gray] at (40:0.8) {$\arg z_1$};
+		\node[SkyBlue, right] at (Z2) {$z_2$};
+		\node[gray, right] at (Z1) {$z_1$};
+		\node[DarkRed, above] at (W) {$z_1z_2$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{复数列}
+\begin{knowledge}{收敛的定义}
+	
+	设$z_n\in C$（$n\in N$），$\alpha\in C$. 若$\forall\varepsilon>0$，$\exists N\in N$，当$n>N$时恒有$|z_n-\alpha|<\varepsilon$，
+	则称数列$\{z_n\}$收敛于$\alpha$，记$\lim\limits_{n\to\infty}z_n=\alpha$.
+	
+	几何意义：无论邻域$D(\alpha,\varepsilon)$多小，落在其外的$z_n$至多只有有限个.
+	
+\end{knowledge}
+\begin{knowledge}{化为实数列}
+	
+	设$z_n=x_n+iy_n$，$\alpha=a+ib$，则
+	\[
+	\lim_{n\to\infty}z_n=\alpha \iff \lim_{n\to\infty}x_n=a \text{ 且 } \lim_{n\to\infty}y_n=b.
+	\]
+	即：复数列收敛等价于实部、虚部两个实数列同时收敛.
+	
+\end{knowledge}
+\begin{knowledge}{Cauchy列与完备性}
+	
+	Def：若$\forall\varepsilon>0$，$\exists N\in N$，当$n,m>N$时恒有$|z_n-z_m|<\varepsilon$，则称$\{z_n\}$为Cauchy列.
+	
+	Thm：设$z_n=x_n+iy_n$，则$\{z_n\}$是Cauchy列$\iff$ $\{x_n\},\{y_n\}$均为Cauchy列.
+	
+	Thm（Cauchy收敛准则）：若$\{z_n\}$是Cauchy列，则$\{z_n\}$收敛. 即复数域$C$是完备的.
+	
+\end{knowledge}
+\subsection{复级数}
+\begin{knowledge}{级数收敛的定义}
+	
+	设$\alpha_n\in C$，称$\sum\limits_{n=0}^{\infty}\alpha_n=\alpha_0+\alpha_1+\cdots+\alpha_n+\cdots$为复级数，其部分和为$S_n=\sum\limits_{k=0}^{n}\alpha_k$.
+	
+	若$\lim\limits_{n\to\infty}S_n=S$，则称该级数收敛于$S$，记$\sum\limits_{n=0}^{\infty}\alpha_n=S$.
+	
+\end{knowledge}
+\begin{knowledge}{两个基本定理}
+	
+	Thm 1：设$\alpha_n=a_n+ib_n$，$S=a+ib$，则
+	\[
+	\sum_{n=0}^{\infty}\alpha_n=S \iff \sum_{n=0}^{\infty}a_n=a \text{ 且 } \sum_{n=0}^{\infty}b_n=b.
+	\]
+	
+	Thm 2（Cauchy准则）：级数$\sum\alpha_n$收敛$\iff$ $\forall\varepsilon>0$，$\exists N(\varepsilon)$，当$n>N$、$p\in N_+$时恒有
+	\[
+	|\alpha_{n+1}+\alpha_{n+2}+\cdots+\alpha_{n+p}|<\varepsilon.
+	\]
+	
+	注：由Cauchy准则立得级数收敛的必要条件$\alpha_n\to0$（$n\to\infty$）.
+	
+\end{knowledge}
+\subsection{复指数函数、Euler公式与De Moivre定理}
+\begin{knowledge}{级数定义}
+	
+	\[
+	e^z=\sum_{n=0}^{\infty}\dfrac{z^n}{n!},\quad
+	\sin z=\sum_{n=0}^{\infty}\dfrac{(-1)^n z^{2n+1}}{(2n+1)!},\quad
+	\cos z=\sum_{n=0}^{\infty}\dfrac{(-1)^n z^{2n}}{(2n)!}.
+	\]
+	上述三个级数对一切$z\in C$都收敛.
+	
+\end{knowledge}
+\begin{knowledge}{Euler定理与De Moivre定理}
+	
+	Euler Thm：$e^{iz}=\cos z+i\sin z$；特别地，对实数$\theta$有$e^{i\theta}=\cos\theta+i\sin\theta$.
+	于是三角表示可写成指数形式$z=|z|e^{i\theta}$.
+	
+	De Moivre Thm：$(\cos\theta+i\sin\theta)^m=\cos m\theta+i\sin m\theta$（$m\in Z$）.
+	
+\end{knowledge}
+\category{复数开方}
+\begin{question}
+	
+	求$-8$的全部立方根，即计算$(-8)^{\frac{1}{3}}$.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	化指数形式：$-8=8(\cos\pi+i\sin\pi)=8e^{i\pi}$.
+	\[
+	(-8)^{\frac{1}{3}}=\left(8e^{i\pi}\right)^{\frac{1}{3}}=2\,e^{i\frac{\pi+2k\pi}{3}},\quad k=0,1,2.
+	\]
+	辐角依次取$\dfrac{\pi}{3},\ \dfrac{3\pi}{3}=\pi,\ \dfrac{5\pi}{3}$（若再取$k=3$，得$\dfrac{7\pi}{3}=\dfrac{\pi}{3}+2\pi$，与$k=0$重复）.
+	即三个根为
+	\[
+	w_0=1+\sqrt{3}\,i,\quad w_1=-2,\quad w_2=1-\sqrt{3}\,i.
+	\]
+	几何上它们落在以原点为心、半径$2$的圆上，相邻两根辐角相差$\dfrac{2\pi}{3}$，恰构成正三角形.
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-2.6,0) -- (2.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-2.4) -- (0,2.4) node[above] {$y$};
+		\draw[thick, gray] (0,0) circle (2);
+		\coordinate (W0) at (1,1.732);
+		\coordinate (W1) at (-2,0);
+		\coordinate (W2) at (1,-1.732);
+		\draw[dashed, SkyBlue] (W0) -- (W1) -- (W2) -- cycle;
+		\draw[dashed, gray] (0,0) -- (W0);
+		\draw[dashed, gray] (0,0) -- (W2);
+		\fill (W0) circle (2pt) node[above right] {$w_0$};
+		\fill (W1) circle (2pt) node[left] {$w_1$};
+		\fill (W2) circle (2pt) node[below right] {$w_2$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\section{第二讲\quad 复平面的拓扑与紧性}
+\subsection{邻域、内点、直径与距离}
+\begin{knowledge}{邻域与去心邻域}
+	
+	邻域：$D(a,r)=\{z:\ |z-a|<r\}$，即以$a$为心、$r$为半径的开圆盘.
+	
+	去心邻域：$D^{\circ}(a,r)=D(a,r)\setminus\{a\}=\{z:\ 0<|z-a|<r\}$.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{内点与开集}
 		
-		计算$\displaystyle\int_C \bar z\, z^2\,dz$，$C$从$0$到$1+i$：(1)沿直线$z=(1+i)t$；(2)沿折线$z=t$（$0\le t\le1$）再$z=1+it$（$0\le t\le1$）.
+		设$E\subset C$，$a\in C$. 若$\exists r>0$，使$D(a,r)\subset E$，则称$a$为$E$的内点.
 		
-	\end{question}
-	\begin{minipage}[t]{0.7\textwidth}
+		若$E$的每一点都是内点，则称$E$为开集.
 		
-		(1) 直线：代入$z=(1+i)t$，$dz=(1+i)\,dt$：
-		\[
-		\int_0^1 (1-i)t\cdot(1+i)^2t^2\cdot(1+i)\,dt=(1-i)(1+i)^3\int_0^1 t^3\,dt=2(1+i)^2\cdot\dfrac{1}{4}=i.
-		\]
-		(2) 折线：第一段$z=t$，$\bar z=t$：$\displaystyle\int_0^1 t^3\,dt=\dfrac{1}{4}$；
-		第二段$z=1+it$，$\bar z=1-it$，$dz=i\,dt$：
-		\[
-		\int_0^1 (1-it)(1+it)^2 i\,dt=\int_0^1 (i-t+it^2-t^3)\,dt=i-\dfrac{1}{2}+\dfrac{i}{3}-\dfrac{1}{4}.
-		\]
-		合计$=\dfrac{1}{4}+\left(i-\dfrac{1}{2}+\dfrac{i}{3}-\dfrac{1}{4}\right)=\dfrac{4}{3}i-\dfrac{1}{2}$.
-		
-		两条路径结果不同（$i\neq\dfrac{4}{3}i-\dfrac{1}{2}$）：被积函数$\bar z z^2$不解析，积分与路径有关（与后文Cauchy定理对照）.
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-0.4,0) -- (2.4,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-0.4) -- (0,2) node[above] {$y$};
-			\draw[thick, DarkRed, ->] (0,0) -- (1.5,1.5);
-			\draw[thick, SkyBlue, ->] (0,0) -- (1.5,0);
-			\draw[thick, SkyBlue, ->] (1.5,0) -- (1.5,1.5);
-			\fill (1.5,1.5) circle (2pt) node[above right] {$1+i$};
-			\node[DarkRed, above left] at (0.7,0.95) {(1)};
-			\node[SkyBlue, below] at (0.75,0) {(2)};
-			\fill (0,0) circle (1.5pt) node[below left] {$O$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsection{基本积分与复变函数积分的路径无关性}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{基本积分}
-			
-			设$C$为以$a$为中心、以$r$为半径的圆周，参数方程$z=a+re^{it}$（$0\le t\le2\pi$），则
-			\[
-			\oint_C\frac{dz}{(z-a)^{n+1}}=\int_0^{2\pi}\frac{r\,i\,e^{it}}{r^{n+1}e^{i(n+1)t}}\,dt=r^{-n}i\int_0^{2\pi}e^{-int}\,dt
-			=\begin{cases} 0, & n\neq0,\\ 2\pi i, & n=0, \end{cases}
-			\]
-			与$a,r$无关.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.65, baseline=(current bounding box.north)]
+		\begin{scope}[shift={(-2.2,0)}]
+			\fill[LightBlue] (0,0) circle (1.3);
 			\draw[thick, SkyBlue] (0,0) circle (1.3);
-			\draw[thick, SkyBlue, ->] (1.3,0) arc (0:60:1.3);
-			\draw[dashed, gray] (0,0) -- (1.3,0) node[midway, above] {$r$};
+			\draw[gray] (0,0) -- (1.3,0) node[midway, above] {$r$};
 			\fill (0,0) circle (2pt) node[below left] {$a$};
-			\node[SkyBlue, above right] at (0.6,1.25) {$C$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{路径无关性}
-		
-		Cauchy Thm：设$\partial W$为闭曲线，若$\dfrac{\partial f}{\partial \bar z}=0$，则$\displaystyle\int_{\partial W} f(z)\,dz=0$，即积分与路径无关.
-		
-		Green-Pompeiu Thm：设$W$为有界区域，$\dfrac{\partial f}{\partial \bar z}=0$，$a\in W$，则
-		\[
-		f(a)=\frac{1}{2\pi i}\int_{\partial W}\frac{f(z)}{z-a}\,dz.
-		\]
-		
-	\end{knowledge}
-	\subsection{调和函数与共轭调和函数}
-	\begin{knowledge}{调和函数}
-		
-		若$u(x,y)$满足Laplace方程
-		\[
-		\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}=0,
-		\]
-		则称$u$为调和函数.
-		
-		解析函数与调和函数的关系：若$f=u+iv$解析，则$u,v$都是调和函数.
-		
-		Def 共轭调和函数：$u,v$调和且满足C-R方程
-		\[
-		\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x},
-		\]
-		则称$v$为$u$的共轭调和函数.
-		
-		Thm：单连通区域上$u$调和，必存在共轭调和函数$v$，使$u+iv$是解析函数.
-		
-	\end{knowledge}
-	\category{求共轭调和函数}
-	\begin{question}
-		
-		$u(x,y)=x^2-y^2+xy$调和，求解析函数$f=u+iv$，满足$f(i)=-1+i$.
-		
-	\end{question}
-	由C-R条件：$v_x=-u_y=2y-x$.
+			\node[below] at (0,-1.7) {$D(a,r)$};
+		\end{scope}
+		\begin{scope}[shift={(2.2,0)}]
+			\fill[LightBlue] (0,0) circle (1.3);
+			\fill[white] (0,0) circle (0.18);
+			\draw[thick, SkyBlue] (0,0) circle (1.3);
+			\draw[thick, SkyBlue] (0,0) circle (0.18);
+			\fill (0,0) circle (2pt) node[below left] {$a$};
+			\node[below] at (0,-1.7) {$D^{\circ}(a,r)$};
+		\end{scope}
+	\end{tikzpicture}
 	
-	对$x$积分：$v=2xy-\dfrac{x^2}{2}+\phi(y)$.
+\end{minipage}
+\begin{knowledge}{直径与距离}
 	
-	再求$v_y=2x+\phi'(y)$，由C-R条件$v_y=u_x=2x+y$，
-	$\therefore \phi'(y)=y$，$\phi(y)=\dfrac{y^2}{2}+C$.
+	直径：$\operatorname{diam}E=\sup\{|z_1-z_2|:\ z_1,z_2\in E\}$.
 	
-	$\therefore v(x,y)=2xy-\dfrac{x^2}{2}+\dfrac{y^2}{2}+C$.
+	距离：$d(E,F)=\inf\{|z_1-z_2|:\ z_1\in E,\ z_2\in F\}$.
 	
-	$\therefore f(z)=x^2-y^2+xy+i\left(2xy-\dfrac{x^2}{2}+\dfrac{y^2}{2}+C\right)$；由$f(i)=-1+i$（即$x=0,y=1$）得$C=\dfrac{1}{2}$.
-	\subsection{原函数与Cauchy型定理}
-	\begin{knowledge}{原函数}
+	补充：$E$有界$\iff$ $\operatorname{diam}E<+\infty$.
+	
+\end{knowledge}
+\subsection{Cantor定理}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{Cantor Thm}
 		
-		Thm：设$f(z)$连续，则$f(z)$有原函数$\iff$ 对一切闭横竖折线$C$，$\displaystyle\int_C f(z)\,dz=0$.
-		
-		Thm（Goursat Thm／单连通区域的Cauchy Thm）：$\Omega$为单连通区域，$f(z)$解析，则$f$有原函数，且对闭曲线$C\subset\Omega$有$\displaystyle\int_C f(z)\,dz=0$.
-		
-		Thm：$\Omega$在$C$中单连通，$f$解析，则$F(z)=\displaystyle\int_a^z f(\zeta)\,d\zeta$在$\Omega$解析，且$F'(z)=f(z)$.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{Cauchy高阶求导公式}
-			
-			设$\Omega$单连通，$C$为闭分段光滑曲线，围区域$W$，$f$解析，则对$z_0\in W$：
-			\[
-			f(z_0)=\frac{1}{2\pi i}\int_C\frac{f(z)}{z-z_0}\,dz,\qquad
-			f^{(n)}(z_0)=\frac{n!}{2\pi i}\int_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz.
-			\]
-			Thm：若$f(z)$在$\Omega$解析，则$f$有任意阶导数，且导数在$\Omega$解析.
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
-			\draw[thick, SkyBlue] (0,0) circle (1.4 and 1.1);
-			\draw[thick, SkyBlue, ->] (1.4,0) arc (0:50:1.4 and 1.1);
-			\fill (0.1,0.05) circle (2pt) node[below right] {$z_0$};
-			\node[gray] at (-0.65,0.55) {$W$};
-			\node[SkyBlue, above right] at (0.85,0.95) {$C$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{Morera定理与Cauchy积分定理的推广}
-		
-		Morera Thm：设$f(z)$在$\Omega$连续，且对任一长方形$\square\subset\Omega$有$\displaystyle\int_{\square} f(z)\,dz=0$，则$f(z)$在$\Omega$解析.
-		
-		Thm（Cauchy积分定理的推广）：设$C$为闭曲线，$\Omega$为$C$的内部，$f(z)$在$\bar\Omega=\Omega\cup C$上解析，则
+		设$F_n\subset C$（$n=0,1,2,\cdots$）为一列闭集，满足
 		\[
-		\int_C f(z)\,dz=0.
+		F_0\supset F_1\supset F_2\supset\cdots,\quad \lim_{n\to\infty}\operatorname{diam}F_n=0.
 		\]
+		则$\bigcap\limits_{n=0}^{\infty}F_n$是单点集，即存在唯一的$z_0$属于一切$F_n$.
 		
 	\end{knowledge}
 	
-	\section{第四讲\quad 留数定理}
-	\subsection{极点与留数}
-	\begin{knowledge}{极点}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[thick] (0,0) circle (1.7);
+		\draw[thick] (0.15,0.1) circle (1.15);
+		\draw[thick] (0.25,0.15) circle (0.72);
+		\draw[thick] (0.3,0.18) circle (0.4);
+		\fill (0.32,0.19) circle (2pt) node[right] {$z_0$};
+		\node at (-1.15,1.3) {$F_0$};
+		\node at (-0.55,0.9) {$F_1$};
+		\node at (-0.1,0.6) {$F_2$};
+		\node at (0.12,0.42) {$\cdots$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{紧性}
+\begin{knowledge}{开覆盖与紧集}
+	
+	Def 开覆盖：设$E\subset C$，$\mathscr{F}$为开集族. 若$E$的每一点至少属于$\mathscr{F}$中某个开集，则称$\mathscr{F}$为$E$的一个开覆盖.
+	
+	有限覆盖性质：从$E$的任一开覆盖中，总可选出有限个开集$G_1,\cdots,G_n$，使$E\subset\bigcup\limits_{k=1}^{n}G_k$.
+	
+	Def 紧集：具有有限覆盖性质的集$E$称为紧集.
+	
+\end{knowledge}
+\begin{knowledge}{Heine-Borel Thm}
+	
+	设$E\subset C$，则$E$有界且闭$\iff$ $E$紧.
+	
+	（该定理表明在复平面上"有界闭集"与"紧集"等价，是判断紧性的核心准则.）
+	
+\end{knowledge}
+\begin{knowledge}{Bolzano-Weierstrass Thm}
+	
+	凡有界无穷集至少有一个极限点（聚点）；
+	
+	任意有界序列至少有一个收敛的子序列.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{Thm 1.2.5}
 		
-		Def $m$阶极点：若$f$在$z_0$附近能写为
+		设$E$紧、$F$闭，且$E\cap F=\varnothing$，则$\exists a\in E$，$b\in F$，使
 		\[
-		f(z)=\frac{g(z)}{(z-z_0)^m},
+		d(E,F)=|a-b|>0.
 		\]
-		其中$g$在$z_0$解析且$g(z_0)\neq0$，则称$z_0$为$f$的$m$阶极点.
-		
-		特别地，$m=1$时叫一阶极点（单极点）.
-		
-	\end{knowledge}
-	\begin{knowledge}{参数化计算（复习）}
-		
-		在单位圆上取$z=e^{i\theta}$，$dz=ie^{i\theta}d\theta$：
-		\[
-		\oint_{|z|=1}\frac{dz}{z}=\int_0^{2\pi}i\,d\theta=2\pi i;
-		\]
-		\[
-		\oint_{|z|=1}\frac{dz}{z^n}=\int_0^{2\pi}i\,e^{i(1-n)\theta}\,d\theta=
-		\begin{cases} 2\pi i, & n=1,\\ 0, & n\neq1. \end{cases}
-		\]
-		即：只有$\dfrac{1}{z-z_0}$这一项积分不为零.
-		
-	\end{knowledge}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{留数定理}
-			
-			在极点$z_0$附近把$f$展开，逐项积分后只剩$\dfrac{a_{-1}}{z-z_0}$一项有贡献：
-			\[
-			\oint_C f(z)\,dz=\oint_C\frac{a_{-1}}{z-z_0}\,dz=2\pi i\times(\text{所有极点处 }a_{-1}\text{ 的和}).
-			\]
-			
-			Def 留数：$\operatorname{Res}(f,z_0)=a_{-1}$.
-			
-			Thm（留数定理）：
-			\[
-			\oint_C f(z)\,dz=2\pi i\sum_{z_k\ \text{在}\ C\ \text{内}}\operatorname{Res}(f,z_k).
-			\]
-			（圆外的奇点不计入.）
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\draw[thick, SkyBlue] (0,0) circle (1.5 and 1.15);
-			\draw[thick, SkyBlue, ->] (1.5,0) arc (0:50:1.5 and 1.15);
-			\fill (-0.5,0.3) circle (2pt) node[above left] {$z_1$};
-			\fill (0.35,0.45) circle (2pt) node[above right] {$z_2$};
-			\fill (0.1,-0.4) circle (2pt) node[below right] {$z_3$};
-			\fill (2.3,0.9) circle (2pt) node[right] {$z_4$};
-			\node[SkyBlue, below left] at (-1.1,-0.85) {$C$};
-			\node[gray, below] at (2.3,0.7) {圈外不计};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\subsection{算留数的模板}
-	\begin{knowledge}{模板1（分式形，单极点）}
-		
-		设$f=\dfrac{\varphi}{\psi}$，$\varphi(z_0)\neq0$，$\psi(z_0)=0$，$\psi'(z_0)\neq0$（即$z_0$为单极点），则
-		\[
-		\operatorname{Res}(f,z_0)=\frac{\varphi(z_0)}{\psi'(z_0)}.
-		\]
-		
-	\end{knowledge}
-	\begin{knowledge}{模板2（单极点，极限形）}
-		
-		单极点$z_0$附近：
-		\[
-		f(z)=\frac{a_{-1}}{z-z_0}+\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{解析部分}},
-		\]
-		两边乘$(z-z_0)$：$(z-z_0)f(z)=a_{-1}+(\text{趋于}0\text{的项})$，
-		\[
-		\therefore\ \operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z).
-		\]
-		
-	\end{knowledge}
-	\begin{knowledge}{模板3（$m$阶极点）}
-		
-		$m$阶极点$z_0$附近：
-		\[
-		f=\frac{a_{-m}}{(z-z_0)^m}+\cdots+\frac{a_{-1}}{z-z_0}+a_0+\cdots,
-		\]
-		\[
-		\operatorname{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{\,m-1}}{dz^{\,m-1}}\left[(z-z_0)^m f(z)\right].
-		\]
-		
-	\end{knowledge}
-	\begin{knowledge}{通用六步骤}
-		
-		1$^\circ$ 分母因式分解；2$^\circ$ 列出所有奇点；3$^\circ$ 定半径，只留圈内的极点；4$^\circ$ 定各极点阶数；5$^\circ$ 按模板算留数；6$^\circ$ 相加乘$2\pi i$.
-		
-		补充结论：
-		若$f$为偶函数，则$\pm z_0$两极点处的留数必相反；
-		在圆周$|z|=R$上，$\bar z=\dfrac{R^2}{z}$.
-		
-	\end{knowledge}
-	\subsection{普通方法：拆项配合Cauchy公式}
-	\begin{knowledge}{步骤}
-		
-		1$^\circ$ 找极点，判圈内外；
-		
-		2$^\circ$ 若极点在圈内的多于两个，拆项；
-		
-		3$^\circ$ 使用公式
-		\[
-		\int_C\frac{f(z)}{(z-z_0)^{m+1}}\,dz=\frac{2\pi i}{m!}f^{(m)}(z_0)
-		\]
-		（把拆出的各项结果相加）.
-		
-	\end{knowledge}
-	\subsection{多连通Cauchy定理、积分估计与Liouville定理}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{多连通的Cauchy定理}
-			
-			设$\Omega$由
-			\[
-			\partial\Omega=C_0+C_1^-+\cdots+C_n^-
-			\]
-			围成有界多连通区域（外边界$C_0$取逆时针，内边界$C_k^-$取顺时针）；若$f(z)$在$\Omega\cup\partial\Omega$上解析，则
-			\[
-			\int_{\partial\Omega}f(z)\,dz=0.
-			\]
-			
-		\end{knowledge}
-		
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\draw[thick, SkyBlue] (0,0) circle (1.7 and 1.3);
-			\draw[thick, SkyBlue, ->] (1.7,0) arc (0:50:1.7 and 1.3);
-			\draw[thick, DarkRed] (-0.6,0.3) circle (0.45);
-			\draw[thick, DarkRed, ->] (-0.6,0.75) arc (90:40:0.45);
-			\draw[thick, DarkRed] (0.7,-0.35) circle (0.4);
-			\draw[thick, DarkRed, ->] (0.7,0.05) arc (90:40:0.4);
-			\node[SkyBlue, above right] at (1.2,1.0) {$C_0$};
-			\node[DarkRed] at (-0.6,0.3) {$C_1^-$};
-			\node[DarkRed] at (0.7,-0.35) {$C_2^-$};
-		\end{tikzpicture}
-		
-	\end{minipage}
-	\begin{knowledge}{积分的估计（ML不等式）}
-		
-		\[
-		\left|\int_C f(z)\,dz\right|\le ML,
-		\]
-		其中在$C$上$|f(z)|\le M$，$L$为$C$的长度.
-		
-	\end{knowledge}
-	\begin{knowledge}{Liouville Thm}
-		
-		有界整函数必为常数.
-		
-		（证明思路：由Cauchy高阶求导公式与ML不等式可得$|f'(z)|$任意小，故$f'(z)\equiv0$.）
+		即：不相交的紧集与闭集之间的距离可由某一对点达到，且必为正数.
 		
 	\end{knowledge}
 	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
 	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\fill[LightGreen] (-1.3,0.2) circle (0.9 and 0.7);
+		\draw[thick, DarkGreen] (-1.3,0.2) circle (0.9 and 0.7);
+		\fill[LightPink] (1.5,-0.3) circle (0.8 and 0.6);
+		\draw[thick, DarkRed] (1.5,-0.3) circle (0.8 and 0.6);
+		\coordinate (A) at (-0.45,0.05);
+		\coordinate (B) at (0.72,-0.18);
+		\draw[thick, SkyBlue] (A) -- (B);
+		\fill (A) circle (2pt) node[above left] {$a$};
+		\fill (B) circle (2pt) node[below right] {$b$};
+		\node[SkyBlue] at (0.15,0.55) {$d(E,F)=|a-b|$};
+		\node[DarkGreen] at (-1.3,0.2) {$E$};
+		\node[DarkRed] at (1.5,-0.3) {$F$};
+	\end{tikzpicture}
 	
+\end{minipage}
+\subsection{复球面与扩充复平面}
+\subsubsection{直线与圆周的复方程}
+\begin{minipage}[t]{0.7\textwidth}
 	
+	\begin{knowledge}{直线的复方程}
+		
+		过两点$z_1,z_2$的直线$L$的参数式为
+		\[
+		z=z_1+t(z_2-z_1)\quad(t\in R).
+		\]
+		由于乘$i$相当于逆时针旋转$90^\circ$，故$i(z_2-z_1)\perp(z_2-z_1)$，
+		\[
+		z\in L \iff \operatorname{Re}\left[i(z_2-z_1)\cdot\overline{(z-z_1)}\right]=0.
+		\]
+		利用$\operatorname{Re}w=\dfrac{w+\bar w}{2}$，上式可写成共轭对称形式
+		\[
+		\left[i(z_2-z_1)\cdot\overline{z-z_1}\right]+\overline{\left[i(z_2-z_1)\cdot\overline{z-z_1}\right]}=0.
+		\]
+		展开整理即得直线的一般复方程$\bar B z+B\bar z+C=0$（$B\in C$，$B\neq0$，$C\in R$）.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.5,0) -- (3.5,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.8) -- (0,3.2) node[above] {$y$};
+		\coordinate (Z1) at (1.6,2.4);
+		\coordinate (Z2) at (2.6,-0.2);
+		\coordinate (Z) at (2.1,1.1);
+		\draw[thick] (1.3,3.18) -- (2.8,-0.72);
+		\draw[thick, DarkRed, ->] (0,0) -- (Z1);
+		\draw[thick, DarkRed, ->] (0,0) -- (Z);
+		\draw[thick, DarkRed, ->] (0,0) -- (Z2);
+		\fill (Z1) circle (2pt) node[above right] {$z_1$};
+		\fill (Z) circle (2pt) node[right] {$z$};
+		\fill (Z2) circle (2pt) node[below right] {$z_2$};
+		\node[right] at (2.65,1.7) {$L$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{圆周的复方程}
+		
+		圆周$\partial D(z_0,R)$，圆心$z_0=a+ib$，其参数方程为
+		\[
+		z-(a+ib)=Re^{i\theta}\quad(0\le\theta\le2\pi).
+		\]
+		由$|z-z_0|^2=R^2$，即$(z-z_0)\overline{(z-z_0)}=R^2$，展开得
+		\[
+		z\bar z-\bar z_0 z-z_0\bar z+|z_0|^2-R^2=0.
+		\]
+		故圆周可表为统一形式
+		\[
+		Az\bar z+\bar B z+B\bar z+C=0\quad(A,C\in R,\ B\in C,\ A\neq0),
+		\]
+		其中以$-\dfrac{B}{A}$为圆心，$R=\dfrac{\sqrt{|B|^2-AC}}{|A|}$为半径（需$|B|^2-AC>0$）.
+		反之，当$A=0$、$B\neq0$时该形式表示直线：直线与圆周共用同一复方程.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-2.2,0) -- (2.2,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-2.2) -- (0,2.2) node[above] {$y$};
+		\draw[thick] (0,0) circle (1.6);
+		\coordinate (Z0) at (0,0);
+		\coordinate (Z) at (1.13,1.13);
+		\draw[thick, DarkRed, ->] (Z0) -- (Z);
+		\fill (Z0) circle (2pt) node[below left] {$z_0$};
+		\fill (Z) circle (2pt) node[above right] {$z$};
+		\node[gray] at (1.55,-1.55) {$\partial D(z_0,R)$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsubsection{Riemann球面与球极投影}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{Riemann球面}
+		
+		取单位球面$S=\{(x,y,u)\in R^3:\ x^2+y^2+u^2=1\}$，北极$N(0,0,1)$；把复平面取为赤道面$u=0$，即$z=x+iy\leftrightarrow(x,y,0)$.
+		
+		对$z(x,y,0)$，连$Nz$交球面于另一点$P(x',y',u')$，于是$C$与$S\setminus\{N\}$之间建立一个双射；再定义无穷远点$z=\infty$，记$C_\infty=C\cup\{\infty\}$，并规定$\infty\leftrightarrow N$，即得双射$f:C_\infty\to S$（球极投影）.
+		
+		投影公式：
+		\[
+		x'=\dfrac{z+\bar z}{|z|^2+1},\quad
+		y'=\dfrac{z-\bar z}{i(|z|^2+1)},\quad
+		u'=\dfrac{|z|^2-1}{|z|^2+1};
+		\]
+		即
+		\[
+		x'+iy'=\dfrac{2z}{1+|z|^2},\quad 1-u'=\dfrac{2}{1+|z|^2};
+		\]
+		逆变换为
+		\[
+		z=\dfrac{x'+iy'}{1-u'}.
+		\]
+		（推导用到$x^2+y^2=|z|^2=z\bar z$，$2x=z+\bar z$，$2y=\dfrac{z-\bar z}{i}$.)
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[thick] (0,0) circle (1.5);
+		\draw[->, gray!40] (-2.4,0) -- (2.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-1.9) -- (0,2.1) node[above] {$u$};
+		\coordinate (N) at (0,1.5);
+		\coordinate (Z) at (2.2,0);
+		\coordinate (P) at (1.396,0.548);
+		\draw[dashed, DarkRed] (N) -- (Z);
+		\fill (N) circle (2pt) node[above left] {$N$};
+		\fill (P) circle (2pt) node[above right] {$P(x',y',u')$};
+		\fill (Z) circle (2pt) node[below right] {$z(x,y,0)$};
+		\fill (0,0) circle (1.5pt) node[below left] {$O$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{球面圆周方程}
+	
+	球面上的圆周是$S$与平面的交线：
+	\[
+	\begin{cases}
+		x'^2+y'^2+u'^2=1,\\
+		a_1x'+a_2y'+a_3u'=a,
+	\end{cases}
+	\quad a_1^2+a_2^2+a_3^2=1,\ |a|<1.
+	\]
+	将投影公式代入平面方程，整理得
+	\[
+	Az\bar z+\bar B z+B\bar z+C=0,
+	\]
+	其中$A=a_3-a$，$B=a_1+ia_2$，$C=-(a_3+a)$（$A,C$为实，$B$为复）.
+	
+	1$^\circ$ 当$|B|^2-AC>0$且$A\neq0$时：为$C$上一个圆周；
+	
+	2$^\circ$ 若$S$上圆周过北极，则$a_3=a$，$A=0$，球极投影为$C$上一直线（半径为$\infty$的"圆周"）：
+	\[
+	(a_1+ia_2)\bar z+\overline{(a_1+ia_2)}z-2a=0;
+	\]
+	
+	3$^\circ$ $a=0$（最大圆周，即大圆）$\iff A+C=-2a=0$.
+	
+	结论：球极投影下，球面上的圆周与扩充复平面上的圆周或直线一一对应.
+	
+\end{knowledge}
+\subsubsection{球面距离}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{球面距离（弦距）}
+		
+		设$z_1,z_2\in C_\infty$分别对应$P_1(x_1',y_1',u_1')$，$P_2(x_2',y_2',u_2')\in S$，定义球面距离
+		\[
+		d_S(z_1,z_2)=\sqrt{(x_1'-x_2')^2+(y_1'-y_2')^2+(u_1'-u_2')^2}.
+		\]
+		代入投影公式化简得
+		\[
+		d_S(z_1,z_2)=\dfrac{2|z_1-z_2|}{\sqrt{(|z_1|^2+1)(|z_2|^2+1)}};
+		\]
+		特别地，
+		\[
+		d_S(z,\infty)=\sqrt{x'^2+y'^2+(u'-1)^2}=\dfrac{2}{\sqrt{|z|^2+1}}.
+		\]
+		注：$d_S(z_n,\infty)\to0 \iff |z_n|\to\infty$，即$z_n\to\infty$可用球面距离刻画；$d_S$使$C_\infty$成为紧度量空间.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[thick] (0,0) circle (1.5);
+		\draw[->, gray!40] (-2.4,0) -- (2.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-1.9) -- (0,2.1) node[above] {$u$};
+		\coordinate (N) at (0,1.5);
+		\coordinate (Z1) at (1.2,0);
+		\coordinate (Z2) at (2.4,0);
+		\coordinate (P1) at (1.463,-0.329);
+		\coordinate (P2) at (1.348,0.657);
+		\draw[dashed, gray] (N) -- (Z1);
+		\draw[dashed, gray] (N) -- (Z2);
+		\draw[thick, SkyBlue] (P1) -- (P2);
+		\fill (N) circle (2pt) node[above left] {$N$};
+		\fill (P1) circle (2pt) node[below right] {$P_1$};
+		\fill (P2) circle (2pt) node[above right] {$P_2$};
+		\fill (Z1) circle (2pt) node[above left] {$z_1$};
+		\fill (Z2) circle (2pt) node[above right] {$z_2$};
+		\node[SkyBlue] at (2.0,-0.55) {$d_S(z_1,z_2)$};
+	\end{tikzpicture}
+	
+\end{minipage}
+
+\subsubsection{紧集上的连续函数、区域与单连通}
+\begin{knowledge}{紧集上连续函数的两个定理}
+	
+	Thm 1.4.9：设$f(z)$在紧集$E\subset C$上连续，则$f(z)$在$E$上有界.
+	
+	Thm 1.4.10：设$f(z)$在紧集$E\subset C$上连续，则$|f(z)|$在$E$上能取到最大值、最小值.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{区域与单连通}
+		
+		Def 区域：非空连通开集称为区域.
+		
+		Def 单连通：设$\Omega$为区域，若$C_\infty\setminus\Omega$连通，则称$\Omega$为单连通区域（直观上即"没有洞"的区域）.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+		\begin{scope}[shift={(-2,0)}]
+			\fill[LightBlue] (0,0) circle (1.2);
+			\draw[thick, SkyBlue] (0,0) circle (1.2);
+			\node[below] at (0,-1.55) {单连通};
+		\end{scope}
+		\begin{scope}[shift={(2,0)}]
+			\fill[LightBlue] (0,0) circle (1.2);
+			\fill[white] (0,0) circle (0.45);
+			\draw[thick, SkyBlue] (0,0) circle (1.2);
+			\draw[thick, SkyBlue] (0,0) circle (0.45);
+			\node[below] at (0,-1.55) {非单连通（有洞）};
+		\end{scope}
+	\end{tikzpicture}
+	
+\end{minipage}
+\section{第三讲\quad 复变函数的微分和积分}
+\subsection{实可微与Cauchy-Riemann条件}
+\begin{knowledge}{实可微}
+	
+	Def：设$f$在$a$的邻域内有定义，$z=x+iy$. 若存在实常数$A,B$，使
+	\[
+	\lim_{z\to0}\frac{f(a+z)-f(a)-(Ax+By)}{|z|}=0,
+	\]
+	则称$f$在$a$处实可微.
+	
+	Thm：若$f(z)=u(x,y)+iv(x,y)$，则$f$在$a$处实可微$\iff$ $u,v$在$a$处（实）可微.
+	
+\end{knowledge}
+\begin{knowledge}{Wirtinger导数}
+	
+	\[
+	\frac{\partial f}{\partial z}=\frac{1}{2}\left(\frac{\partial f}{\partial x}-i\frac{\partial f}{\partial y}\right),\qquad
+	\frac{\partial f}{\partial \bar z}=\frac{1}{2}\left(\frac{\partial f}{\partial x}+i\frac{\partial f}{\partial y}\right).
+	\]
+	例：$f(z)=z=x+iy$：$\dfrac{\partial f}{\partial z}=\dfrac{1}{2}(1-i^2)=1$；$\dfrac{\partial f}{\partial \bar z}=\dfrac{1}{2}(1+i^2)=0$.
+	
+	关键：$\dfrac{\partial f}{\partial \bar z}=0$才可导、解析.
+	
+\end{knowledge}
+\begin{knowledge}{可微性与解析性的判断}
+	
+	设$f(z)=u(x,y)+iv(x,y)$.
+	
+	1$^\circ$ 可微性（Cauchy-Riemann条件）：
+	\[
+	u_x=v_y,\qquad u_y=-v_x.
+	\]
+	
+	2$^\circ$ 若C-R方程成立，且$f$在$a$的某邻域内处处可微（$u_x,u_y,v_x,v_y$在邻域内连续即足够），则$f$在$a$处解析.
+	
+\end{knowledge}
+\subsection{复积分的定义与路径依赖例题}
+\begin{knowledge}{积分的定义}
+	
+	设$f(z)=u(x,y)+iv(x,y)$，定义
+	\[
+	\int_C f(z)\,dz=\int_C u\,dx-v\,dy+i\int_C u\,dy+v\,dx.
+	\]
+	
+\end{knowledge}
+\category{积分的路径依赖}
+\begin{question}
+	
+	计算$\displaystyle\int_C \bar z\, z^2\,dz$，$C$从$0$到$1+i$：(1)沿直线$z=(1+i)t$；(2)沿折线$z=t$（$0\le t\le1$）再$z=1+it$（$0\le t\le1$）.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	(1) 直线：代入$z=(1+i)t$，$dz=(1+i)\,dt$：
+	\[
+	\int_0^1 (1-i)t\cdot(1+i)^2t^2\cdot(1+i)\,dt=(1-i)(1+i)^3\int_0^1 t^3\,dt=2(1+i)^2\cdot\dfrac{1}{4}=i.
+	\]
+	(2) 折线：第一段$z=t$，$\bar z=t$：$\displaystyle\int_0^1 t^3\,dt=\dfrac{1}{4}$；
+	第二段$z=1+it$，$\bar z=1-it$，$dz=i\,dt$：
+	\[
+	\int_0^1 (1-it)(1+it)^2 i\,dt=\int_0^1 (i-t+it^2-t^3)\,dt=i-\dfrac{1}{2}+\dfrac{i}{3}-\dfrac{1}{4}.
+	\]
+	合计$=\dfrac{1}{4}+\left(i-\dfrac{1}{2}+\dfrac{i}{3}-\dfrac{1}{4}\right)=\dfrac{4}{3}i-\dfrac{1}{2}$.
+	
+	两条路径结果不同（$i\neq\dfrac{4}{3}i-\dfrac{1}{2}$）：被积函数$\bar z z^2$不解析，积分与路径有关（与后文Cauchy定理对照）.
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.4,0) -- (2.4,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.4) -- (0,2) node[above] {$y$};
+		\draw[thick, DarkRed, ->] (0,0) -- (1.5,1.5);
+		\draw[thick, SkyBlue, ->] (0,0) -- (1.5,0);
+		\draw[thick, SkyBlue, ->] (1.5,0) -- (1.5,1.5);
+		\fill (1.5,1.5) circle (2pt) node[above right] {$1+i$};
+		\node[DarkRed, above left] at (0.7,0.95) {(1)};
+		\node[SkyBlue, below] at (0.75,0) {(2)};
+		\fill (0,0) circle (1.5pt) node[below left] {$O$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{基本积分与复变函数积分的路径无关性}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{基本积分}
+		
+		设$C$为以$a$为中心、以$r$为半径的圆周，参数方程$z=a+re^{it}$（$0\le t\le2\pi$），则
+		\[
+		\oint_C\frac{dz}{(z-a)^{n+1}}=\int_0^{2\pi}\frac{r\,i\,e^{it}}{r^{n+1}e^{i(n+1)t}}\,dt=r^{-n}i\int_0^{2\pi}e^{-int}\,dt
+		=\begin{cases} 0, & n\neq0,\\ 2\pi i, & n=0, \end{cases}
+		\]
+		与$a,r$无关.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.3);
+		\draw[thick, SkyBlue, ->] (1.3,0) arc (0:60:1.3);
+		\draw[dashed, gray] (0,0) -- (1.3,0) node[midway, above] {$r$};
+		\fill (0,0) circle (2pt) node[below left] {$a$};
+		\node[SkyBlue, above right] at (0.6,1.25) {$C$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{路径无关性}
+	
+	Cauchy Thm：设$\partial W$为闭曲线，若$\dfrac{\partial f}{\partial \bar z}=0$，则$\displaystyle\int_{\partial W} f(z)\,dz=0$，即积分与路径无关.
+	
+	Green-Pompeiu Thm：设$W$为有界区域，$\dfrac{\partial f}{\partial \bar z}=0$，$a\in W$，则
+	\[
+	f(a)=\frac{1}{2\pi i}\int_{\partial W}\frac{f(z)}{z-a}\,dz.
+	\]
+	
+\end{knowledge}
+\subsection{调和函数与共轭调和函数}
+\begin{knowledge}{调和函数}
+	
+	若$u(x,y)$满足Laplace方程
+	\[
+	\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}=0,
+	\]
+	则称$u$为调和函数.
+	
+	解析函数与调和函数的关系：若$f=u+iv$解析，则$u,v$都是调和函数.
+	
+	Def 共轭调和函数：$u,v$调和且满足C-R方程
+	\[
+	\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x},
+	\]
+	则称$v$为$u$的共轭调和函数.
+	
+	Thm：单连通区域上$u$调和，必存在共轭调和函数$v$，使$u+iv$是解析函数.
+	
+\end{knowledge}
+\category{求共轭调和函数}
+\begin{question}
+	
+	$u(x,y)=x^2-y^2+xy$调和，求解析函数$f=u+iv$，满足$f(i)=-1+i$.
+	
+\end{question}
+由C-R条件：$v_x=-u_y=2y-x$.
+
+对$x$积分：$v=2xy-\dfrac{x^2}{2}+\phi(y)$.
+
+再求$v_y=2x+\phi'(y)$，由C-R条件$v_y=u_x=2x+y$，
+$\therefore \phi'(y)=y$，$\phi(y)=\dfrac{y^2}{2}+C$.
+
+$\therefore v(x,y)=2xy-\dfrac{x^2}{2}+\dfrac{y^2}{2}+C$.
+
+$\therefore f(z)=x^2-y^2+xy+i\left(2xy-\dfrac{x^2}{2}+\dfrac{y^2}{2}+C\right)$；由$f(i)=-1+i$（即$x=0,y=1$）得$C=\dfrac{1}{2}$.
+\subsection{原函数与Cauchy型定理}
+\begin{knowledge}{原函数}
+	
+	Thm：设$f(z)$连续，则$f(z)$有原函数$\iff$ 对一切闭横竖折线$C$，$\displaystyle\int_C f(z)\,dz=0$.
+	
+	Thm（Goursat Thm／单连通区域的Cauchy Thm）：$\Omega$为单连通区域，$f(z)$解析，则$f$有原函数，且对闭曲线$C\subset\Omega$有$\displaystyle\int_C f(z)\,dz=0$.
+	
+	Thm：$\Omega$在$C$中单连通，$f$解析，则$F(z)=\displaystyle\int_a^z f(\zeta)\,d\zeta$在$\Omega$解析，且$F'(z)=f(z)$.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{Cauchy高阶求导公式}
+		
+		设$\Omega$单连通，$C$为闭分段光滑曲线，围区域$W$，$f$解析，则对$z_0\in W$：
+		\[
+		f(z_0)=\frac{1}{2\pi i}\int_C\frac{f(z)}{z-z_0}\,dz,\qquad
+		f^{(n)}(z_0)=\frac{n!}{2\pi i}\int_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz.
+		\]
+		Thm：若$f(z)$在$\Omega$解析，则$f$有任意阶导数，且导数在$\Omega$解析.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.4 and 1.1);
+		\draw[thick, SkyBlue, ->] (1.4,0) arc (0:50:1.4 and 1.1);
+		\fill (0.1,0.05) circle (2pt) node[below right] {$z_0$};
+		\node[gray] at (-0.65,0.55) {$W$};
+		\node[SkyBlue, above right] at (0.85,0.95) {$C$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{Morera定理与Cauchy积分定理的推广}
+	
+	Morera Thm：设$f(z)$在$\Omega$连续，且对任一长方形$\square\subset\Omega$有$\displaystyle\int_{\square} f(z)\,dz=0$，则$f(z)$在$\Omega$解析.
+	
+	Thm（Cauchy积分定理的推广）：设$C$为闭曲线，$\Omega$为$C$的内部，$f(z)$在$\bar\Omega=\Omega\cup C$上解析，则
+	\[
+	\int_C f(z)\,dz=0.
+	\]
+	
+\end{knowledge}
+
+\section{第四讲\quad 留数定理}
+\subsection{极点与留数}
+\begin{knowledge}{极点}
+	
+	Def $m$阶极点：若$f$在$z_0$附近能写为
+	\[
+	f(z)=\frac{g(z)}{(z-z_0)^m},
+	\]
+	其中$g$在$z_0$解析且$g(z_0)\neq0$，则称$z_0$为$f$的$m$阶极点.
+	
+	特别地，$m=1$时叫一阶极点（单极点）.
+	
+\end{knowledge}
+\begin{knowledge}{参数化计算（复习）}
+	
+	在单位圆上取$z=e^{i\theta}$，$dz=ie^{i\theta}d\theta$：
+	\[
+	\oint_{|z|=1}\frac{dz}{z}=\int_0^{2\pi}i\,d\theta=2\pi i;
+	\]
+	\[
+	\oint_{|z|=1}\frac{dz}{z^n}=\int_0^{2\pi}i\,e^{i(1-n)\theta}\,d\theta=
+	\begin{cases} 2\pi i, & n=1,\\ 0, & n\neq1. \end{cases}
+	\]
+	即：只有$\dfrac{1}{z-z_0}$这一项积分不为零.
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{留数定理}
+		
+		在极点$z_0$附近把$f$展开，逐项积分后只剩$\dfrac{a_{-1}}{z-z_0}$一项有贡献：
+		\[
+		\oint_C f(z)\,dz=\oint_C\frac{a_{-1}}{z-z_0}\,dz=2\pi i\times(\text{所有极点处 }a_{-1}\text{ 的和}).
+		\]
+		
+		Def 留数：$\operatorname{Res}(f,z_0)=a_{-1}$.
+		
+		Thm（留数定理）：
+		\[
+		\oint_C f(z)\,dz=2\pi i\sum_{z_k\ \text{在}\ C\ \text{内}}\operatorname{Res}(f,z_k).
+		\]
+		（圆外的奇点不计入.）
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.5 and 1.15);
+		\draw[thick, SkyBlue, ->] (1.5,0) arc (0:50:1.5 and 1.15);
+		\fill (-0.5,0.3) circle (2pt) node[above left] {$z_1$};
+		\fill (0.35,0.45) circle (2pt) node[above right] {$z_2$};
+		\fill (0.1,-0.4) circle (2pt) node[below right] {$z_3$};
+		\fill (2.3,0.9) circle (2pt) node[right] {$z_4$};
+		\node[SkyBlue, below left] at (-1.1,-0.85) {$C$};
+		\node[gray, below] at (2.3,0.7) {圈外不计};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{算留数的模板}
+\begin{knowledge}{模板1（分式形，单极点）}
+	
+	设$f=\dfrac{\varphi}{\psi}$，$\varphi(z_0)\neq0$，$\psi(z_0)=0$，$\psi'(z_0)\neq0$（即$z_0$为单极点），则
+	\[
+	\operatorname{Res}(f,z_0)=\frac{\varphi(z_0)}{\psi'(z_0)}.
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{模板2（单极点，极限形）}
+	
+	单极点$z_0$附近：
+	\[
+	f(z)=\frac{a_{-1}}{z-z_0}+\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{解析部分}},
+	\]
+	两边乘$(z-z_0)$：$(z-z_0)f(z)=a_{-1}+(\text{趋于}0\text{的项})$，
+	\[
+	\therefore\ \operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z).
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{模板3（$m$阶极点）}
+	
+	$m$阶极点$z_0$附近：
+	\[
+	f=\frac{a_{-m}}{(z-z_0)^m}+\cdots+\frac{a_{-1}}{z-z_0}+a_0+\cdots,
+	\]
+	\[
+	\operatorname{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{\,m-1}}{dz^{\,m-1}}\left[(z-z_0)^m f(z)\right].
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{通用六步骤}
+	
+	1$^\circ$ 分母因式分解；2$^\circ$ 列出所有奇点；3$^\circ$ 定半径，只留圈内的极点；4$^\circ$ 定各极点阶数；5$^\circ$ 按模板算留数；6$^\circ$ 相加乘$2\pi i$.
+	
+	补充结论：
+	若$f$为偶函数，则$\pm z_0$两极点处的留数必相反；
+	在圆周$|z|=R$上，$\bar z=\dfrac{R^2}{z}$.
+	
+\end{knowledge}
+\subsection{普通方法：拆项配合Cauchy公式}
+\begin{knowledge}{步骤}
+	
+	1$^\circ$ 找极点，判圈内外；
+	
+	2$^\circ$ 若极点在圈内的多于两个，拆项；
+	
+	3$^\circ$ 使用公式
+	\[
+	\int_C\frac{f(z)}{(z-z_0)^{m+1}}\,dz=\frac{2\pi i}{m!}f^{(m)}(z_0)
+	\]
+	（把拆出的各项结果相加）.
+	
+\end{knowledge}
+\subsection{多连通Cauchy定理、积分估计与Liouville定理}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{多连通的Cauchy定理}
+		
+		设$\Omega$由
+		\[
+		\partial\Omega=C_0+C_1^-+\cdots+C_n^-
+		\]
+		围成有界多连通区域（外边界$C_0$取逆时针，内边界$C_k^-$取顺时针）；若$f(z)$在$\Omega\cup\partial\Omega$上解析，则
+		\[
+		\int_{\partial\Omega}f(z)\,dz=0.
+		\]
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.7 and 1.3);
+		\draw[thick, SkyBlue, ->] (1.7,0) arc (0:50:1.7 and 1.3);
+		\draw[thick, DarkRed] (-0.6,0.3) circle (0.45);
+		\draw[thick, DarkRed, ->] (-0.6,0.75) arc (90:40:0.45);
+		\draw[thick, DarkRed] (0.7,-0.35) circle (0.4);
+		\draw[thick, DarkRed, ->] (0.7,0.05) arc (90:40:0.4);
+		\node[SkyBlue, above right] at (1.2,1.0) {$C_0$};
+		\node[DarkRed] at (-0.6,0.3) {$C_1^-$};
+		\node[DarkRed] at (0.7,-0.35) {$C_2^-$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{积分的估计（ML不等式）}
+	
+	\[
+	\left|\int_C f(z)\,dz\right|\le ML,
+	\]
+	其中在$C$上$|f(z)|\le M$，$L$为$C$的长度.
+	
+\end{knowledge}
+\begin{knowledge}{Liouville Thm}
+	
+	有界整函数必为常数.
+	
+	（证明思路：由Cauchy高阶求导公式与ML不等式可得$|f'(z)|$任意小，故$f'(z)\equiv0$.）
+	
+\end{knowledge}
+
+%\begin{minipage}[t]{0.7\textwidth}
+
+\begin{knowledge}{Cauchy不等式}
+
+设$f(z)$在$\Omega$解析，$a$为$\Omega$内一点，若$\overline{D(a,R)}\subset\Omega$，则
+\[
+\left|f^{(n)}(a)\right|\le\frac{n!\,M(R)}{R^n},
+\]
+其中$M(R)=\max\{|f(z)|:\ |z-a|=R\}$.
+
+（证明：Cauchy高阶求导公式＋ML不等式.）
+推论：Liouville定理——令$R\to\infty$即得$f'(a)=0$，故有界整函数为常数.
+
+\end{knowledge}
+
+%\end{minipage}
+%\hfill
+%\begin{minipage}[t]{0.3\textwidth}
+%	
+%	\centering
+%	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+%		\draw[thick, gray] (0,0) ellipse (2.2 and 1.7);
+%		\node[gray] at (-1.6,1.3) {$\Omega$};
+%		\draw[thick, SkyBlue] (0.2,0) circle (1.1);
+%		\draw[dashed, gray] (0.2,0) -- (1.3,0) node[midway, below] {$R$};
+%		\fill (0.2,0) circle (2pt) node[below left] {$a$};
+%		\node[SkyBlue, above right] at (0.9,0.85) {$M(R)$};
+%	\end{tikzpicture}
+%	
+%\end{minipage}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{最大模原理}
+		
+		设$f(z)$在$\Omega$解析并连续到$\partial\Omega$上，设
+		\[
+		M=\max\{|f(z)|:\ z\in\bar\Omega\}.
+		\]
+		则在$\Omega$内有$|f(z)|<M$，除非$f(z)\equiv Me^{i\alpha}$（常值函数）.
+		
+		即：模的最大值只能在边界上取到.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+		\fill[LightBlue] (0,0) ellipse (1.8 and 1.3);
+		\draw[thick, DarkRed] (0,0) ellipse (1.8 and 1.3);
+		\fill (1.8,0) circle (2pt) node[right] {$|f|=M$};
+		\node[gray] at (0,0) {$|f|<M$};
+		\node[DarkRed, below] at (0,-1.6) {最大值在边界};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{对数函数与Ln f的解析分支}
+\begin{knowledge}{对数函数}
+	
+	主值：$\ln z=\ln|z|+i\arg z$；
+	全体值：$\operatorname{Ln}z=\{\ln z+2k\pi i:\ k\in Z\}$.
+	\[
+	\operatorname{Ln}(z_1z_2)=\operatorname{Ln}z_1+\operatorname{Ln}z_2\quad(\text{作为集合相等}).
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{Ln f的解析分支}
+	
+	设$1^\circ$ $\Omega$单连通；$2^\circ$ $f$在$\Omega$解析；$3^\circ$ $f$在$\Omega$处处不为$0$.
+	
+	Def：$\operatorname{Ln}f(z)$在$\Omega$上的解析分支为
+	\[
+	g(z)=w_0+\int_a^z\frac{f'(\zeta)}{f(\zeta)}\,d\zeta\quad(e^{w_0}=f(a)),
+	\]
+	满足$e^{g(z)}=f(z)$.
+	
+	Thm：$\operatorname{Ln}f$在$\Omega$上的连续分支必为解析分支.
+	
+	任意两分支相差$2k\pi i$，全体分支为$g(z)+2k\pi i$.
+	
+	唯一性：两分支在某点$a$取值相同$\Rightarrow$在$\Omega$上恒等.
+	
+	引理1：区域上连续、值域落在离散集（如$2\pi Z$）的函数必为常数.
+	
+	引理2：$e^g=e^h\Rightarrow h=g+2k\pi i$.
+	
+\end{knowledge}
+\begin{knowledge}{分支的结构}
+	
+	\[
+	\operatorname{Ln}f(z)=\underbrace{\ln|f(z)|}_{\text{单值}}+i\left(\arg f(z)+2k\pi\right).
+	\]
+	任何分支满足$g'(z)=\dfrac{f'(z)}{f(z)}$；如$f=z-c$时$g'=\dfrac{1}{z-c}$.
+	
+\end{knowledge}
+\category{分支取值}
+\begin{question}
+	
+	(1)$f(z)=z-2$，求$\operatorname{Ln}f(2i)$的主值与全体值；(2)取$\arg\in(0,2\pi)$的分支$g$，求$g(-2)$；(3)不同辐角范围下求$\operatorname{Ln}(-1+i)$与$\operatorname{Ln}(-2+2i)$.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	(1)$|2i-2|=2\sqrt2\Rightarrow\ln|2i-2|=\dfrac{3}{2}\ln2$；$\arg(-2+2i)=\dfrac{3\pi}{4}$.
+	主值$\dfrac{3}{2}\ln2+\dfrac{3\pi}{4}i$；全体值$\dfrac{3}{2}\ln2+\left(\dfrac{3\pi}{4}+2k\pi\right)i$.
+	
+	(2)$f(-2)=-4$，该分支下$\arg(-4)$须落在$(0,2\pi)$内，取$\pi$：
+	$g(-2)=\ln|-4|+i\arg(-4)=2\ln2+\pi i$.
+	
+	(3)取$\arg z\in(0,2\pi)$：$\operatorname{Ln}(-1+i)=\ln\sqrt2+\dfrac{3\pi}{4}i$；
+	取$\arg z\in(-2\pi,0)$：$\operatorname{Ln}(-2+2i)=\ln(2\sqrt2)-\dfrac{5\pi}{4}i$.
+	（同一点在不同分支下相差$2k\pi i$.）
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.6, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-2.6,0) -- (2.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-2.2) -- (0,2.6) node[above] {$y$};
+		\draw[thick, DarkRed] (0,0) -- (2.4,0);
+		\node[DarkRed, above] at (1.5,0.1) {割线};
+		\draw[dashed, gray] (0,0) -- (-1,1);
+		\draw[dashed, gray] (0,0) -- (-2,2);
+		\fill (-1,1) circle (2pt) node[above left] {$-1+i$};
+		\fill (-2,2) circle (2pt) node[above left] {$-2+2i$};
+		\node[gray, below] at (0.4,-1.6) {$\frac{3\pi}{4}$ 或 $-\frac{5\pi}{4}$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{解析分支的定义与存在性定理}
+\begin{knowledge}{解析分支}
+	
+	Def：$g$是$f^{\frac{1}{n}}$（或$\operatorname{Ln}f$、$f^\alpha$）在$\Omega$上的解析分支：
+	$1^\circ$单值函数$g$；$2^\circ$ $g$在$\Omega$上解析；$3^\circ$ $g^n=f$（或$e^g=f$）.
+	
+	单值＋连续$\Rightarrow$解析.
+	
+	Thm（存在性定理）：若$\Omega$单连通，$f$在$\Omega$解析且处处不为$0$，则$\operatorname{Ln}f$，$f^{\frac{1}{n}}$，$f^\alpha$都存在解析分支.
+	
+	$\operatorname{Ln}f$的分支：$g_k(z)=g_0(z)+2k\pi i$（$k\in Z$，无穷多支）；
+	
+	$f^{\frac{1}{n}}$的分支：$h_k(z)=e^{\frac{2k\pi i}{n}}h_0(z)$（$k=0,1,\cdots,n-1$，$n$支）；
+	
+	$f^\alpha=e^{\alpha\operatorname{Ln}f}$的分支：$e^{\alpha g_k(z)}=e^{2\alpha k\pi i}h_0(z)$（$h_0=e^{\alpha g_0}$）.
+	
+\end{knowledge}
+\subsection{例题：逐因子选辐角分支（五次方根）}
+\category{逐因子选辐角分支}
+\begin{question}
+	
+	$p(z)=z^2(1-z)^3=-z^2(z-1)^3$，$D_0=C\setminus[0,+\infty)$，$D=C\setminus[0,1]$. 构造$p(z)^{\frac{1}{5}}$在$D$上的解析分支，要求其在$(0,1)$上沿取正实值；并求该分支$g$在$-1$处的值与导数.
+	
+\end{question}
+
+\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
+	\draw[->, gray!40] (-1.2,0) -- (3.6,0) node[right] {$x$};
+	\draw[->, gray!40] (0,-1.3) -- (0,1.5) node[above] {$y$};
+	\draw[thick, DarkRed] (0,0) -- (1,0);
+	\draw[dashed, DarkRed] (1,0) -- (3.2,0);
+	\fill (0,0) circle (2pt) node[below left] {$0$};
+	\fill (1,0) circle (2pt) node[below right] {$1$};
+	\node[DarkRed, above] at (0.5,0.15) {割线};
+	\node[gray, above] at (2.2,0.15) {可延拓};
+	\draw[->, SkyBlue] (0.5,1.0) -- (0.5,0.25);
+	\draw[->, SkyBlue] (0.5,-1.0) -- (0.5,-0.25);
+	\node[SkyBlue, right] at (0.6,0.9) {上沿};
+	\node[SkyBlue, right] at (0.6,-0.9) {下沿};
+\end{tikzpicture}
+
+
+逐因子选辐角分支：
+\[
+\theta(z)=\arg p(z)=2\arg_1 z+3\arg_2(z-1)+\pi,
+\]
+其中$0<\arg_1 z<2\pi$，$0<\arg_2(z-1)<2\pi$（$\pi$来自$\arg(-1)$）.
+
+在$D_0$上令$h_0(z)=\ln|p(z)|+i\theta(z)$（$\operatorname{Ln}p$的一个分支），
+\[
+f_0(z)=e^{\frac{1}{5}h_0(z)}=|p(z)|^{\frac{1}{5}}e^{\frac{i}{5}\theta(z)},\quad (f_0(z))^5=p(z).
+\]
+全体分支$f_k(z)=f_0(z)e^{\frac{2k\pi i}{5}}$，$k=0,1,2,3,4$，由取值条件定$k$.
+
+对$x_0\in(0,1)$：上沿$\arg_1=0,\arg_2=\pi$；下沿$\arg_1=2\pi,\arg_2=\pi$.
+\[
+f_{k^+}(x_0)=|p(x_0)|^{\frac{1}{5}}e^{\frac{4\pi+2k\pi}{5}i},\quad
+f_{k^-}(x_0)=|p(x_0)|^{\frac{1}{5}}e^{\frac{8\pi+2k\pi}{5}i},
+\]
+二者相差$e^{\frac{4\pi}{5}i}\neq1$，故跨过$(0,1)$有跳跃；上沿取正实值$\iff\dfrac{4\pi+2k\pi}{5}=2\pi\iff k=3$.
+
+对$x_1\in(1,+\infty)$：上沿$\arg_1=\arg_2=0$；下沿$\arg_1=\arg_2=2\pi$.
+\[
+f_{k^+}(x_1)=|p(x_1)|^{\frac{1}{5}}e^{\frac{2k+1}{5}\pi i},\quad
+f_{k^-}(x_1)=|p(x_1)|^{\frac{1}{5}}e^{\frac{11+2k}{5}\pi i},
+\]
+二者相差$e^{2\pi i}=1$，故$f_{k^+}=f_{k^-}$，可连续延拓到$D$.
+
+$\therefore f_k(z)$（特别地$f_3$）是$p(z)^{\frac{1}{5}}$在$D$上的解析分支.
+
+
+
+令$g(z)=f_3(z)$，则
+\[
+g(-1)=8^{\frac{1}{5}}e^{\frac{6\pi i}{5}}e^{\frac{6\pi i}{5}}=2^{\frac{3}{5}}e^{\frac{2\pi i}{5}}.
+\]
+由$g^5(z)=p(z)$两边同时求导：$5g^4(z)g'(z)=p'(z)$，
+\[
+\therefore\ g'(-1)=\frac{p'(-1)}{5g^4(-1)}=\frac{p'(-1)\,g(-1)}{5\,p(-1)}.
+\]
+\subsection{幂函数、三角函数性质与反三角函数}
+\begin{knowledge}{幂函数的解析分支}
+	
+	$z^\alpha=e^{\alpha\operatorname{Ln}z}$；设$z=re^{i\theta}$，则
+	\[
+	z^\alpha=\left\{e^{\alpha(\ln r+i\theta+2k\pi i)}:\ k\in Z\right\}.
+	\]
+	例：$(-i)^{1+i}=e^{(1+i)\operatorname{Ln}(-i)}=\left\{e^{-\frac{4k+3}{2}\pi}e^{\frac{3\pi}{2}i}:\ k\in Z\right\}$（取$\arg(-i)=\frac{3\pi}{2}$）；
+	\[
+	2^\pi=e^{\pi\operatorname{Ln}2}=\left\{e^{\pi\ln2}e^{2k\pi^2 i}:\ k\in Z\right\}.
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{三角函数性质与反三角函数}
+	
+	\[
+	\sin z=\frac{e^{iz}-e^{-iz}}{2i},\quad \text{零点 } z=k\pi;\qquad
+	\cos z=\frac{e^{iz}+e^{-iz}}{2},\quad \text{零点 } z=\left(k+\frac{1}{2}\right)\pi,\ k\in Z.
+	\]
+	反三角函数：
+	\[
+	\operatorname{Arcsin}z=-i\operatorname{Ln}\left(iz+(1-z^2)^{\frac{1}{2}}\right);
+	\]
+	\[
+	\operatorname{Arccos}z=-i\operatorname{Ln}\left(z+(z^2-1)^{\frac{1}{2}}\right);
+	\]
+	\[
+	\operatorname{Arctan}z=\frac{1}{2i}\operatorname{Ln}\frac{1+iz}{1-iz}.
+	\]
+	
+\end{knowledge}
+
+
+\begin{knowledge}{判断是否存在解析分支}
+	
+	以$f(z)=(z-1)(z+1)$的平方根为例：分支点为$\pm1$；$D$上存在单值解析分支$\iff$割线把分支点两两连通（可经$\infty$连通），即$D$内任一闭曲线绕$\pm1$的总圈数为偶数.
+	
+	1$^\circ$ $D=C\setminus\left((-\infty,-1]\cup[1,+\infty)\right)$：两割线通过$\{\infty\}$连通，$\surd$ 存在分支；
+	
+	2$^\circ$ $D=C\setminus\left([-1,0]\cup[1,+\infty)\right)$：$-1$与$1$未被割线连通（绕$[-1,0]$的闭曲线只绕$-1$一圈），$\times$ 不存在分支.
+	
+\end{knowledge}
+
+\begin{tikzpicture}[scale=0.55, baseline=(current bounding box.north)]
+	\begin{scope}[shift={(-3.2,0)}]
+		\draw[->, gray!40] (-2.6,0) -- (2.6,0);
+		\draw[thick, DarkRed] (-2.5,0) -- (-1,0);
+		\draw[thick, DarkRed] (1,0) -- (2.5,0);
+		\draw[dashed, gray] (-2.2,0.15) .. controls (0,2.0) .. (2.2,0.15);
+		\node[gray] at (0,1.5) {经$\infty$};
+		\fill (-1,0) circle (2pt) node[below] {$-1$};
+		\fill (1,0) circle (2pt) node[below] {$1$};
+		\node[below] at (0,-1.4) {$\surd$};
+	\end{scope}
+	\begin{scope}[shift={(3.2,0)}]
+		\draw[->, gray!40] (-2.6,0) -- (2.6,0);
+		\draw[thick, DarkRed] (-1,0) -- (0,0);
+		\draw[thick, DarkRed] (1,0) -- (2.5,0);
+		\draw[dashed, SkyBlue] (-0.5,0) circle (0.85);
+		\fill (-1,0) circle (2pt) node[below] {$-1$};
+		\fill (0,0) circle (2pt) node[below right] {$0$};
+		\fill (1,0) circle (2pt) node[below] {$1$};
+		\node[below] at (0,-1.4) {$\times$};
+	\end{scope}
+\end{tikzpicture}
+
+\section{解析函数的级数理论}
+\subsection{复变函数项级数与一致收敛}
+\begin{knowledge}{部分和与一致收敛}
+	
+	Def 部分和函数：$S_n(z)=\sum\limits_{k=0}^{n}f_k(z)$.
+	
+	Def 一致收敛：$\forall\varepsilon>0$，$\exists N(\varepsilon)$，$\forall n>N$，对一切$z\in E$都有$|S_n(z)-f(z)|<\varepsilon$，则称$\sum f_n$在$E$上一致收敛于$f$.
+	
+	Thm（Cauchy一致收敛准则）：一致收敛$\iff$ $\forall\varepsilon>0$，$\exists N$，当$n>N$、$p\in N_+$时，对一切$z\in E$有$|S_{n+p}(z)-S_n(z)|<\varepsilon$.
+	
+\end{knowledge}
+\begin{knowledge}{Weierstrass判别法（M判别法）}
+	
+	若存在正数列$M_n$，使$\forall z\in E$，$|f_n(z)|\le M_n$，且$\sum\limits_{n=0}^{\infty}M_n$收敛，
+	则$\sum\limits_{n=0}^{\infty}f_n(z)$在$E$上绝对收敛且一致收敛；$\sum M_n$称为优级数.
+	
+\end{knowledge}
+\begin{knowledge}{连续性与逐项积分}
+	
+	Thm：若$\sum f_n$各项在$E$连续，且一致收敛于$f$，则$f=\sum f_n$在$E$连续.
+	
+	Thm：若$\sum f_n$各项在曲线$C$上连续，且一致收敛于$f$，则可逐项积分：
+	\[
+	\int_C f(z)\,dz=\sum_{n=0}^{\infty}\int_C f_n(z)\,dz.
+	\]
+	
+\end{knowledge}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{内闭一致收敛与Weierstrass定理}
+		
+		Def：级数在$D(a,R)$中内闭一致收敛$\iff$ $\forall\rho$（$0<\rho<R$），在闭圆盘$\overline{D(a,\rho)}$上一致收敛.
+		
+		Thm（Weierstrass）：设$f_n$在$\Omega$内解析，$\sum f_n$在$\Omega$内闭一致收敛于$f$，则
+		
+		1$^\circ$ $f(z)=\sum f_n(z)$在$\Omega$内解析；
+		
+		2$^\circ$ $f^{(m)}(z)=\sum f_n^{(m)}(z)$（可逐项求导）；
+		
+		3$^\circ$ $\sum f_n^{(m)}$在$\Omega$内闭一致收敛于$f^{(m)}$.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.8);
+		\fill[LightBlue] (0,0) circle (1.1);
+		\draw[thick, DarkRed] (0,0) circle (1.1);
+		\draw[dashed, gray] (0,0) -- (1.8,0) node[midway, above] {$R$};
+		\draw[dashed, gray] (0,0) -- (0,-1.1) node[midway, left] {$\rho$};
+		\fill (0,0) circle (2pt) node[below left] {$a$};
+		\node[SkyBlue, above right] at (1.1,1.3) {$D(a,R)$};
+		\node[DarkRed, below] at (0,-1.9) {$\overline{D(a,\rho)}$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{幂级数与收敛半径}
+\begin{knowledge}{幂级数与Abel定理}
+	
+	幂级数：$\sum\limits_{n=0}^{\infty}c_n(z-a)^n=c_0+c_1(z-a)+\cdots+c_n(z-a)^n+\cdots$.
+	
+	Abel Thm：若幂级数在某点$z_1\neq a$收敛，则它在$D(a,|z_1-a|)$内绝对收敛且内闭一致收敛.
+	
+	推论：若在$z_2$发散，则当$|z-a|>|z_2-a|$时发散.
+	
+	Def 收敛半径：$R=\sup\{|z-a|:\ \text{级数在}z\text{收敛}\}$.
+	
+\end{knowledge}
+\begin{knowledge}{Cauchy-Hadamard公式}
+	
+	若$\lim\limits_{n\to\infty}\left|\dfrac{c_{n+1}}{c_n}\right|=\ell$，或$\lim\limits_{n\to\infty}\sqrt[n]{|c_n|}=\ell$，或$\varlimsup\limits_{n\to\infty}\sqrt[n]{|c_n|}=\ell$，则
+	\[
+	R=\begin{cases} \dfrac{1}{\ell}, & 0<\ell<\infty,\\[4pt] 0, & \ell=\infty,\\[4pt] \infty, & \ell=0. \end{cases}
+	\]
+	
+\end{knowledge}
+\category{求收敛半径}
+\begin{question}
+	
+	求下列幂级数的收敛半径与收敛圆：(1)$\sum\limits_{n=1}^{\infty}\dfrac{z^n}{n^2}$；(2)$\sum\limits_{n=0}^{\infty}\cos(in)(z-1)^n$；(3)$\sum\limits_{n=0}^{\infty}n!\,z^n$.
+	
+\end{question}
+(1)$c_n=\dfrac{1}{n^2}$，$\left|\dfrac{c_{n+1}}{c_n}\right|=\dfrac{n^2}{(n+1)^2}=\dfrac{1}{(1+\frac{1}{n})^2}\to1$，$\ell=1$，$R=1$.
+
+(2)$c_n=\cos(in)=\dfrac{e^{-n}+e^{n}}{2}$，$\dfrac{c_{n+1}}{c_n}=\dfrac{e^{n+1}+e^{-(n+1)}}{e^n+e^{-n}}\to e$，$\ell=e$，$R=\dfrac{1}{e}$，收敛圆$|z-1|<\dfrac{1}{e}$.
+
+(3)$c_n=n!$，$\left|\dfrac{c_{n+1}}{c_n}\right|=n+1\to\infty$，$\ell=\infty$，$R=0$，只在$z=0$收敛.
+
+注（常用估计）：$|e^z|=|e^{x+iy}|=e^x|e^{iy}|=e^x\sqrt{\cos^2y+\sin^2y}=e^x=e^{\operatorname{Re}z}$.
+\begin{knowledge}{和函数解析性与Taylor定理}
+	
+	Thm：幂级数的和函数$f(z)$在其收敛圆盘内解析，且可逐项求导.
+	
+	Taylor Thm：$f$在$\Omega$解析，$a\in\Omega$，只要$D(a,R)\subset\Omega$，则
+	\[
+	f(z)=\sum_{n=0}^{\infty}c_n(z-a)^n,\quad
+	c_n=\frac{f^{(n)}(a)}{n!}=\frac{1}{2\pi i}\int_{\partial D(a,\rho)}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta\quad(0<\rho<R).
+	\]
+	
+	Thm：若$0<R<\infty$，则$f$在$\partial D(a,R)$上至少有一个奇点；若$f$在$z_0$解析，$a$为离$z_0$最近的奇点，则$R=|a-z_0|$.
+	
+	例：$e^z,\cos z,\sin z$：$R=+\infty$；$\dfrac{\sin z}{z}$：$z=0$可去（$\lim\limits_{z\to0}\dfrac{\sin z}{z}=1$），$R=+\infty$；$\dfrac{1}{1-z}$：$z=1$为极点（趋于无穷），在$0$展开$R=1$；$\ln(1+z)$在$0$展开：奇点$-1$，$R=1$；$(1+z)^\alpha$在$0$展开：一般$R=1$，若$\alpha$为非负整数则$R=+\infty$.
+	
+\end{knowledge}
+\subsection{展开法与常用展开式}
+\begin{knowledge}{直接法}
+	
+	1$^\circ$ 求$f^{(n)}(z)$；2$^\circ$ 代入$z=z_0$；3$^\circ$ 写出$\dfrac{f^{(n)}(z_0)}{n!}$；4$^\circ$ 写出级数并求收敛半径：
+	\[
+	f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n.
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{间接法（套用已知展开）}
+	
+	\[
+	e^z=\sum_{n=0}^{\infty}\frac{z^n}{n!},\quad
+	\sin z=\sum_{n=0}^{\infty}\frac{(-1)^n z^{2n+1}}{(2n+1)!},\quad
+	\cos z=\sum_{n=0}^{\infty}\frac{(-1)^n z^{2n}}{(2n)!};
+	\]
+	\[
+	\frac{1}{1-z}=\sum_{n=0}^{\infty}z^n,\quad \frac{1}{1+x}=1-x+x^2-\cdots\quad(|z|<1);
+	\]
+	\[
+	\ln(1+z)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}z^n,\quad
+	(1+z)^\alpha=\sum_{n=0}^{\infty}C_\alpha^n z^n\quad(|z|<1);
+	\]
+	\[
+	(1+z)^{-2}=\sum_{n=0}^{\infty}(-1)^n(n+1)z^n,\quad
+	(1+z)^{-\alpha}=\sum_{n=0}^{\infty}(-1)^n C_{n+\alpha-1}^{\,n}z^n.
+	\]
+	技巧：把$e^z$在$z=a$处展开：$e^z=e^{a+(z-a)}=e^a\sum\limits_{n=0}^{\infty}\dfrac{(z-a)^n}{n!}$；
+	把有理函数拆成$\dfrac{A}{1-u}=A\sum\limits_{n=0}^{\infty}u^n$，再把$u$换回$z-z_0$.
+	
+	求收敛半径：1$^\circ$ 奇点距离；2$^\circ$ 对$\sum c_n(z-z_0)^n$用Cauchy-Hadamard公式.
+	
+\end{knowledge}
+\subsection{Laurent级数与Laurent定理}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{Laurent级数}
+		
+		Def：$\sum\limits_{n=-\infty}^{\infty}c_n(z-a)^n=\cdots+c_{-n}(z-a)^{-n}+\cdots+c_{-1}(z-a)^{-1}+c_0+c_1(z-a)+\cdots$.
+		其中负幂部分要求$|z-a|>r$；正幂部分收敛半径为$R$.
+		
+		Thm：设$R>r\ge0$，收敛区域为圆环$r<|z-a|<R$；级数在其中绝对收敛且内闭一致收敛于一解析函数$f(z)$，并可逐项求导$p$次.
+		
+		Laurent Thm：设$f$在圆环$B(r,R)$内解析（$a$可以是孤立奇点，不能是非孤立奇点），则$f$在$B(r,R)$内可展成Laurent级数，
+		\[
+		c_n=\frac{1}{2\pi i}\int_{\partial D(a,\rho)}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta\quad(r<\rho<R,\ n\in Z).
+		\]
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\fill[LightBlue] (0,0) circle (1.8);
+		\fill[white] (0,0) circle (0.8);
+		\draw[thick, SkyBlue] (0,0) circle (1.8);
+		\draw[thick, DarkRed] (0,0) circle (0.8);
+		\draw[dashed, gray] (0,0) -- (0.8,0) node[midway, above] {$r$};
+		\draw[dashed, gray] (0,0) -- (135:1.8) node[midway, above left] {$R$};
+		\fill (0,0) circle (2pt) node[below right] {$a$};
+		\node[gray] at (45:1.3) {$B(r,R)$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\category{圆环上的Laurent展开}
+\begin{question}
+	
+	把$f(z)=\dfrac{z^2+1}{(z-1)(z-2)}$在$1<|z|<2$和$2<|z|<\infty$展成Laurent级数.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	拆项：$f(z)=1+\dfrac{5}{z-2}-\dfrac{2}{z-1}$.
+	
+	(1)$1<|z|<2$：$\dfrac{5}{z-2}=-\dfrac{5}{2}\cdot\dfrac{1}{1-\frac{z}{2}}$，$-\dfrac{2}{z-1}=-\dfrac{2}{z}\cdot\dfrac{1}{1-\frac{1}{z}}$，
+	\[
+	f(z)=1-\frac{5}{2}\sum_{n=0}^{\infty}\left(\frac{z}{2}\right)^n-\frac{2}{z}\sum_{n=0}^{\infty}z^{-n}.
+	\]
+	(2)$2<|z|<\infty$：$\dfrac{5}{z-2}=\dfrac{5}{z}\cdot\dfrac{1}{1-\frac{2}{z}}$，$-\dfrac{2}{z-1}=-\dfrac{2}{z}\cdot\dfrac{1}{1-\frac{1}{z}}$，
+	\[
+	f(z)=1+\frac{5}{z}\sum_{n=0}^{\infty}\left(\frac{2}{z}\right)^n-\frac{2}{z}\sum_{n=0}^{\infty}\left(\frac{1}{z}\right)^n.
+	\]
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.55, baseline=(current bounding box.north)]
+		\begin{scope}
+			\fill[LightBlue] (0,0) circle (2);
+			\fill[white] (0,0) circle (1);
+			\draw[thick, SkyBlue] (0,0) circle (2);
+			\draw[thick, DarkRed] (0,0) circle (1);
+			\fill (0,0) circle (2pt) node[below right] {$0$};
+			\node[below] at (0,-2.4) {$1<|z|<2$};
+		\end{scope}
+		\begin{scope}[shift={(0,-6.2)}]
+			\fill[LightBlue] (0,0) circle (2.6);
+			\fill[white] (0,0) circle (2);
+			\draw[dashed, SkyBlue] (0,0) circle (2.6);
+			\draw[thick, DarkRed] (0,0) circle (2);
+			\fill (0,0) circle (2pt) node[below right] {$0$};
+			\node[below] at (0,-3.0) {$2<|z|<\infty$};
+		\end{scope}
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{question}
+	
+	在$\sqrt2<|z-i|<\sqrt5$内展开$\dfrac{1}{z-2}$与$\dfrac{1}{1-z}$.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	注意$|2-i|=\sqrt5$，$|1-i|=\sqrt2$.
+	
+	\[
+	\frac{1}{z-2}=\frac{1}{(z-i)-(2-i)}=-\frac{1}{2-i}\cdot\frac{1}{1-\frac{z-i}{2-i}}=-\frac{1}{2-i}\sum_{n=0}^{\infty}\left(\frac{z-i}{2-i}\right)^n
+	\]
+	（用$|z-i|<\sqrt5$）；
+	\[
+	\frac{1}{1-z}=\frac{1}{(1-i)-(z-i)}=-\frac{1}{z-i}\cdot\frac{1}{1-\frac{1-i}{z-i}}=-\frac{1}{z-i}\sum_{n=0}^{\infty}\left(\frac{1-i}{z-i}\right)^n
+	\]
+	（用$|z-i|>\sqrt2$）.
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.6, baseline=(current bounding box.north)]
+		\fill[LightBlue] (0,0) circle (2.236);
+		\fill[white] (0,0) circle (1.414);
+		\draw[thick, SkyBlue] (0,0) circle (2.236);
+		\draw[thick, DarkRed] (0,0) circle (1.414);
+		\fill (0,0) circle (2pt) node[above left] {$i$};
+		\fill (1,-1) circle (2pt) node[below right] {$1$};
+		\fill (2,-1) circle (2pt) node[below right] {$2$};
+		\node[gray, above] at (0,2.4) {$\sqrt2<|z-i|<\sqrt5$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{孤立奇点及其分类}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{孤立奇点与主要部分}
+		
+		Def 孤立奇点：$f$在$D(a,r)\setminus\{a\}$内解析，则$a$为$f$的孤立奇点.
+		
+		Def 解析部分：$\sum\limits_{n=0}^{\infty}c_n(z-a)^n$；主要部分：$\sum\limits_{n=1}^{\infty}c_{-n}(z-a)^{-n}$.
+		
+		Def 可去奇点：主要部分为$0$.
+		
+		Def 极点：主要部分只有有限多项不为$0$；若主要部分为$c_{-m}(z-a)^{-m}+\cdots+c_{-1}(z-a)^{-1}$（$c_{-m}\neq0$），则$a$为$m$阶极点.
+		
+		Def 本性奇点：主要部分有无限多项不为$0$.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\fill[LightBlue] (0,0) circle (1.4);
+		\fill[white] (0,0) circle (0.15);
+		\draw[thick, SkyBlue] (0,0) circle (1.4);
+		\draw[thick, DarkRed] (0,0) circle (0.15);
+		\fill (0,0) circle (1.5pt) node[below right] {$a$};
+		\node[below] at (0,-1.7) {$D(a,r)\setminus\{a\}$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{可去奇点判别法}
+	
+	下列等价：
+	
+	1$^\circ$ $f$在$a$的主要部分为$0$；
+	
+	2$^\circ$ $\lim\limits_{z\to a}f(z)=b$存在有限；
+	
+	3$^\circ$ $f$在$a$某去心邻域内有界.
+	
+\end{knowledge}
+\begin{knowledge}{m阶极点判别法}
+	
+	1$^\circ$ 主要部分为$c_{-m}(z-a)^{-m}+\cdots+c_{-1}(z-a)^{-1}$，$c_{-m}\neq0$；
+	
+	2$^\circ$ 在$D(a,r)\setminus\{a\}$内$f(z)=\dfrac{\varphi(z)}{(z-a)^m}$，$\varphi$在$D(a,r)$解析且$\varphi(a)\neq0$；
+	
+	3$^\circ$ $a$为$\dfrac{1}{f(z)}$的$m$阶零点.
+	
+	Thm（极点判别法）：$a$为$f$的极点$\iff$ $\lim\limits_{z\to a}f(z)=\infty$.
+	
+\end{knowledge}
+\begin{knowledge}{本性奇点判别法与逼近}
+	
+	Thm：$a$为$f$的本性奇点$\iff$ $\lim\limits_{z\to a}f(z)$不存在且不是$\infty$.
+	
+	Thm：$z=a$为$f(z)$的本性奇点$\iff$ $z=a$为$\dfrac{1}{f(z)}$的本性奇点.
+	
+	Weierstrass Thm：若$a$为$f$的本性奇点，则$\forall A\in C_\infty$，存在收敛于$a$的序列$\{a_n\}$，使$\lim\limits_{n\to\infty}f(a_n)=A$（本性奇点附近可任意精度逼近任何值）.
+	
+\end{knowledge}
+\begin{knowledge}{Picard定理}
+	
+	Picard大定理：若$a$为$f$的本性奇点，则对每个$A\neq\infty$，除掉可能一个例外值$A_0$外，必有趋于$a$的序列$\{z_n\}$，使$f(z_n)=A$.
+	
+	Picard小定理：设$f$是整函数，若$\exists a,b\in C$（$a\neq b$），使$f(C)\subset C\setminus\{a,b\}$，则$f$是常值函数.
+	
+\end{knowledge}
+
+\section{第七讲\quad 整函数、亚纯函数、留数与辐角原理}
+\subsection{无穷远点奇点与整函数}
+\begin{knowledge}{整函数在无穷远的分类}
+	
+	设$f(z)$为整函数，Taylor展开$f(z)=\sum\limits_{n=0}^{\infty}b_nz^n$，则
+	
+	1$^\circ$ $z=\infty$为$f(z)$的可去奇点$\iff$ $f(z)$为常数；
+	
+	2$^\circ$ $z=\infty$为$f(z)$的$m\ge1$阶极点$\iff$ $f(z)$是一个$m$次多项式；
+	
+	3$^\circ$ $z=\infty$为$f(z)$的本性奇点$\iff$ 无穷多个$b_n\neq0$（超越整函数，Taylor展式无穷多项）.
+	
+\end{knowledge}
+\begin{knowledge}{代数基本定理}
+	
+	若$P(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0$（系数为复数，$n\ge1$），则$P(z)$在复平面至少有一个零点.
+	
+	（证明思路：若$P$无零点，则$\dfrac{1}{P}$为有界整函数，由Liouville定理为常数，矛盾.）
+	
+\end{knowledge}
+\subsection{亚纯函数与有理函数}
+\begin{knowledge}{亚纯函数}
+	
+	Def 亚纯函数（只有极点）：在区域$\Omega$内除极点外无其他类型奇点的解析函数.
+	
+	Thm：设$f(z)$是$C$中的亚纯函数，则$f(z)$为有理函数$\iff$ $\infty$是$f(z)$的可去奇点或极点.
+	
+	Def 超越亚纯函数：非有理的亚纯函数.
+	
+	注：$\infty$处的性态须作代换$w=\dfrac{1}{z}$，讨论$\varphi(w)=f\left(\dfrac{1}{w}\right)$在$w=0$的性态.
+	
+\end{knowledge}
+\category{无穷远与非孤立奇点}
+\begin{question}
+	
+	讨论$f(z)=\dfrac{1}{(z-1)(z-2)}$在$\infty$的奇点类型；并说明$\dfrac{1}{\cos z}$的$\infty$、$\dfrac{1}{\cos\frac{1}{z-1}}$的$z=1$均为非孤立奇点.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	令$\varphi(w)=f\left(\dfrac{1}{w}\right)=\dfrac{w^2}{(1-w)(1-2w)}$. 原始要求$z\neq0$（即$w\neq0$），但$w=0$时$\varphi$恰好有零点（二阶），故$w=0$可去，即$\infty$为$f$的可去奇点（且为二阶零点）.
+	
+	$\dfrac{1}{\cos z}$的极点$z_k=\left(k+\dfrac{1}{2}\right)\pi\to\infty$，故$\infty$为极点的聚点，是非孤立奇点；
+	
+	$\dfrac{1}{\cos\frac{1}{z-1}}$的极点$z_k=1+\dfrac{1}{\left(k+\frac{1}{2}\right)\pi}\to1$，故$z=1$为极点的聚点，是非孤立奇点.
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.6,0) -- (3.0,0) node[right] {$x$};
+		\foreach \k in {0,1,2,3,4,5}
+		{
+			\pgfmathsetmacro{\x}{1+1/((\k+0.5)*3.14159)}
+			\fill (\x,0) circle (1.5pt);
+		}
+		\fill (1,0) circle (2pt) node[below] {$1$};
+		\node[above] at (1.7,0.25) {$z_k\to1$};
+		\node[gray, below] at (1.6,-0.5) {极点聚于$1$};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{无穷远留数与留数定理}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{留数与无穷远留数}
+		
+		Def：设$f$在$0<|z-a|<r$内解析，$a$为孤立奇点，$0<\rho<r$，
+		\[
+		\operatorname{Res}(f,a)=\frac{1}{2\pi i}\int_{\partial D(a,\rho)}f(z)\,dz.
+		\]
+		Def：设$f$在$R<|z|<+\infty$内解析，$R<\rho<+\infty$，
+		\[
+		\operatorname{Res}(f,\infty)=-\frac{1}{2\pi i}\int_{\partial D(0,\rho)}f(z)\,dz\quad(\text{顺时针}).
+		\]
+		算法：
+		
+		1$^\circ$ 定义（负向积分）；
+		
+		2$^\circ$ $\operatorname{Res}(f,\infty)=-\operatorname{Res}\left(\dfrac{1}{w^2}f\left(\dfrac{1}{w}\right),0\right)$；
+		
+		3$^\circ$ $\sum\limits_{k=1}^{m}\operatorname{Res}(f,z_k)+\operatorname{Res}(f,\infty)=0$；
+		
+		4$^\circ$ 有理函数$f=\dfrac{P}{Q}$：$\deg Q\ge\deg P+2\Rightarrow\operatorname{Res}=0$；$\deg Q=\deg P+1\Rightarrow\operatorname{Res}=-\dfrac{P\text{首系}}{Q\text{首系}}$.
+		
+		例：$\operatorname{Res}\left(\dfrac{1}{z},\infty\right)=-1$.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[thick, SkyBlue] (0,0) circle (1.6);
+		\draw[thick, SkyBlue, ->] (0:1.6) arc (0:-50:1.6);
+		\fill (-0.5,0.3) circle (1.5pt) node[above] {$z_1$};
+		\fill (0.4,-0.3) circle (1.5pt) node[below] {$z_2$};
+		\fill (0.2,0.6) circle (1.5pt) node[above right] {$z_3$};
+		\draw[dashed, gray] (0,0) -- (1.6,0) node[midway, below] {$\rho$};
+		\fill (0,0) circle (1.5pt) node[below left] {$0$};
+		\node[gray, below] at (0,-1.9) {顺时针（负向）};
+	\end{tikzpicture}
+	
+\end{minipage}
+\begin{knowledge}{留数定理与留数总和}
+	
+	Thm（留数定理）：$\displaystyle\int_{\partial\Omega}f(z)\,dz=2\pi i\sum_{k=1}^{m}\operatorname{Res}(f,z_k)$（$z_k$为$\Omega$内奇点）.
+	
+	Thm：若$f(z)$除有限个孤立奇点$z_1,z_2,\cdots,z_m,\infty$外解析，则
+	\[
+	\sum_{k=1}^{m}\operatorname{Res}(f,z_k)+\operatorname{Res}(f,\infty)=0.
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{极点留数公式}
+	
+	$m$阶极点：
+	\[
+	\operatorname{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{\,m-1}}{dz^{\,m-1}}\left[(z-z_0)^m f(z)\right].
+	\]
+	一阶极点例：$f(z)=\dfrac{5z-2}{z(z-1)}$：
+	\[
+	\operatorname{Res}(f,0)=\lim_{z\to0}\frac{5z-2}{z-1}=2.
+	\]
+	二阶极点：$f(z)=\dfrac{\varphi(z)}{(z-a)^2}$（$\varphi$在$a$解析）：$\operatorname{Res}(f,a)=\varphi'(a)$.
+	
+\end{knowledge}
+\subsection{辐角原理与Rouché定理}
+\begin{knowledge}{两个引理}
+	
+	Lemma 1：设$f$在$|z-a|<r$中解析，$a$为$n$阶零点，则$a$为$\dfrac{f'}{f}$的一阶极点，$\operatorname{Res}\left(\dfrac{f'}{f},a\right)=n$；
+	
+	设$g$在$|z-b|<r$中除$b$外解析，$b$为$g$的$m$阶极点，则$b$为$\dfrac{g'}{g}$的一阶极点，$\operatorname{Res}\left(\dfrac{g'}{g},b\right)=-m$.
+	
+	Lemma 2：$\Omega$区域，$K\subset\Omega$有界闭集；若$f$是$\Omega$中不恒为$0$的亚纯函数，则$f$在$K$中至多有有限个极点和零点.
+	
+\end{knowledge}
+\begin{knowledge}{辐角原理}
+	
+	$\Omega$区域，$W\subset\Omega$有界区域，$C=\partial W\subset\Omega$为简单闭曲线（复围线）. 若$f$在$\Omega$中亚纯且在$\partial W$上无零点、极点，则
+	\[
+	\frac{1}{2\pi i}\int_{\partial W}\frac{f'(z)}{f(z)}\,dz=N(f,C)-P(f,C),
+	\]
+	其中$N$为$W$内零点个数（$n$阶算$n$个），$P$为极点个数（按阶计）.
+	
+	且
+	\[
+	N(f,C)-P(f,C)=\frac{\Delta_C\arg f(z)}{2\pi}\quad(\text{绕}C\text{一圈辐角的改变量除以}2\pi).
+	\]
+	
+\end{knowledge}
+\begin{knowledge}{Rouché定理}
+	
+	若$f,g$在开集$\Omega$内及$C$上解析，且在$C$上$|f|>|g|$，则$f+g$与$f$在$C$内有相同的零点个数：
+	\[
+	N(f+g,C)=N(f,C).
+	\]
+	
+\end{knowledge}
+\category{Rouché计根}
+\begin{question}
+	
+	求$z^4+6z+3=0$在$|z|<1$和$1<|z|<2$内根的个数.
+	
+\end{question}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	当$|z|=1$时：$|z^4+3|\le4<6=|6z|$，
+	$\therefore z^4+6z+3$与$6z$在$|z|<1$内有相同零点个数，即$1$个根.
+	
+	当$|z|=2$时：$|6z+3|\le15<16=|z^4|$，
+	$\therefore z^4+6z+3$与$z^4$在$|z|<2$内有相同零点个数，即$4$个根.
+	
+	$\therefore$ 在$1<|z|<2$内有$4-1=3$个根.
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.75, baseline=(current bounding box.north)]
+		\fill[LightBlue] (0,0) circle (2);
+		\fill[LightPink] (0,0) circle (1);
+		\draw[thick, SkyBlue] (0,0) circle (2);
+		\draw[thick, DarkRed] (0,0) circle (1);
+		\fill (0,0) circle (1.5pt) node[below right] {$0$};
+		\node[DarkRed] at (0,0.5) {$1$根};
+		\node[SkyBlue] at (0,1.5) {$3$根};
+		\node[below] at (0,-2.3) {内$1$根，环$3$根};
+	\end{tikzpicture}
+	
+\end{minipage}
+\subsection{零点扰动与开映射定理}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{零点扰动与开映射}
+		
+		Thm：设$b=f(a)$，$a$是$f(z)-b$的$m$阶零点. 则$\exists\varepsilon_0>0$，使$\forall\varepsilon\in(0,\varepsilon_0]$，$\exists\delta>0$，对满足$0<|A-b|<\delta$的每个$A$，$f(z)-A$在$|z-a|<\varepsilon$内有$m$个不同的一阶零点.
+		
+		Thm（开映射定理）：$\Omega$区域，$f$在$\Omega$解析；若$f$在$\Omega$不为常数，则$f(\Omega)$为区域（开集）.
+		
+	\end{knowledge}
+	
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+		\begin{scope}[shift={(-2.2,0)}]
+			\fill[LightBlue] (0,0) circle (1.1);
+			\draw[thick, SkyBlue] (0,0) circle (1.1);
+			\fill (0,0) circle (2pt) node[below] {$a$};
+			\node[above] at (0,1.3) {$|z-a|<\varepsilon$};
+		\end{scope}
+		\begin{scope}[shift={(2.2,0)}]
+			\fill[LightPink] (0,0) circle (1.1);
+			\draw[thick, DarkRed] (0,0) circle (1.1);
+			\fill (0,0) circle (2pt) node[below] {$b$};
+			\node[above] at (0,1.3) {$|w-b|<\delta$};
+		\end{scope}
+		\draw[->, thick] (-0.9,0) -- (0.9,0) node[midway, above] {$f$};
+	\end{tikzpicture}
+	
+\end{minipage}
+
+
 \end{document}

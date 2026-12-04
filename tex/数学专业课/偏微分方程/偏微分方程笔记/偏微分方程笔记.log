@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  16 OCT 2026 11:05
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  3 DEC 2026 11:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1560,20 +1560,20 @@ LaTeX Font Info:    Trying to load font information for U+rsfs on input line 1.
 
 (d:/Software/LaTeX/texlive/2026/texmf-dist/tex/latex/jknapltx/ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
-))
+)
+[1
+
+])
 \tf@toc=\write5
 \openout5 = `偏微分方程笔记.toc'.
 
-
-[1
-
-]
+ [2]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \hskip 10.0pt
 (hyperref)                replaced by space on input line 141.
 
-[2]
+[3]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \hskip 10.0pt
@@ -1584,7 +1584,7 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 208--237
 [][]  [] 
  []
 
-[3]
+[4]
 Overfull \hbox (20.71442pt too wide) detected at line 284
 []\OML/cmm/m/it/10 u\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 (\OML/cm
 m/m/it/10 t\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; t\OT1/cmr/m/n/10 ) = [] \OMS/cms
@@ -1604,7 +1604,7 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 275--306
 [][]  [] 
  []
 
-[4]
+[5]
 Overfull \hbox (16.66666pt too wide) in paragraph at lines 317--349
 [][]  [] 
  []
@@ -1619,12 +1619,12 @@ Overfull \hbox (1.66666pt too wide) in paragraph at lines 370--407
 []  []
  []
 
-[5]
+[6]
 Overfull \hbox (1.66666pt too wide) in paragraph at lines 423--465
 []  []
  []
 
-[6] [7] [8]
+[7] [8] [9]
 Overfull \hbox (25.38591pt too wide) detected at line 587
 [][] [] \OML/cmm/m/it/10 dy \OT1/cmr/m/n/10 = [][] \OML/cmm/m/it/10 d^^Z [][] [
 ] dS \OT1/cmr/m/n/10 = [][] [] \OMS/cmsy/m/n/10 ^^A \OML/cmm/m/it/10 C[]^^Z[] d
@@ -1637,7 +1637,7 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 578--625
 [][]  [] 
  []
 
-[9] [10]
+[10] [11]
 Overfull \hbox (1.66666pt too wide) in paragraph at lines 661--685
 []  [] 
  []
@@ -1653,12 +1653,12 @@ cmm/m/it/10 r[] dS[] \OT1/cmr/m/n/10 = [] [][] \OML/cmm/m/it/10 u\OT1/cmr/m/n/1
 ML/cmm/m/it/10 dS[]:
  []
 
-[11]
+[12]
 Overfull \hbox (16.66666pt too wide) in paragraph at lines 732--773
 [][]  [] 
  []
 
-[12]
+[13]
 Overfull \hbox (2.67725pt too wide) in paragraph at lines 826--827
  [][] 
  []
@@ -1668,7 +1668,7 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 798--828
 [][]  [] 
  []
 
-[13] [14]
+[14] [15]
 Overfull \hbox (107.8119pt too wide) detected at line 895
 \OT1/cmr/m/n/10 1 = [][] \OML/cmm/m/it/10 ^^Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 
 x\OT1/cmr/m/n/10 ) \OML/cmm/m/it/10 dx \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 C[] [
@@ -1683,7 +1683,7 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 881--918
 [][]  [] 
  []
 
-[15]
+[16]
 Overfull \hbox (9.55031pt too wide) detected at line 944
 \OML/cmm/m/it/10 u[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x[]\OT1/cmr/m/n/10 ) = []
  [][] \OML/cmm/m/it/10 u[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 ) 
@@ -1705,12 +1705,12 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 929--971
 [][]  [] 
  []
 
-[16]
+[17]
 Overfull \hbox (16.66666pt too wide) in paragraph at lines 990--1040
 [][]  [] 
  []
 
-[17] [18]
+[18] [19]
 Overfull \hbox (24.83792pt too wide) detected at line 1119
 [] \OT1/cmr/m/n/10 = [] [] = \OMS/cmsy/m/n/10 ^^@[] [] \OML/cmm/m/it/10 ;
  []
@@ -1725,12 +1725,12 @@ Overfull \hbox (1.66666pt too wide) in paragraph at lines 1094--1139
 []  [] 
  []
 
-[19] [20]
+[20] [21]
 Overfull \hbox (1.66666pt too wide) in paragraph at lines 1225--1258
 []  [] 
  []
 
-[21] [22]
+[22] [23]
 Overfull \hbox (26.08424pt too wide) detected at line 1337
 \U/msa/m/n/10 ) \OML/cmm/m/it/10 J \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 C \OT1
 /cmr/m/n/10 (\OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^@ j\OML/cmm/m/it/10 x\OMS/
@@ -1745,6 +1745,61 @@ Overfull \hbox (16.66666pt too wide) in paragraph at lines 1317--1359
 [][]  [] 
  []
 
+[24] [25] [26] [27]
+Overfull \hbox (50.32442pt too wide) detected at line 1514
+[][] [][] \OT1/cmr/m/n/10 ^^H [] \OML/cmm/m/it/10 dy ds \OT1/cmr/m/n/10 = \OMS/
+cmsy/m/n/10 ^^@ [][] \OT1/cmr/m/n/10 ^^H(\OML/cmm/m/it/10 y; t\OT1/cmr/m/n/10 )
+\OML/cmm/m/it/10 f\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x \OMS/cmsy/m/n/10 ^^@ \OML
+/cmm/m/it/10 y; \OT1/cmr/m/n/10 0) \OML/cmm/m/it/10 dy \OT1/cmr/m/n/10 + [] [][
+] ^^H(\OML/cmm/m/it/10 y; s\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 f\OT1/cmr/m/n/10 (
+\OML/cmm/m/it/10 x \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 y; t \OMS/cmsy/m/n/10 
+^^@ \OML/cmm/m/it/10 s\OT1/cmr/m/n/10 ) \OML/cmm/m/it/10 dy \OT1/cmr/m/n/10 + [
+][] [][](^^H[] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 ^^A[]^^H)\OML/cmm/m/it/10 f
+ dy ds;
+ []
+
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1521--1559
+[]  [] 
+ []
+
+[28]
+Overfull \hbox (10.73262pt too wide) in paragraph at lines 1598--1599
+ [][] 
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1560--1600
+[][]  [] 
+ []
+
+[29]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1646--1679
+[][]  [] 
+ []
+
+[30] [31] [32] [33]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 1848.
+
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1851--1886
+[]  [] 
+ []
+
+[34] [35]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1928--1959
+[][]  [] 
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1975--2017
+[][]  [] 
+ []
+
+[36] [37]
 
 Package caption Warning: Unused \captionsetup[table] on input line 121.
 See the caption package documentation for explanation.
@@ -1757,28 +1812,21 @@ See the caption package documentation for explanation.
 Package caption Warning: Unused \captionsetup[subfigure] on input line 129.
 See the caption package documentation for explanation.
 
-[23] [24] (./偏微分方程笔记.aux)
+[38] (./偏微分方程笔记.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
  ***********
-
-
-Package rerunfilecheck Warning: File `偏微分方程笔记.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `偏微分方程笔记.out':
-(rerunfilecheck)             Before: A6EFD10CB1EFE619F1CB25DB8EC541FB;2457
-(rerunfilecheck)             After:  E48191881494AD6D3D414D0BC1E18455;2846.
+Package rerunfilecheck Info: File `偏微分方程笔记.out' has not changed.
+(rerunfilecheck)             Checksum: 52D1EE167972013895A79A2B7DED2F16;4807.
  ) 
 Here is how much of TeX's memory you used:
- 32875 strings out of 468168
- 713960 string characters out of 5429579
- 1322391 words of memory out of 5000000
- 60996 multiletter control sequences out of 15000+600000
+ 33508 strings out of 468168
+ 731173 string characters out of 5429579
+ 1323391 words of memory out of 5000000
+ 61629 multiletter control sequences out of 15000+600000
  634484 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,12n,111p,421b,697s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,14n,111p,421b,697s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 偏微分方程笔记.pdf (24 pages).
+Output written on 偏微分方程笔记.pdf (38 pages).

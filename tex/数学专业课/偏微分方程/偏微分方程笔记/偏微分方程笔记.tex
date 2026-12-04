@@ -1357,6 +1357,735 @@ $\therefore V \equiv v(\rho)$ 于 $\overline{B(0,\rho)}$ 上，特别地 $v(\rho
 	\end{tikzpicture}
 \end{minipage}
 
+\subsection{能量方法}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（唯一性的能量证明）}\quad 设 $U$ 有界开，$u_1, u_2 \in C^2(U) \cap C(\bar{U})$ 均为同一 Poisson 边值问题的解，则 $u_1 = u_2$.
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 令 $w = u_1 - u_2$，则
+\[
+\begin{cases}
+	\Delta w = 0 & \text{in } U, \\
+	w = 0 & \text{on } \partial U.
+\end{cases}
+\]
+由分部积分（Green 第一公式中两函数均取 $w$）：
+\[
+\underbrace{\int_U |Dw|^2\, dx}_{\text{能量}} = \int_U Dw \cdot Dw\, dx = \int_{\partial U} \frac{\partial w}{\partial \nu} \cdot \underbrace{w}_{=0}\, dS - \int_U \underbrace{\Delta w}_{=0} \cdot w\, dx = 0.
+\]
+$\therefore Dw \equiv 0$，$w$ 在每个连通分支上为常数；又 $w|_{\partial U} = 0$ 且 $w \in C(\bar{U})$，$\therefore w \equiv 0$ 于 $\bar{U}$，即 $u_1 = u_2$. $\blacksquare$
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定义（能量泛函）}\quad
+	\[
+	I[w] = \int_U \left[ \frac{1}{2} |Dw|^2 - w f \right] dx, \qquad w \in A = \{ w \in C^2(\bar{U}) : w = g \text{ 于 } \partial U \}.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（Dirichlet 原理）}\quad 设 $u \in A$，则
+	\[
+	-\Delta u = f \text{ 于 } U \quad \Longleftrightarrow \quad I[u] = \min_{w \in A} I[w].
+	\]
+\end{knowledge}
+
+\noindent\textbf{证明 1$^\circ$（解 $\Rightarrow$ 最小）}\quad 任取 $w \in A$，需证 $I[u] \leq I[w]$，即
+\[
+\int_U \frac{1}{2}|Du|^2 - uf\, dx \leq \int_U \frac{1}{2}|Dw|^2 - wf\, dx \iff \int_U |Du|^2\, dx \leq \int_U \frac{1}{2}|Dw|^2 + \frac{1}{2}|Du|^2 - (w-u)f\, dx.
+\]
+$\because \dfrac{|Du|^2 + |Dw|^2}{2} \geq |Du|\,|Dw| \geq Du \cdot Dw$，$\therefore$
+\[
+\begin{aligned}
+	\int_U \frac{1}{2}|Dw|^2 + \frac{1}{2}|Du|^2 - (w-u)f\, dx &\geq \int_U Du \cdot Dw - (w-u) f\, dx \\
+	&= \int_U |Du|^2 + Du \cdot D(w-u) - (w-u) f\, dx \\
+	&= \int_U |Du|^2\, dx + \int_{\partial U} \frac{\partial u}{\partial \nu} \underbrace{(w-u)}_{=0}\, dS - \int_U \underbrace{(\Delta u + f)}_{=0} (w-u)\, dx \\
+	&= \int_U |Du|^2\, dx,
+\end{aligned}
+\]
+故 $I[u] \leq I[w]$，即 $u$ 为最小元.
+
+\noindent\textbf{证明 2$^\circ$（最小 $\Rightarrow$ 解）}\quad 任取 $v \in C_c^\infty(U)$（$\operatorname{supp} v = \overline{\{x \in U : v(x) \neq 0\}} \subseteq U$），则 $\forall \tau \in \mathbb{R}$，$u + \tau v \in A$. 令
+\[
+i(\tau) = I[u+\tau v] = \int_U \left[ \frac{1}{2}|Du|^2 + \tau\, Du \cdot Dv + \frac{\tau^2}{2}|Dv|^2 - uf - \tau v f \right] dx.
+\]
+$\because i(0) = \min_{\tau \in \mathbb{R}} i(\tau)$，$\therefore i'(0) = 0$，即
+\[
+0 = \int_U Du \cdot Dv - vf\, dx = \int_{\partial U} \frac{\partial u}{\partial \nu} \underbrace{v}_{=0}\, dS - \int_U (\Delta u + f) v\, dx = \int_U (-\Delta u - f) v\, dx.
+\]
+取磨光子 $v(x) = \dfrac{1}{\varepsilon^n} \eta\left( \dfrac{x-x_0}{\varepsilon} \right)$（$\operatorname{supp} v \subseteq \overline{B(x_0,\varepsilon)} \subseteq U$），记 $h = -\Delta u - f$ 连续，则
+\[
+\left| \int_U h(x) \frac{1}{\varepsilon^n} \eta\left( \frac{x-x_0}{\varepsilon} \right) dx - h(x_0) \right| = \left| \int_U [h(x) - h(x_0)] \frac{1}{\varepsilon^n} \eta\left( \frac{x-x_0}{\varepsilon} \right) dx \right| \leq \sup_{x \in \overline{B(x_0,\varepsilon)}} |h(x) - h(x_0)| \to 0,
+\]
+令 $\varepsilon \to 0$ 得 $h(x_0) = 0$；由 $x_0$ 任意，$-\Delta u = f$ 于 $U$. $\blacksquare$
+
+\subsection{热传导方程的导出与基本解}
+
+\noindent\textbf{物理导出}\quad 设 $u(x,t)$ 为温度（或浓度），通量密度 $F = -a\,Du$（$a>0$）. 对任意 $V \subseteq U$，由守恒律与散度定理：
+\[
+\frac{d}{dt} \int_V u\, dx = -\int_{\partial V} F \cdot \nu\, dS = -\int_V \operatorname{div} F\, dx = a \int_V \Delta u\, dx,
+\]
+由 $V$ 任意得 $u_t = a \Delta u$；取 $a=1$ 即热方程 $u_t - \Delta u = 0$，非齐次为 $u_t - \Delta u = f$.
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定义（基本解／热核）}\quad
+	\[
+	\Phi(x,t) =
+	\begin{cases}
+		\dfrac{1}{(4\pi t)^{n/2}}\, e^{-\frac{|x|^2}{4t}}, & x \in \mathbb{R}^n,\ t>0, \\[6pt]
+		0, & x \in \mathbb{R}^n,\ t<0.
+	\end{cases}
+	\]
+\end{knowledge}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{Lemma}\quad $\displaystyle \int_{\mathbb{R}^n} \Phi(x,t)\, dx = 1$（$t>0$）.
+\end{knowledge}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（初值问题）}\quad 设 $g \in C(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$，令
+	\[
+	u(x,t) = \frac{1}{(4\pi t)^{n/2}} \int_{\mathbb{R}^n} e^{-\frac{|x-y|^2}{4t}} g(y)\, dy, \quad t>0,
+	\]
+	则 1$^\circ$ $u \in C^\infty(\mathbb{R}^n \times (0,\infty))$；2$^\circ$ $u_t - \Delta u = 0$；3$^\circ$ 对每个 $x^0 \in \mathbb{R}^n$，$\displaystyle \lim_{\substack{(x,t) \to (x^0,0) \\ x \in \mathbb{R}^n,\ t>0}} u(x,t) = g(x^0)$.
+\end{knowledge}
+
+\subsection{非齐次热方程与 Duhamel 原理}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{原理（Duhamel）}\quad 考虑
+	\[
+	\begin{cases}
+		u_t(x,t) - \Delta u(x,t) = f(x,t), \\
+		u(x,0) = 0.
+	\end{cases}
+	\]
+	对每个固定的 $s \geq 0$，令
+	\[
+	u(x,t;s) = \int_{\mathbb{R}^n} \Phi(x-y, t-s) f(y,s)\, dy \quad (t>s),
+	\]
+	它是 $\begin{cases} u_t(x,t;s) - \Delta u(x,t;s) = 0, & t>s \\ u(x,s;s) = f(x,s) \end{cases}$ 的解. 把各时刻的“瞬时初值”叠加：
+	\[
+	u(x,t) = \int_0^t u(x,t;s)\, ds = \int_0^t \frac{1}{(4\pi(t-s))^{n/2}} \int_{\mathbb{R}^n} e^{-\frac{|x-y|^2}{4(t-s)}} f(y,s)\, dy\, ds.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（非齐次方程的解）}\quad 设 $f \in C_1^2(\mathbb{R}^n \times (0,+\infty))$ 具紧支集（$C_1^2$ 指空间二阶、时间一阶导数连续），$u$ 如上式，则
+	\begin{enumerate}[label=\arabic*$^\circ$, left=0pt]
+		
+		\item $u \in C_1^2(\mathbb{R}^n \times (0,+\infty))$；
+		\item $u_t(x,t) - \Delta u(x,t) = f(x,t)$；
+		\item 对每个 $x^0 \in \mathbb{R}^n$，$\displaystyle \lim_{\substack{(x,t) \to (x^0,0) \\ x \in \mathbb{R}^n,\ t>0}} u(x,t) = 0$.
+	\end{enumerate}
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 先用 Leibniz 法则：若 $F(x) = \displaystyle\int_0^x g(x,y)\, dy$，则 $\dfrac{dF}{dx} = g(x,x) + \displaystyle\int_0^x \frac{\partial}{\partial x} g(x,y)\, dy$.
+
+作变量替换 $y \to x-y$，$s \to t-s$，把 $u$ 写成
+\[
+u(x,t) = \int_0^t \int_{\mathbb{R}^n} \Phi(y,s) f(x-y, t-s)\, dy\, ds,
+\]
+则
+\[
+\begin{aligned}
+	u_t &= \lim_{h \to 0} \frac{1}{h} \left[ \int_t^{t+h} \int_{\mathbb{R}^n} \Phi(y,s) f(x-y, t+h-s)\, dy\, ds \right. \\
+	&\quad \left. + \int_0^t \int_{\mathbb{R}^n} \Phi(y,s) \big( f(x-y,t+h-s) - f(x-y,t-s) \big)\, dy\, ds \right] = I_1 + I_2,
+\end{aligned}
+\]
+\[
+I_1 \to \int_{\mathbb{R}^n} \Phi(y,t) f(x-y,0)\, dy, \qquad I_2 \to \int_0^t \int_{\mathbb{R}^n} \Phi(y,s) \frac{\partial}{\partial t} \big[ f(x-y,t-s) \big]\, dy\, ds.
+\]
+又 $\Delta u = \displaystyle\int_0^t \int_{\mathbb{R}^n} \Phi(y,s) \Delta_x \big[ f(x-y,t-s) \big]\, dy\, ds$，$\therefore$
+\[
+u_t - \Delta u = \int_{\mathbb{R}^n} \Phi(y,t) f(x-y,0)\, dy + \int_0^t \int_{\mathbb{R}^n} \Phi(y,s) \left( \frac{\partial}{\partial t} - \Delta_x \right) \big[ f(x-y,t-s) \big]\, dy\, ds.
+\]
+注意 $\left( \dfrac{\partial}{\partial t} - \Delta_x \right) f(x-y,t-s) = -\left( \dfrac{\partial}{\partial s} + \Delta_y \right) f(x-y,t-s)$，对第二项关于 $s$ 与 $y$ 分部积分，并用 $\Phi_s - \Delta_y \Phi = 0$（$s>0$）：
+\[
+\int_0^t \int_{\mathbb{R}^n} \Phi \left( -f_s - \Delta_y f \right) dy\, ds = -\int_{\mathbb{R}^n} \Phi(y,t) f(x-y,0)\, dy + \lim_{s \to t^-} \int_{\mathbb{R}^n} \Phi(y,s) f(x-y,t-s)\, dy + \int_0^t \int_{\mathbb{R}^n} (\Phi_s - \Delta_y \Phi) f\, dy\, ds,
+\]
+末项为 $0$，第二项由 Lemma 与 $f$ 连续趋于 $f(x,t)$，与第一项相消后得 $u_t - \Delta u = f(x,t)$.
+
+3$^\circ$：$|u(x,t)| \leq \|f\|_{L^\infty} \displaystyle\int_0^t \int_{\mathbb{R}^n} \Phi(y,s)\, dy\, ds = t \|f\|_{L^\infty} \to 0$. $\blacksquare$
+
+\subsection{抛物柱体、热球与平均值公式}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{}
+		
+		\noindent\textbf{定义（抛物柱体与抛物边界）}\quad
+		\[
+		U_T = U \times (0,T], \qquad P_T = \bar{U}_T \setminus U_T = \big( \partial U \times (0,T] \big) \cup \big( \bar{U} \times \{t=0\} \big),
+		\]
+		即“侧面 $\cup$ 底面”，不含顶面.
+	\end{knowledge}
+	
+	\begin{knowledge}{}
+		
+		\noindent\textbf{定义（热球）}\quad
+		\[
+		E(x,t;r) = \left\{ (y,s) \in \mathbb{R}^{n+1} : s \leq t,\ \Phi(x-y,t-s) \geq \frac{1}{r^n} \right\}.
+		\]
+		由 $\Phi$ 的表达式解出等价刻画：
+		\[
+		t - \frac{r^2}{4\pi} \leq s \leq t, \qquad |x-y|^2 \leq -4(t-s) \ln \frac{[4\pi(t-s)]^{n/2}}{r^n}.
+		\]
+		故热球是以 $(x,t)$ 为上尖、$\left( x, t-\frac{r^2}{4\pi} \right)$ 为下尖的水滴形区域，且只向过去（$s \leq t$）延伸.
+	\end{knowledge}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=1.6, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-1.1,0) -- (1.1,0) node[right] {$y$};
+		\draw[->, gray!40] (0,-1.25) -- (0,0.45) node[above] {$s$};
+		\draw[thick, DarkRed, domain=0.002:0.998, smooth, samples=120, variable=\u] plot ({sqrt(-\u*ln(\u))}, {-\u});
+		\draw[thick, DarkRed, domain=0.002:0.998, smooth, samples=120, variable=\u] plot ({-sqrt(-\u*ln(\u))}, {-\u});
+		\fill (0,0) circle (1.2pt) node[above right] {$(x,t)$};
+		\fill (0,-1) circle (1.2pt) node[below] {$\left(x,t-\frac{r^2}{4\pi}\right)$};
+		\node[DarkRed] at (0.62,-0.42) {$E(x,t;r)$};
+	\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{}
+		
+		\noindent\textbf{定理（热方程的平均值性质）}\quad 设 $u \in C_1^2(U_T)$ 是热方程的解，则对每个 $E(x,t;r) \subseteq U_T$：
+		\[
+		u(x,t) = \frac{1}{4r^n} \iint_{E(x,t;r)} u(y,s) \frac{|y-x|^2}{(t-s)^2}\, dy\, ds.
+		\]
+	\end{knowledge}
+	
+	\noindent\textbf{证明}\quad 平移可设 $x=0$，$t=0$. 令
+	\[
+	\phi(r) = \frac{1}{r^n} \iint_{E(r)} u(y,s) \frac{|y|^2}{s^2}\, dy\, ds \overset{y = r\hat{y},\ s = r^2\hat{s}}{=} \iint_{E(1)} u(ry, r^2 s) \frac{|y|^2}{s^2}\, dy\, ds,
+	\]
+	（伸缩 $(y,s) \mapsto (ry, r^2 s)$ 把 $E(1)$ 变为 $E(r)$，且 $dy\,ds$ 的因子 $r^{n+2}$ 与 $\frac{|y|^2}{s^2}$ 的因子 $r^{-2}$ 恰与 $r^{-n}$ 相消.）求导并换回：
+	\[
+	\begin{aligned}
+		\phi'(r) &= \iint_{E(1)} \left[ \sum_{i=1}^n y_i u_{x_i}(ry,r^2s) + 2rs\, u_t(ry,r^2s) \right] \frac{|y|^2}{s^2}\, dy\, ds \\
+		&= \frac{1}{r^{n+1}} \iint_{E(r)} \left[ \sum_{i=1}^n y_i u_{y_i}(y,s) \frac{|y|^2}{s^2} + 2 u_s(y,s) \frac{|y|^2}{s} \right] dy\, ds = A + B.
+	\end{aligned}
+	\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[thick, fill=LightBlue, opacity=0.4] (0,0) ellipse (1.3 and 0.42);
+		\draw[thick] (-1.3,0) -- (-1.3,2.3);
+		\draw[thick] (1.3,0) -- (1.3,2.3);
+		\draw[thick] (0,2.3) ellipse (1.3 and 0.42);
+		\draw[very thick, DarkRed] (0,0) ellipse (1.3 and 0.42);
+		\draw[very thick, DarkRed] (-1.3,0) -- (-1.3,2.3);
+		\draw[very thick, DarkRed] (1.3,0) -- (1.3,2.3);
+		\node[below] at (0,-0.55) {底 $\bar{U}\times\{t=0\}$};
+		\node[right] at (1.35,1.2) {侧 $\partial U\times(0,T]$};
+		\node[above] at (0,2.85) {$U_T$};
+		\node[DarkRed, below] at (0,-1.25) {粗线为抛物边界 $P_T$};
+	\end{tikzpicture}
+\end{minipage}
+
+\noindent\textbf{证明（续）}\quad 令
+\[
+\psi(y,s) = -\frac{n}{2} \ln(-4\pi s) + \frac{|y|^2}{4s} + n \ln r = \ln\big( r^n \Phi(y,-s) \big),
+\]
+则在 $\partial E(r)$ 上 $\Phi(y,-s) = r^{-n}$，故 $\psi = 0$；且 $\psi_{y_i} = \dfrac{y_i}{2s}$. 于是
+\[
+B = \frac{2}{r^{n+1}} \iint_{E(r)} u_s \sum_{i=1}^n y_i \frac{y_i}{s}\, dy\, ds = \frac{4}{r^{n+1}} \iint_{E(r)} u_s \sum_{i=1}^n y_i \psi_{y_i}\, dy\, ds,
+\]
+对 $y$ 分部积分（边界项因 $\psi|_{\partial E(r)} = 0$ 而消失）：
+\[
+B = -\frac{4}{r^{n+1}} \iint_{E(r)} \left[ n\, u_s \psi + \sum_{i=1}^n y_i u_{y_i s}\, \psi \right] dy\, ds.
+\]
+同理把 $A$ 用 $\psi$ 表示并分部积分，再利用 $u_s = \Delta u$ 将两项合并，可得 $A + B = 0$，即 $\phi'(r) \equiv 0$，$\phi$ 为常数. 又
+\[
+\lim_{r \to 0} \phi(r) = 4u(0,0),
+\]
+（热球收缩到点 $(0,0)$，权 $\frac{|y|^2}{s^2}$ 的总质量为 $4r^n$）故 $\phi(r) \equiv 4u(0,0)$，即所要的平均值公式. $\blacksquare$
+
+\subsection{热方程的强极值原理}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（强极值原理）}\quad 设 $U$ 有界开，$u \in C_1^2(U_T) \cap C(\bar{U}_T)$ 是热方程的解，则
+	\begin{enumerate}[label=\arabic*$^\circ$, left=0pt]
+		
+		\item $\displaystyle \max_{\bar{U}_T} u = \max_{P_T} u$（最大值原理）；
+		\item 若 $U$ 连通，且存在 $(x_0,t_0) \in U_T$ 使 $u(x_0,t_0) = \displaystyle\max_{\bar{U}_T} u$，则 $u$ 在 $\bar{U}_{t_0} = \bar{U}_T \cap \{ t \leq t_0 \}$ 上为常数（强最大值原理）.
+	\end{enumerate}
+\end{knowledge}
+
+\noindent\textbf{证明 2$^\circ$}\quad 记 $M = \max_{\bar{U}_T} u$，设 $u(x_0,t_0) = M$. 取 $r$ 充分小使 $E(x_0,t_0;r) \subseteq U_T$，由平均值公式
+\[
+M = u(x_0,t_0) = \frac{1}{4r^n} \iint_{E(x_0,t_0;r)} u(y,s) \frac{|y-x_0|^2}{(t_0-s)^2}\, dy\, ds \leq M,
+\]
+\[
+\therefore \frac{1}{4r^n} \iint_{E(x_0,t_0;r)} \big[ M - u(y,s) \big] \frac{|y-x_0|^2}{(t_0-s)^2}\, dy\, ds = 0.
+\]
+被积函数非负且连续，$\therefore u \equiv M$ 于 $E(x_0,t_0;r)$ 上.
+
+下证最大值向过去传播：任取 $(y_0,s_0) \in \bar{U}_{t_0}$，用线段（或折线）$L \subseteq U_T$ 连接 $(x_0,t_0)$ 与 $(y_0,s_0)$，定义
+\[
+r_0 = \min \{ s \geq s_0 : u \equiv M \text{ 于 } L \cap \{ s \leq t \leq t_0 \} \}.
+\]
+下证 $r_0 = s_0$. 
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	若 $r_0 > s_0$，则 $u(z_0,r_0) = M$，$z_0 \in U$. 由前述论证，热球 $E(z_0,r_0;\rho)$ 含有 $t<r_0$ 的点，故 $L$ 上 $u \equiv M$ 的时间段可越过 $r_0$ 向下延伸，与 $r_0$ 的最小性矛盾. $\therefore r_0 = s_0$.
+	
+	又 $U$ 连通，$\therefore$ 存在 $x_1,\dots,x_m \in U$ 使 $x_m = x$，且每条线段 $\overline{x_i x_{i+1}} \subseteq U$. 特别地 $\overline{x_0x_1} \subseteq U$，从而
+	\[
+	\overline{x_0x_1} \times [t,t_0] \subseteq \bar{U}_{t_0}.
+	\]
+	沿折线逐段重复热球论证，得 $u \equiv M$ 于 $\bar{U}_{t_0}$ 上. 强极值原理证毕.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (0,0) -- (3.4,0) node[right] {$x$};
+		\draw[->, gray!40] (0,0) -- (0,3.2) node[above] {$t$};
+		\draw[dashed, gray] (0,2.6) -- (2.9,2.6);
+		\node[left] at (0,2.6) {$t_0$};
+		\node[left] at (0,0.9) {$t$};
+		\coordinate (X0) at (0.5,0);
+		\coordinate (X1) at (1.6,0);
+		\coordinate (X) at (2.7,0);
+		\draw[thick, DarkRed] (X0) -- (X1) -- (X);
+		\draw[thick, SkyBlue] (0.5,0) -- (0.5,2.6);
+		\draw[thick, SkyBlue] (1.6,0) -- (1.6,2.6);
+		\fill (X0) circle (1.5pt) node[below] {$x_0$};
+		\fill (X1) circle (1.5pt) node[below] {$x_1$};
+		\fill (X) circle (1.5pt) node[below] {$x$};
+		\fill (0.5,2.6) circle (1.5pt) node[above right] {$(x_0,t_0)$};
+		\node[gray] at (1.7,-0.8) {折线 $\times[t,t_0]$};
+	\end{tikzpicture}
+\end{minipage}
+
+\noindent\textbf{最大值原理的证明}\quad 把 $U$ 写成连通分支之并：$U = \bigcup_i U^{(i)}$，每个 $U^{(i)}$ 连通. 取 $(x_0,t_0) \in \bar{U}_T$ 使 $u(x_0,t_0) = \max_{\bar{U}_T} u = M$.
+
+若 $(x_0,t_0) \in P_T$，结论自然成立. 若 $(x_0,t_0) \in \bar{U}_T \setminus P_T$，则 $x_0 \in U$，设 $x_0 \in U^{(i)}$. 由强极值原理，$u \equiv M$ 于 $\overline{U^{(i)}_{t_0}}$；特别地 $u \equiv M$ 于底面 $U^{(i)} \times \{t=0\} \subseteq P_T$. $\therefore \max_{\bar{U}_T} u = \max_{P_T} u$. $\blacksquare$
+
+\subsection{无穷传播速率与有界域上的唯一性}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（无穷传播速率）}\quad 设 $U$ 有界连通开集，$u \in C_1^2(U_T) \cap C(\bar{U}_T)$ 满足
+	\[
+	\begin{cases}
+		u_t - \Delta u = 0 & \text{in } U_T, \\
+		u = 0 & \text{on } \partial U \times (0,T], \\
+		u = g & \text{on } U \times \{t=0\}.
+	\end{cases}
+	\]
+	若 $g \geq 0$ 且 $g$ 在 $U$ 某处为正，则 $u$ 在 $U_T$ 内处处为正.
+\end{knowledge}
+
+\noindent\textbf{说明}\quad 与波动方程的有限传播速度相反：热方程中任一处初始的正温度，会在任意短的时间内传遍整个连通区域（$\because$ 热球向过去无限延伸，强极值原理迫使最小值只能落在抛物边界上）.
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（有界域上的唯一性）}\quad 设 $g \in C(\Gamma_T)$，$f \in C(U_T)$，则
+	\[
+	\begin{cases}
+		u_t - \Delta u = f, & (x,t) \in U_T, \\
+		u = g, & (x,t) \in \Gamma_T
+	\end{cases}
+	\]
+	在 $C_1^2(U_T) \cap C(\bar{U}_T)$ 中最多有一个解.
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 设 $u,\hat{u}$ 均为解，令 $w = u - \hat{u}$，则 $w_t - \Delta w = 0$ 于 $U_T$，$w = 0$ 于 $\Gamma_T$. 由最大值原理（分别用于 $w$ 与 $-w$）：
+\[
+\max_{\bar{U}_T} w = \max_{\Gamma_T} w = 0, \qquad \min_{\bar{U}_T} w = \min_{\Gamma_T} w = 0,
+\]
+$\therefore w \equiv 0$，即 $u = \hat{u}$. $\blacksquare$
+
+\category{一维例题}
+\begin{question}
+	
+	设 $u \in C^2\big([0,1]\times[0,+\infty)\big)$ 满足
+	\[
+	\begin{cases}
+		u_t - u_{xx} = 0, & x \in (0,1),\ t>0, \\
+		u(0,t) = u(1,t) = 0, & \forall t \geq 0, \\
+		u(x,0) = 4x(1-x), & x \in [0,1].
+	\end{cases}
+	\]
+	证明：1$^\circ$ $0 < u(x,t) < 1$，$\forall x \in (0,1)$，$t>0$；2$^\circ$ $u(x,t) = u(1-x,t)$，$\forall x \in [0,1]$，$t \geq 0$.
+\end{question}
+
+\noindent\textbf{证明}\quad 1$^\circ$ 初值 $g(x)=4x(1-x)$ 在 $(0,1)$ 内满足 $0<g\leq 1$，侧边界为 $0$. 由无穷传播速率（严格正性）得 $u>0$；又由最大值原理 $\max u = \max_{P_T} u = 1$，且最大值只在 $t=0$ 的中点取得，强极值原理排除内点取到，故 $u<1$（$t>0$）.
+
+2$^\circ$ 令 $\tilde{u}(x,t) = u(1-x,t)$. 由方程与边、初值关于 $x \mapsto 1-x$ 的对称性（$g(1-x)=g(x)$），$\tilde{u}$ 满足同一定解问题；由唯一性 $u = \tilde{u}$，即 $u(x,t)=u(1-x,t)$. $\blacksquare$
+
+\subsection{Cauchy 问题的最大值原理与唯一性}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（Cauchy 问题的最大值原理）}\quad 设 $u \in C_1^2(\mathbb{R}^n\times(0,T]) \cap C(\mathbb{R}^n\times[0,T])$ 是
+	\[
+	\begin{cases}
+		u_t(x,t) - \Delta u(x,t) = 0, & x \in \mathbb{R}^n,\ t \in (0,T], \\
+		u(x,0) = g(x), & x \in \mathbb{R}^n
+	\end{cases}
+	\]
+	的解，且满足增长估计 $u(x,t) \leq A e^{a|x|^2}$（$A,a>0$），则
+	\[
+	\sup_{\mathbb{R}^n\times[0,T]} u = \sup_{\mathbb{R}^n} g,
+	\]
+	对 $\inf$ 亦有相同结论.
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 先设 $4aT<1$，取 $\varepsilon>0$ 使 $4a(T+\varepsilon)<1$. 固定 $y$（可取 $y=0$）与 $\mu>0$，定义辅助函数
+\[
+v(x,t) = u(x,t) - \frac{\mu}{(T+\varepsilon-t)^{n/2}}\, e^{\frac{|x-y|^2}{4(T+\varepsilon-t)}},
+\]
+下证 $v \leq \sup g$. 可直接验证 $v$ 仍满足热方程（第二项是倒时热核）. 又因 $4a(T+\varepsilon)<1$，指数项衰减快于 $e^{a|x|^2}$ 的增长，故可找到 $r_0(\mu)>0$，使 $\forall r \geq r_0$：
+\[
+A e^{ar^2} - \frac{\mu}{(T+\varepsilon)^{n/2}}\, e^{\frac{r^2}{4(T+\varepsilon)}} \leq \sup_{\mathbb{R}^n} g.
+\]
+固定 $x$，取 $r \geq r_0$ 使 $x \in B^\circ(0,r)$，令 $U = B^\circ(0,r)$. 由有界域极值原理：
+\[
+v(x,t) \leq \max_{\bar{U}_T} v = \max_{\Gamma_T} v.
+\]
+在底面 $t=0$ 上 $v \leq u(x,0) = g \leq \sup g$；在侧面 $|x'|=r$ 上
+\[
+v(x',t) = u(x',t) - \frac{\mu}{(T+\varepsilon-t)^{n/2}} e^{\frac{r^2}{4(T+\varepsilon-t)}} \leq A e^{ar^2} - \frac{\mu}{(T+\varepsilon)^{n/2}} e^{\frac{r^2}{4(T+\varepsilon)}} \leq \sup g.
+\]
+$\therefore v \leq \sup g$；令 $\mu \to 0^+$ 得 $u \leq \sup g$.
+
+若 $4aT<1$ 不成立，取 $T_1 = \dfrac{1}{8a}$，在 $[0,T_1],[T_1,2T_1],\dots$ 上逐段重复上述论证即可. $\blacksquare$
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（Cauchy 问题的唯一性）}\quad 设 $g \in C(\mathbb{R}^n)$，$f \in C(\mathbb{R}^n\times[0,T])$，则初值问题
+	\[
+	\begin{cases}
+		u_t - \Delta u = f, \\
+		u(x,0) = g(x)
+	\end{cases}
+	\]
+	在满足增长估计 $|u| \leq A e^{a|x|^2}$ 的类 $C_1^2(\mathbb{R}^n\times(0,T]) \cap C(\mathbb{R}^n\times[0,T])$ 中最多有一个解.
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 两解之差 $w$ 满足齐次方程、零初值与同一增长估计，对上述最大值原理分别用于 $w,-w$ 得 $\sup w = \inf w = 0$，故 $w \equiv 0$. $\blacksquare$
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（光滑性）}\quad 若 $u \in C_1^2(U_T)$ 是 $U_T$ 中热方程的解，则 $u \in C^\infty(U_T)$.
+\end{knowledge}
+
+\subsection{能量方法与分离变量法}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（能量方法证唯一性）}\quad 初边值问题
+	\[
+	\begin{cases}
+		u_t - \Delta u = f, & (x,t) \in U_T, \\
+		u = g, & (x,t) \in \Gamma_T
+	\end{cases}
+	\]
+	在 $C_1^2(U_T)\cap C(\bar{U}_T)$ 中只有一个解.
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 设 $u,\hat{u}$ 为两解，$w = u-\hat{u}$ 满足 $w_t - \Delta w = 0$、$w|_{\Gamma_T}=0$. 定义能量
+\[
+e(t) = \int_U w^2(x,t)\, dx, \quad t \in [0,T], \qquad e(0)=0,
+\]
+下证 $e(t)\equiv 0$. 求导并用方程与 Green 公式：
+\[
+\begin{aligned}
+	\frac{de(t)}{dt} &= 2\int_U w\, w_t\, dx = 2\int_U w\, \Delta w\, dx \\
+	&= 2\left( \int_{\partial U} w\, \frac{\partial w}{\partial \nu}\, dS - \int_U |Dw|^2\, dx \right) \\
+	&= -2\int_U |Dw|^2\, dx \leq 0 \quad (\text{侧边界上 } w=0).
+\end{aligned}
+\]
+$\therefore e(t) \leq e(0) = 0$，又 $e \geq 0$，故 $e \equiv 0$，$w \equiv 0$. $\blacksquare$
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{两类边界条件}\quad 对一维问题
+	\[
+	\begin{cases}
+		u_t - u_{xx} = 0, & x\in(0,1),\ t>0, \\
+		u(x,0) = g(x), & x\in[0,1],
+	\end{cases}
+	\]
+	Dirichlet 边界条件：$u(0,t)=u(1,t)=0$；\quad Neumann 边界条件：$u_x(0,t)=u_x(1,t)=0$.
+\end{knowledge}
+
+\noindent\textbf{分离变量法}\quad 寻找形如 $u = w(x)\, v(t)$ 的解，代入得 $v'(t) w(x) - v(t) w''(x) = 0$，故
+\[
+\frac{v'(t)}{v(t)} = \frac{w''(x)}{w(x)} = \lambda \quad (\lambda \leq 0).
+\]
+由 Dirichlet 条件 $w(0)=w(1)=0$ 得 $w(x) = \sin(\sqrt{-\lambda}\, x)$，且 $\sqrt{-\lambda} = k\pi$，即 $\lambda = -k^2\pi^2$；相应
+\[
+v(t) = v(0)\, e^{-k^2\pi^2 t}, \qquad w(x) = \sin(k\pi x).
+\]
+叠加得候选解
+\[
+u(x,t) = \sum_{k=1}^{\infty} a_k\, e^{-k^2\pi^2 t} \sin(k\pi x), \qquad a_k = 2\int_0^1 g(x) \sin(k\pi x)\, dx,
+\]
+使 $u(x,0)=g(x)$（Fourier 正弦展开，作用与热核类似）.
+
+\section{第五讲\quad 波动方程}
+\subsection{物理导出与 d'Alembert 公式}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\noindent\textbf{物理导出（弦振动）}\quad 设弦的横向位移为 $u(x,t)$，线密度 $\rho$，张力 $T$. 取小段 $[x,x+\Delta x]$，两端张力与水平方向夹角为 $\alpha,\beta$：
+	\[
+	\begin{cases}
+		T_1\cos\alpha - T_2\cos\beta = 0 & \text{（水平）}, \\
+		T_1\sin\alpha - T_2\sin\beta = ma & \text{（竖直）},
+	\end{cases}
+	\]
+	水平式给出 $T_1 = T_2 = T$. 又 $m = \rho\,\Delta x$，$a = \dfrac{\partial^2 u}{\partial t^2}$，小振动下 $\tan\alpha \approx \dfrac{\partial u(x+\Delta x,t)}{\partial x}$，$\tan\beta \approx \dfrac{\partial u(x,t)}{\partial x}$，故
+	\[
+	T\left( \frac{\partial u(x+\Delta x,t)}{\partial x} - \frac{\partial u(x,t)}{\partial x} \right) = \rho\,\Delta x\, \frac{\partial^2 u(x,t)}{\partial t^2},
+	\]
+	除以 $\Delta x$ 并令 $\Delta x \to 0$：
+	\[
+	T\,\frac{\partial^2 u}{\partial x^2} = \rho\,\frac{\partial^2 u}{\partial t^2} \ \Longrightarrow\ u_{tt} - \Delta u = 0 \quad (\text{取波速为 }1).
+	\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.3,0) -- (3.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.4) -- (0,2.2) node[above] {$u(x,t)$};
+		\draw[thick, domain=0.3:3.1, smooth, samples=80, variable=\x] plot ({\x}, {1.1*sin((\x-0.3)*180/2.8)});
+		\coordinate (P) at (1.0,{1.1*sin((1.0-0.3)*180/2.8)});
+		\coordinate (Q) at (2.0,{1.1*sin((2.0-0.3)*180/2.8)});
+		\draw[->, thick, DarkRed] (P) -- ($(P)+(-0.75,-0.75)$) node[left] {$T_1$};
+		\draw[->, thick, DarkRed] (Q) -- ($(Q)+(0.8,-0.25)$) node[right] {$T_2$};
+		\fill (P) circle (1.5pt) node[below left] {$x$};
+		\fill (Q) circle (1.5pt) node[below right] {$x+\Delta x$};
+		\node[gray] at (1.8,-0.75) {$\alpha,\beta$ 为两端倾角};
+	\end{tikzpicture}
+\end{minipage}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（$n=1$ 时波动方程的解，d'Alembert 公式）}\quad 设 $g \in C^2(\mathbb{R})$，$h \in C^1(\mathbb{R})$，令
+	\[
+	u(x,t) = \frac{1}{2}\big[ g(x+t) + g(x-t) \big] + \frac{1}{2}\int_{x-t}^{x+t} h(y)\, dy, \quad x\in\mathbb{R},\ t>0,
+	\]
+	则 1$^\circ$ $u \in C^2(\mathbb{R}\times[0,+\infty))$；2$^\circ$ $u_{tt} - u_{xx} = 0$；3$^\circ$ 对每个 $x^0 \in \mathbb{R}$，
+	\[
+	\lim_{\substack{(x,t)\to(x^0,0)\\ t>0}} u(x,t) = g(x^0), \qquad \lim_{\substack{(x,t)\to(x^0,0)\\ t>0}} u_t(x,t) = h(x^0).
+	\]
+\end{knowledge}
+
+\noindent\textbf{证明（算子分解与特征线）}\quad 注意
+\[
+0 = u_{tt} - u_{xx} = \left( \frac{\partial}{\partial t} + \frac{\partial}{\partial x} \right)\left( \frac{\partial}{\partial t} - \frac{\partial}{\partial x} \right) u.
+\]
+记 $v = \left( \dfrac{\partial}{\partial t} - \dfrac{\partial}{\partial x} \right) u$，则 $v_t + v_x = 0$. 由传输方程的特征线法，$v$ 沿 $x = t+c$ 为常数：
+\[
+v(x,t) = v(x-t,0) = a(x-t), \qquad a(x) := v(x,0).
+\]
+于是 $u_t - u_x = a(x-t)$. 在特征线 $x = -t+c$ 上，
+\[
+\frac{d}{dt} u(x(t),t) = u_x\cdot(-1) + u_t = a(x-t) = a(c-2t),
+\]
+积分得
+\[
+u(x,t) - u(c,0) = \int_0^t a(c-2s)\, ds.
+\]
+取 $c = x+t$（此时 $u(c,0)=g(x+t)$），并令 $y = x+t-2s$：
+\[
+u(x,t) - g(x+t) = \int_0^t a(x+t-2s)\, ds = \frac{1}{2}\int_{x-t}^{x+t} a(y)\, dy.
+\]
+又由初值
+\[
+a(x) = v(x,0) = u_t(x,0) - u_x(x,0) = h(x) - g'(x),
+\]
+代入得
+\[
+u(x,t) = g(x+t) + \frac{1}{2}\int_{x-t}^{x+t}\big[ h(y) - g'(y) \big] dy = \frac{1}{2}\big[g(x+t)+g(x-t)\big] + \frac{1}{2}\int_{x-t}^{x+t} h(y)\, dy. \quad \blacksquare
+\]
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\category{初值如何影响解}
+	\begin{question}
+		
+		$g$ 如何影响 $u$ 的值？取 $g = \mathbf{1}_{[-1,1]}$，$h \equiv 0$，考察 $t=\frac12$ 时刻的波形.
+	\end{question}
+	
+	由 d'Alembert 公式
+	\[
+	u\left(x,\tfrac12\right) = \frac{1}{2}\left[ \mathbf{1}_{[-1,1]}\left(x+\tfrac12\right) + \mathbf{1}_{[-1,1]}\left(x-\tfrac12\right) \right],
+	\]
+	即初始方波分裂为两个半高的方波，分别以速度 $1$ 向左右平移：在 $\left[-\frac12,\frac12\right]$ 上取值 $1$，在 $\left[-\frac32,-\frac12\right]\cup\left[\frac12,\frac32\right]$ 上取值 $\frac12$，其余为 $0$. 可见 $u(x,t)$ 只依赖 $g$ 在 $[x-t,x+t]$ 上的值（依赖区间），扰动以有限速度传播.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-2.4,0) -- (2.4,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.3) -- (0,1.6) node[above] {$u(x,\frac12)$};
+		\draw[thick, DarkRed] (-2.2,0) -- (-1.5,0) -- (-1.5,0.5) -- (-0.5,0.5) -- (-0.5,1) -- (0.5,1) -- (0.5,0.5) -- (1.5,0.5) -- (1.5,0) -- (2.2,0);
+		\node[below] at (-1.5,0) {$-\frac32$};
+		\node[below] at (-0.5,0) {$-\frac12$};
+		\node[below] at (0.5,0) {$\frac12$};
+		\node[below] at (1.5,0) {$\frac32$};
+		\draw[dashed, gray] (0,1) -- (0.5,1);
+		\node[left] at (0,1) {$1$};
+		\node[left] at (0,0.5) {$\frac12$};
+	\end{tikzpicture}
+\end{minipage}
+
+\subsection{半直线上的波动方程与奇延拓}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定解问题（半直线）}\quad
+	\[
+	\begin{cases}
+		u_{tt} - u_{xx} = 0 & \text{in } \mathbb{R}_+\times(0,+\infty), \\
+		u(x,0)=g(x),\ u_t(x,0)=h(x) & \text{on } \mathbb{R}_+\times\{t=0\}, \\
+		u(0,t) = 0 & \forall t \geq 0,
+	\end{cases}
+	\]
+	相容性条件：$g(0)=h(0)=0$ 且 $g''(0)=0$.
+\end{knowledge}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\noindent\textbf{奇延拓}\quad 令
+	\[
+	\tilde{g}(x) =
+	\begin{cases}
+		g(x), & x \geq 0, \\
+		-g(-x), & x<0,
+	\end{cases}
+	\qquad
+	\tilde{h}(x) =
+	\begin{cases}
+		h(x), & x \geq 0, \\
+		-h(-x), & x<0.
+	\end{cases}
+	\]
+	设 $\tilde{u}$ 为全直线上以 $\tilde{g},\tilde{h}$ 为初值的 d'Alembert 解，由奇性 $\tilde{u}(0,t)\equiv 0$，故 $u = \tilde{u}\big|_{x\geq0}$ 即原问题的解：
+	\[
+	x \geq t:\quad u(x,t) = \frac{1}{2}\big[g(x+t)+g(x-t)\big] + \frac{1}{2}\int_{x-t}^{x+t} h(y)\, dy;
+	\]
+	\[
+	x < t:\quad u(x,t) = \frac{1}{2}\big[g(x+t)-g(t-x)\big] + \frac{1}{2}\int_{t-x}^{x+t} h(y)\, dy.
+	\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (0,0) -- (3.0,0) node[right] {$x$};
+		\draw[->, gray!40] (0,0) -- (0,2.9) node[above] {$t$};
+		\draw[thick, DarkRed] (0,0) -- (2.6,2.6);
+		\node[right, DarkRed] at (2.0,2.0) {$x=t$};
+		\node[align=center] at (2.0,0.7) {$x\geq t$\\ 直接公式};
+		\node[align=center] at (0.75,2.0) {$x<t$\\ 反射};
+		\draw[dashed, SkyBlue] (1.9,0.9) -- (0.9,1.9);
+		\draw[dashed, SkyBlue] (0.9,1.9) -- (0,1.0);
+		\fill (1.9,0.9) circle (1.5pt);
+		\fill (0.9,1.9) circle (1.5pt);
+		\node[gray] at (1.5,-0.6) {特征线在 $x=0$ 反射};
+	\end{tikzpicture}
+\end{minipage}
+
+\noindent\textbf{注（奇性沿特征线传播）}\quad 设 $x_0 = t_0 > 0$，考察差商
+\[
+\frac{u(x_0,t)-u(x_0,t_0)}{t-t_0}.
+\]
+当 $t>t_0$（用 $x\geq t$ 的公式）与 $t<t_0$（用 $x<t$ 的公式）分别取极限，所得单侧导数一般相差含 $g'(0),h(0)$ 的项；只有相容性条件成立时二者才相等. 否则解在特征线 $x=t$ 上不可微，即初值的奇性沿特征线传播.
+
+\category{反射例题}
+\begin{question}
+	
+	$h \equiv 0$，$g(x) = \begin{cases} 1, & 1\leq x\leq 2, \\ 0, & \text{其他}, \end{cases}$ 求解并画出各区域的值.
+\end{question}
+
+由奇延拓公式，波在 $x=0$ 处反射并变号：在 $x\geq t$ 区域按 $\frac12[g(x+t)+g(x-t)]$ 取值（$0,\frac12,1$）；在 $x<t$ 区域按 $\frac12[g(x+t)-g(t-x)]$ 取值，出现 $-\frac12$ 的负值区，体现固定端反射的相位反转.
+
+\subsection{Euler--Poisson--Darboux 方程与 Kirchhoff 公式}
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{Lemma（Euler--Poisson--Darboux 方程）}\quad 固定 $x\in\mathbb{R}^n$，设 $u$ 满足波动方程，记球面平均
+	\[
+	U(x;r,t) = \frac{1}{n\alpha(n)r^{n-1}}\int_{\partial B(x,r)} u(y,t)\, dS_{(y)},
+	\]
+	$G(x;r)$、$H(x;r)$ 为 $g,h$ 的相应球面平均，则
+	\[
+	\begin{cases}
+		U_{tt} - U_{rr} - \dfrac{n-1}{r}U_r = 0, & (r,t)\in\mathbb{R}_+\times(0,\infty), \\
+		U(r,0)=G(r),\quad U_t(r,0)=H(r).
+	\end{cases}
+	\]
+\end{knowledge}
+
+\noindent\textbf{证明}\quad 由散度定理与波动方程，
+\[
+U_r = \frac{r}{n}\cdot\frac{1}{\alpha(n)r^n}\int_{B(x,r)}\Delta u\, dy = \frac{1}{n\alpha(n)r^{n-1}}\int_{B(x,r)} u_{tt}\, dy,
+\]
+即
+\[
+r^{n-1}U_r = \frac{1}{n\alpha(n)}\int_0^r d\rho \int_{\partial B(x,\rho)} u_{tt}\, dS_{(y)}.
+\]
+对 $r$ 求偏导：
+\[
+(n-1)r^{n-2}U_r + r^{n-1}U_{rr} = \frac{1}{n\alpha(n)}\int_{\partial B(x,r)} u_{tt}\, dS_{(y)} = r^{n-1}U_{tt},
+\]
+两边除以 $r^{n-1}$ 即得 $U_{tt}-U_{rr}-\dfrac{n-1}{r}U_r = 0$. $\blacksquare$
+
+\noindent\textbf{化为一维（$n=3$）}\quad 令 $\tilde{U} = rU$，$\tilde{G}=rG$，$\tilde{H}=rH$，则
+\[
+\begin{cases}
+	\tilde{U}_{tt} - \tilde{U}_{rr} = 0, & (r,t)\in\mathbb{R}_+\times(0,\infty), \\
+	\tilde{U}(r,0)=\tilde{G}(r),\ \tilde{U}_t(r,0)=\tilde{H}(r), & r\in\mathbb{R}_+, \\
+	\tilde{U}(0,t)=0, & t\in(0,\infty),
+\end{cases}
+\]
+恰为上一小节的半直线问题. 由奇延拓解（$r<t$ 情形）：
+\[
+\tilde{U}(x;r,t) = \frac{1}{2}\big[\tilde{G}(r+t)-\tilde{G}(t-r)\big] + \frac{1}{2}\int_{t-r}^{r+t}\tilde{H}(y)\, dy.
+\]
+令 $r\to0^+$：
+\[
+u(x,t) = \lim_{r\to0}U(x;r,t) = \lim_{r\to0}\frac{\tilde{U}(x;r,t)}{r} = \tilde{G}'(t) + \tilde{H}(t).
+\]
+
+\begin{knowledge}{}
+	
+	\noindent\textbf{定理（Kirchhoff 公式，$n=3$）}\quad
+	\[
+	u(x,t) = \frac{\partial}{\partial t}\left( \frac{1}{4\pi t}\int_{\partial B(x,t)} g(y)\, dS_{(y)} \right) + \frac{1}{4\pi t}\int_{\partial B(x,t)} h(y)\, dS_{(y)},
+	\]
+	即 $u(x,t)=\dfrac{\partial}{\partial t}\big(t\cdot\text{球面平均}\,g\big)+t\cdot\text{球面平均}\,h$（$3\alpha(3)=4\pi$）.
+\end{knowledge}
+
 
 
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  16 OCT 2026 11:13
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.22)  3 DEC 2026 12:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1388,26 +1388,26 @@ File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 (./复变函数笔记.aux)
 \openout1 = `复变函数笔记.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 130.
-LaTeX Font Info:    ... okay on input line 130.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 131.
+LaTeX Font Info:    ... okay on input line 131.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1450,70 +1450,70 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup10
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 130.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 130.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 130.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 130.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 130.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 130.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 130.
-LaTeX Font Info:    Redeclaring math accent \check on input line 130.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 130.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 130.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 130.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 130.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 130.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 131.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 131.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 131.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 131.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 131.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 131.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 131.
+LaTeX Font Info:    Redeclaring math accent \check on input line 131.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 131.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 131.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 131.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 131.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 130.
+(Font)              `operators' in the math version `normal' on input line 131.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/TimesNewRoman(0)/m/n on input line 1
-30.
+31.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 130.
+(Font)              `operators' in the math version `bold' on input line 131.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/m/n on input line 
-130.
+131.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/m/n on 
-input line 130.
+input line 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/TimesNewRoman(0)/m/it on input line
- 130.
+ 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/b/n on input line 
-130.
+131.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 130.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 130.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 131.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/b/n on 
-input line 130.
+input line 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/TimesNewRoman(0)/b/it on input lin
-e 130.
+e 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 130.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 131.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 130.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 131.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count387
-Package hyperref Info: Link coloring ON on input line 130.
+Package hyperref Info: Link coloring ON on input line 131.
 (./复变函数笔记.out) (./复变函数笔记.out)
 \@outlinefile=\write4
 \openout4 = `复变函数笔记.out'.
@@ -1560,138 +1560,203 @@ LaTeX Font Info:    Trying to load font information for U+rsfs on input line 1.
 
 (d:/Software/LaTeX/texlive/2026/texmf-dist/tex/latex/jknapltx/ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
-))
+)
+[1
+
+])
 \tf@toc=\write5
 \openout5 = `复变函数笔记.toc'.
 
-
-[1
-
-]
+ [2]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 138.
+(hyperref)                replaced by space on input line 139.
 
 
-Overfull \hbox (22.28334pt too wide) in paragraph at lines 215--216
+Overfull \hbox (22.28334pt too wide) in paragraph at lines 216--217
  [][] 
  []
 
 
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 168--219
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 169--220
 [][]  []
  []
 
-[2]
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 237--269
-[][]  [] 
- []
-
 [3]
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 344--378
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 238--270
 [][]  [] 
  []
 
 [4]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 345--379
+[][]  [] 
+ []
+
+[5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 378.
+(hyperref)                replaced by space on input line 379.
 
 
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 387--422
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 388--423
 [][]  []
  []
 
 
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 431--461
-[]  [] 
- []
-
-[5]
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 485--518
-[][]  [] 
- []
-
-
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 520--601
-[]  []
- []
-
-
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 520--601
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 432--462
 []  [] 
  []
 
 [6]
-Overfull \hbox (19.47478pt too wide) in paragraph at lines 645--646
- [][] 
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 486--519
+[][]  [] 
  []
 
 
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 602--649
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 521--602
 []  []
  []
 
-[7]
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 677--723
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 521--602
 []  [] 
  []
 
-[8]
-Overfull \hbox (7.89378pt too wide) in paragraph at lines 760--761
+[7]
+Overfull \hbox (19.47478pt too wide) in paragraph at lines 646--647
  [][] 
  []
 
 
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 732--763
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 603--650
+[]  []
+ []
+
+[8]
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 678--724
+[]  [] 
+ []
+
+[9]
+Overfull \hbox (7.89378pt too wide) in paragraph at lines 761--762
+ [][] 
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 733--764
 [][]  [] 
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 763.
+(hyperref)                replaced by space on input line 764.
 
-[9]
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 814--847
+[10]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 815--848
 [][]  [] 
  []
 
-[10]
-Overfull \hbox (10.10956pt too wide) detected at line 856
+[11]
+Overfull \hbox (10.10956pt too wide) detected at line 857
 [][] [] \OT1/cmr/m/n/10 = [][] [] \OML/cmm/m/it/10 dt \OT1/cmr/m/n/10 = \OML/cm
 m/m/it/10 r[]i [][] e[] dt \OT1/cmr/m/n/10 = []
  []
 
 
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 848--876
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 849--877
 []  []
- []
-
-[11]
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 931--959
-[][]  []
  []
 
 [12]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 969.
-
-
-Overfull \hbox (16.66666pt too wide) in paragraph at lines 995--1031
-[][]  [] 
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 932--960
+[][]  []
  []
 
 [13]
-Overfull \hbox (1.66666pt too wide) in paragraph at lines 1087--1121
-[]  []
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 970.
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 996--1032
+[][]  [] 
  []
 
 [14]
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1088--1122
+[]  []
+ []
+
+[15]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1167--1195
+[][]  [] 
+ []
+
+[16]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1240--1270
+[][]  [] 
+ []
+
+[17] [18] [19]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1442--1475
+[][]  [] 
+ []
+
+[20] [21]
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1557--1592
+[]  []
+ []
+
+
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1596--1635
+[][]  []
+ []
+
+[22]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1639--1669
+[][]  [] 
+ []
+
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1670--1702
+[]  []
+ []
+
+[23]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \hskip 10.0pt
+(hyperref)                replaced by space on input line 1740.
+
+[24]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1778--1804
+[][]  [] 
+ []
+
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1805--1849
+[]  []
+ []
+
+[25] [26]
+Overfull \hbox (16.66666pt too wide) in paragraph at lines 1909--1936
+[][]  [] 
+ []
+
+
+Overfull \hbox (4.6273pt too wide) in paragraph at lines 1966--1967
+ [][] 
+ []
+
+
+Overfull \hbox (1.66666pt too wide) in paragraph at lines 1937--1969
+[]  [] 
+ []
+
 
 Package caption Warning: Unused \captionsetup[table] on input line 121.
 See the caption package documentation for explanation.
@@ -1704,7 +1769,7 @@ See the caption package documentation for explanation.
 Package caption Warning: Unused \captionsetup[subfigure] on input line 129.
 See the caption package documentation for explanation.
 
-[15] (./复变函数笔记.aux)
+[27] (./复变函数笔记.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -1716,16 +1781,16 @@ Package rerunfilecheck Warning: File `复变函数笔记.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `复变函数笔记.out':
-(rerunfilecheck)             Before: 3F5C2E9D68096E1C789350F5C4E02546;2941
-(rerunfilecheck)             After:  47B81A5733E2CCFC626D340987904081;3666.
+(rerunfilecheck)             Before: C896C763CDF94546702F238A85B1275B;5181
+(rerunfilecheck)             After:  D4022BEBCD96618575E04B0B1DC055C1;6076.
  ) 
 Here is how much of TeX's memory you used:
- 32868 strings out of 468168
- 713587 string characters out of 5429579
- 1320389 words of memory out of 5000000
- 60991 multiletter control sequences out of 15000+600000
+ 32976 strings out of 468168
+ 717657 string characters out of 5429579
+ 1322389 words of memory out of 5000000
+ 61099 multiletter control sequences out of 15000+600000
  634468 words of font info for 105 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,16n,111p,420b,771s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 复变函数笔记.pdf (15 pages).
+Output written on 复变函数笔记.pdf (27 pages).

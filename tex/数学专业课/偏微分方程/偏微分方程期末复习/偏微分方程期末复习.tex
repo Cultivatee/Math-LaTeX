@@ -1,0 +1,442 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{
+	a4paper,
+	left=2.5cm,
+	right=2.5cm,
+	top=2.5cm,
+	bottom=2.5cm,
+	headheight=13.6pt
+}
+% 最简单、最稳定的中文方案（自动适配系统，永不报错）
+\usepackage[UTF8, scheme=plain]{ctex}
+% 设置英文默认字体为 Times New Roman
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{setspace}%设置间距
+\onehalfspacing
+\setlength{\parskip}{4pt}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{nccmath}
+\usepackage{tikz}
+\everymath{\displaystyle}  % 全文行内公式自动启用 displaystyle
+% 定义代码颜色
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{NavyBlue}{RGB}{0,0,128}
+\definecolor{PineGreen}{RGB}{1,121,111}
+% 配置 listings 环境
+\lstset{
+	language=Python,
+	tabsize=4,
+	captionpos=b,
+	numbers=left,
+	numbersep=1em,
+	sensitive=true,
+	showtabs=false,
+	frame=shadowbox,
+	breaklines=true,
+	keepspaces=true,
+	showspaces=false,
+	showstringspaces=false,
+	breakatwhitespace=false,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{NavyBlue},
+	commentstyle=\color{codegreen},
+	numberstyle=\color{black},
+	stringstyle=\color{PineGreen!90!black},
+	rulesepcolor=\color{red!20!green!20!blue!20}
+}
+\definecolor{LightGreen}{rgb}{0.9, 0.95, 0.9}
+\definecolor{LightBlue}{RGB}{229, 238, 255}
+\definecolor{LightPink}{RGB}{255, 229, 237}
+% 修正表格标题格式：居中对齐，字体为黑体
+\captionsetup[table]{
+	justification=centering,
+	labelsep=quad,
+	font={bf}
+}
+% 设置图片标题（图注）字体为黑体
+\captionsetup[figure]{
+	justification=centering,
+	labelsep=quad,
+	font={bf}
+}
+% 设置子图标题字体为黑体
+\captionsetup[subfigure]{
+	font={bf}
+}
+\begin{document}
+	
+	\begin{center}
+		
+		{\LARGE \textbf{偏微分方程期末复习}} \\[0.5cm]
+		{\large {\kaishu 石继楷 \quad 编写}} \\[0.3cm]
+		{\large 2026年11月21日}
+	\end{center}
+	
+	\section{第一章\quad 传输方程（特征线法）}
+	
+	\subsection{齐次传输方程}
+	
+	传输方程 $u_t+b\cdot Du=0$，$b\in\mathbb{R}^n$ 为常向量。沿特征线 $x(t)=bt+x_0$：
+	\[
+	\frac{du(x(t),t)}{dt}=\sum_{i=1}^n u_{x_i}\cdot\frac{dx_i(t)}{dt}+u_t=\sum_{i=1}^n u_{x_i}b_i+u_t=b\cdot Du+u_t=0
+	\]
+	故 $u$ 沿特征线为常数：
+	\[
+	u(x,t)=u(x_0,0)=u(x-bt,0),\quad x=bt+x_0,\ \forall x\in\mathbb{R}^n,\ t>0
+	\]
+	
+	\begin{center}
+		
+		\begin{tikzpicture}
+			
+			\draw[->] (0,0) -- (4,0) node[right] {$t$};
+			\draw[->] (0,0) -- (0,3) node[above] {$x(t)$};
+			\draw[thick] (0,1) -- (3.5,2.75);
+			\node[left] at (0,1) {$x_0$};
+			\node[right] at (1.0,2.8) {$x=bt+x_0$};
+		\end{tikzpicture}
+	\end{center}
+	
+	初值问题
+	\[
+	\begin{cases}
+		
+		u_t+b\cdot Du=0\\
+		u(x,0)=g(x)
+	\end{cases}
+	\implies u(x,t)=g(x-bt)
+	\]
+	
+	\subsection{变系数传输方程}
+	
+	\[
+	\begin{cases}
+		
+		u_t+x\cdot Du=0,&\mathbb{R}^n\times(0,+\infty)\\
+		u=g,&\mathbb{R}^n\times\{t=0\}
+	\end{cases}
+	\]
+	特征线满足 $\dfrac{dx(t)}{dt}=x(t)\implies x(t)=x_0e^t$，故
+	\[
+	u(x,t)=u(x_0,0)=g(x_0)=g\left(\frac{x}{e^t}\right)
+	\]
+	
+	\begin{center}
+		
+		\begin{tikzpicture}
+			
+			\draw[->] (0,0) -- (4,0) node[right] {$t$};
+			\draw[->] (0,0) -- (0,3.2) node[above] {$x(t)$};
+			\draw[thick, domain=0:1.6, smooth, variable=\t] plot (\t, {0.6*exp(\t)});
+			\node[left] at (0,0.6) {$x_0$};
+			\node[right] at (1.7,2.4) {$x(t)=x_0e^t$};
+		\end{tikzpicture}
+	\end{center}
+	
+	\subsection{非齐次传输方程}
+	
+	\[
+	\begin{cases}
+		
+		u_t+b\cdot Du=f,&\mathbb{R}^n\times(0,+\infty)\\
+		u=g,&\mathbb{R}^n\times\{t=0\}
+	\end{cases}
+	\]
+	沿特征线 $\dfrac{du}{dt}=f(x(t),t)$（右侧必须已知，不能带 $u$）。左侧化为全导数，积分得
+	\[
+	u(x(t),t)-u(x_0,0)=\int_0^t f(x(s),s)\,ds
+	\]
+	\[
+	u(x(t),t)-g(x-bt)=\int_0^t f(x_0+bs,s)\,ds
+	\]
+	\[
+	u(x,t)=g(x-bt)+\int_0^t f(x-bt+bs,s)\,ds
+	\]
+	
+	\section{第二章\quad Laplace 方程与调和函数}
+	
+	\subsection{Gauss--Green 公式}
+	
+	Laplace 方程 $\Delta u=0$。
+	\[
+	\int_U u_{x_i}\,dx=\int_{\partial U}u\,\nu^i\,dS,\quad i=1,2,\cdots,n
+	\]
+	其中 $\nu$ 为 $\partial U$ 的单位外法向量。
+	
+	\subsection{基本解}
+	
+	\[
+	\Phi(x)=
+	\begin{cases}
+		
+		-\dfrac{1}{2\pi}\ln|x|,&n=2\\[6pt]
+		\dfrac{1}{n(n-2)\alpha(n)}\cdot\dfrac{1}{|x|^{n-2}},&n\ge3
+	\end{cases}
+	\]
+	其中 $\alpha(n)$ 为 $\mathbb{R}^n$ 中单位球的体积。
+	
+	\subsection{Poisson 方程（全空间）}
+	
+	$-\Delta u=f$，设 $f\in C_c^2(\mathbb{R}^n)$（二次连续可微、有紧支集，即 $f\ne0$ 的地方构成紧集）。令
+	\[
+	u(x)=\int_{\mathbb{R}^n}\Phi(x-y)f(y)\,dy
+	\]
+	则 $u\in C^2(\mathbb{R}^n)$，且 $-\Delta u=f$。
+	
+	\subsection{常用求导公式}
+	
+	记 $r=|x|$。
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $\dfrac{\partial r}{\partial x_i}=\dfrac12\left(x_1^2+\cdots+x_n^2\right)^{-\frac12}\cdot 2x_i=\dfrac{x_i}{r}$
+		\item $\dfrac{\partial}{\partial x_i}|x-y|^{n+2}=(n+2)(x_i-y_i)|x-y|^n$（每求一次导，次数减 $2$）
+		\item $\dfrac{\partial}{\partial y_i}\dfrac{1}{|x-y|^{n-2}}=(n-2)\dfrac{x_i-y_i}{|x-y|^n}$
+		\item $\dfrac{\partial}{\partial y_i}\ln|y|=\dfrac{1}{|y|}\cdot\dfrac{y_i}{|y|}=\dfrac{y_i}{|y|^2}$
+	\end{enumerate}
+	
+	\subsection{平均值公式}
+	
+	若 $u$ 为调和函数（即在开集 $U\subset\mathbb{R}^n$ 中 $\Delta u=0$），则对每个 $B(x,r)\subseteq U$：
+	\[
+	u(x)=\underbrace{\frac{1}{n\alpha(n)r^{n-1}}\int_{\partial B(x,r)}u(y)\,dS(y)}_{\text{球面平均}}=\underbrace{\frac{1}{\alpha(n)r^n}\int_{B(x,r)}u(y)\,dy}_{\text{球体平均}}
+	\]
+	反过来也成立。
+	
+	\subsection{强最大值原理}
+	
+	设 $U$ 开、有界，$u\in C^2(U)\cap C(\bar U)$ 是调和函数，则
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $\max\limits_{\bar U}u=\max\limits_{\partial U}u$
+		\item 设 $U$ 连通，若 $\exists x_0\in U$ 使 $u(x_0)=\max\limits_{\bar U}u$，则 $u$ 在 $U$ 上为常数
+	\end{enumerate}
+	
+	\subsection{严格正性}
+	
+	$U$ 有界连通开集，$u\in C^2(U)\cap C(\bar U)$ 满足
+	\[
+	\begin{cases}
+		
+		\Delta u=0,&\text{in } U\\
+		u=g,&\text{on } \partial U
+	\end{cases}
+	\]
+	若 $g$ 在 $\partial U$ 某处为正，则 $u$ 在 $U$ 内处处为正。
+	
+	\subsection{Poisson 方程边值问题的唯一性}
+	
+	$U$ 有界开集，设 $g\in C(\partial U)$，$f\in C(U)$，则
+	\[
+	\begin{cases}
+		
+		-\Delta u=f,&\text{in } U\\
+		u=g,&\text{on } \partial U
+	\end{cases}
+	\]
+	的解 $u\in C^2(U)\cap C(\bar U)$ 唯一（至多一个）。
+	
+	\subsection{正则性}
+	
+	$U$ 开集，$u$ 是调和函数（或 $u\in C(U)$ 在每个 $B(x,r)\subset U$ 上都满足平均值公式），则 $u\in C^\infty(U)$。
+	
+	\subsection{导数估计}
+	
+	$u$ 在 $U$ 调和，则对每个球 $B(x^0,r)\subset U$ 与阶数 $|\alpha|=k$：
+	\[
+	\left|D^\alpha u(x^0)\right|\le\frac{C_k}{r^{n+k}}\|u\|_{L^1(B(x^0,r))}
+	\]
+	即导数可被函数范数控制。
+	
+	\subsection{解析性}
+	
+	调和函数在每点都等于其 Taylor 幂级数（实解析）。
+	
+	\subsection{Liouville 定理}
+	
+	$u:\mathbb{R}^n\to\mathbb{R}$ 有界调和，则 $u$ 为常数。
+	
+	\subsection{Harnack 不等式}
+	
+	设 $V\subset\subset U$（即 $V\subset\bar V\subset U$）。对每个连通开集 $V\subset\subset U$，存在一个只依赖 $V$ 的常数 $C$，使对 $U$ 中所有非负调和函数 $u$：
+	\[
+	\sup_V u\le C\inf_V u
+	\]
+	特别地，$\forall x,y\in V$，$\dfrac1C u(y)\le u(x)\le Cu(y)$。
+	
+	\subsection{Green 公式}
+	
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $\displaystyle\int_U\Delta u\,dx=\int_{\partial U}\frac{\partial u}{\partial\nu}\,dS$
+		\item $\displaystyle\int_U Du\cdot Dv\,dx=\int_{\partial U}u\frac{\partial v}{\partial\nu}\,dS-\int_U u\Delta v\,dx$
+		\item $\displaystyle\int_U(u\Delta v-v\Delta u)\,dx=\int_{\partial U}\left(u\frac{\partial v}{\partial\nu}-v\frac{\partial u}{\partial\nu}\right)dS$
+	\end{enumerate}
+	
+	\subsection{半空间上的 Poisson 公式}
+	
+	设 $g\in C(\mathbb{R}^{n-1})\cap L^\infty(\mathbb{R}^{n-1})$，Poisson 核
+	\[
+	K(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\quad x\in\mathbb{R}^n_+,\ y\in\partial\mathbb{R}^n_+
+	\]
+	令
+	\[
+	u(x)=\int_{\partial\mathbb{R}^n_+}K(x,y)g(y)\,dy=\frac{2x_n}{n\alpha(n)}\int_{\partial\mathbb{R}^n_+}\frac{g(y)}{|x-y|^n}\,dy
+	\]
+	则
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $u\in C^\infty(\mathbb{R}^n_+)\cap L^\infty(\mathbb{R}^n_+)$
+		\item $\Delta u(x)=0$，$x\in\mathbb{R}^n_+$
+		\item $\forall x^0\in\partial\mathbb{R}^n_+$，$\lim\limits_{\substack{x\to x^0\\x\in\mathbb{R}^n_+}}u(x)=g(x^0)$
+	\end{enumerate}
+	
+	\subsection{球上的 Poisson 公式}
+	
+	设 $g\in C(\partial B(0,r))$，Poisson 核
+	\[
+	K(x,y)=\frac{r^2-|x|^2}{n\alpha(n)r}\cdot\frac{1}{|x-y|^n}
+	\]
+	令
+	\[
+	u(x)=\int_{\partial B(0,r)}K(x,y)g(y)\,dS(y)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y)
+	\]
+	则
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $u\in C^\infty(B^0(0,r))$
+		\item $\Delta u=0$，$x\in B^0(0,r)$
+		\item $\forall x^0\in\partial B(0,r)$，$\lim\limits_{\substack{x\to x^0\\x\in B^0(0,r)}}u(x)=g(x^0)$
+	\end{enumerate}
+	
+	引理：$\forall x\in B^0(0,r)$，$\displaystyle\int_{\partial B(0,r)}K(x,y)\,dS(y)=1$。
+	
+	证明思路：令 $V(x)=\displaystyle\int_{\partial B(0,r)}K(x,y)\,dS(y)$。
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item 旋转对称：$V(Rx)=V(x)$，$R$ 为任意正交变换，$R\in O(n)$
+		\item $\forall 0<r_1<r$，$V$ 在 $\overline{B(0,r_1)}$ 连续、内部调和：$\Delta V=\displaystyle\int_{\partial B(0,r)}\Delta_x K(x,y)\,dS(y)=0$
+		\item 最大最小值在边界取到，结合旋转对称得 $V(x)=V(0)$；代入 $x=0$，$|y|=r$，得 $V\equiv1$
+	\end{enumerate}
+	
+	\section{第三章\quad 热传导方程}
+	
+	记号：$U_T=U\times(0,T]$，$\Gamma_T=\bar U_T\setminus U_T$ 为抛物边界；$C_1^2$ 表示空间变量二阶、时间变量一阶连续可微。
+	
+	\subsection{基本解}
+	
+	热传导方程 $u_t-\Delta u=0$。
+	\[
+	\Phi(x,t)=
+	\begin{cases}
+		
+		\dfrac{1}{(4\pi t)^{n/2}}\,e^{-\frac{|x|^2}{4t}},&x\in\mathbb{R}^n,\ t>0\\[6pt]
+		0,&x\in\mathbb{R}^n,\ t<0
+	\end{cases}
+	\]
+	引理：$\displaystyle\int_{\mathbb{R}^n}\Phi(x,t)\,dx=1$（$t>0$）。
+	
+	\subsection{初值问题}
+	
+	$u(x,0)=g(x)$，$x\in\mathbb{R}^n$，设 $g\in C(\mathbb{R}^n)\cap L^\infty(\mathbb{R}^n)$。令
+	\[
+	u(x,t)=\frac{1}{(4\pi t)^{n/2}}\int_{\mathbb{R}^n}e^{-\frac{|x-y|^2}{4t}}g(y)\,dy
+	\]
+	则
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $u\in C^\infty(\mathbb{R}^n\times(0,+\infty))$
+		\item $u_t-\Delta u=0$
+		\item 每点 $x^0\in\mathbb{R}^n$，$\lim\limits_{\substack{(x,t)\to(x^0,0)\\x\in\mathbb{R}^n,\ t>0}}u(x,t)=g(x^0)$
+	\end{enumerate}
+	
+	\subsection{非齐次问题}
+	
+	\[
+	\begin{cases}
+		
+		u_t-\Delta u=f(x,t)\\
+		u(x,0)=0
+	\end{cases}
+	\]
+	\[
+	u(x,t)=\int_0^t\int_{\mathbb{R}^n}\Phi(x-y,t-s)f(y,s)\,dy\,ds=\int_0^t\frac{1}{[4\pi(t-s)]^{n/2}}\int_{\mathbb{R}^n}e^{-\frac{|x-y|^2}{4(t-s)}}f(y,s)\,dy\,ds
+	\]
+	则 $u\in C_1^2(\mathbb{R}^n\times(0,+\infty))$。
+	
+	\subsection{平均值性质（了解）}
+	
+	$u\in C_1^2(U_T)$ 是热方程的解，则对每个热球 $E(x,t;r)\subset U_T$：
+	\[
+	u(x,t)=\frac{1}{4r^n}\iint_{E(x,t;r)}u(y,s)\frac{|y-x|^2}{(t-s)^2}\,dy\,ds
+	\]
+	
+	\subsection{强极值原理}
+	
+	$u\in C_1^2(U_T)\cap C(\bar U_T)$ 是热方程的解，则
+	\begin{enumerate}[label=(\arabic*)]
+		
+		\item $\max\limits_{\bar U_T}u=\max\limits_{\Gamma_T}u$
+		\item 若 $U$ 连通，且 $\exists(x_0,t_0)\in U_T$ 使 $u(x_0,t_0)=\max\limits_{\bar U_T}u$，则 $u$ 在 $\bar U_{t_0}$（$t\le t_0$ 部分）上为常数
+	\end{enumerate}
+	
+	\subsection{无穷传播速度}
+	
+	设 $U$ 有界连通开集，$u\in C_1^2(U_T)\cap C(\bar U_T)$ 是下列问题的解：
+	\[
+	\begin{cases}
+		
+		u_t-\Delta u=0,&\text{in } U_T\\
+		u=0,&\text{on } \partial U\times(0,T]\\
+		u=g,&\text{on } U\times\{t=0\}
+	\end{cases}
+	\]
+	若 $g$ 在 $U$ 某处为正，则 $u$ 在 $U_T$ 内处处为正。
+	
+	\subsection{有界域上的唯一性}
+	
+	设 $g\in C(\Gamma_T)$，$f\in C(U_T)$，则
+	\[
+	\begin{cases}
+		
+		u_t-\Delta u=f,&(x,t)\in U_T\\
+		u=g,&(x,t)\in\Gamma_T
+	\end{cases}
+	\]
+	至多一个解 $u\in C_1^2(U_T)\cap C(\bar U_T)$。
+	
+	\subsection{Cauchy 问题的最大值原理}
+	
+	设 $u\in C_1^2(\mathbb{R}^n\times(0,T])\cap C(\mathbb{R}^n\times[0,T])$ 是
+	\[
+	\begin{cases}
+		
+		u_t(x,t)-\Delta u(x,t)=0,&x\in\mathbb{R}^n,\ t\in(0,T]\\
+		u(x,0)=g(x),&x\in\mathbb{R}^n
+	\end{cases}
+	\]
+	的解，且满足增长不等式 $u(x,t)\le Ae^{a|x|^2}$，则
+	\[
+	\sup_{\mathbb{R}^n\times[0,T]}u=\sup_{\mathbb{R}^n}g
+	\]
+	对 $\inf$ 也成立。从而初值问题（$u_t-\Delta u=f$）的解 $u$ 最多只有一个（唯一性）。
+	
+	\subsection{光滑性}
+	
+	热方程的解 $u\in C^\infty(U_T)$。
+	
+\end{document}

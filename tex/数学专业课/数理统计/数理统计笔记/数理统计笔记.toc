@@ -9,3 +9,17 @@
 \contentsline {subsection}{\numberline {2.1}§6.1\hskip 1em\relax 无偏性与有效性}{8}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}§6.2\hskip 1em\relax 矩估计与相合性}{8}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}§6.3\hskip 1em\relax 最大似然估计（MLE）与EM算法}{10}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}§6.3.3\hskip 1em\relax 渐近正态性}{10}{subsubsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.4}§6.4\hskip 1em\relax 最小方差无偏估计}{10}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}§6.4.4\hskip 1em\relax 克拉默--拉奥不等式}{11}{subsubsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.5}§6.5\hskip 1em\relax 贝叶斯估计}{12}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}§6.6\hskip 1em\relax 区间估计：枢轴量法}{12}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}§6.6.4\hskip 1em\relax 大样本置信区间}{13}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}§6.6.5\hskip 1em\relax 样本量的确定}{13}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}§6.6.6\hskip 1em\relax 两个正态总体的置信区间}{14}{subsubsection.2.6.3}%
+\contentsline {section}{\numberline {3}第七章\hskip 1em\relax 假设检验}{14}{section.3}%
+\contentsline {subsection}{\numberline {3.1}基本概念与步骤}{14}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}单正态总体的 $u$ 检验与 $t$ 检验}{15}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}双正态总体的均值检验}{15}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}正态总体方差的检验}{16}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}§7.3\hskip 1em\relax 其他分布参数的假设检验}{16}{subsection.3.5}%

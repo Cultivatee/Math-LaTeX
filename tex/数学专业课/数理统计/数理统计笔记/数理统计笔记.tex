@@ -128,527 +128,975 @@
 	font={bf}
 }
 \begin{document}
+
+\begin{center}
+	
+	{\LARGE \textbf{数理统计笔记}} \\[0.5cm]
+	{\large {\kaishu 石继楷 \quad 编写}} \\[0.3cm]
+	{\normalsize 2026年9月16日}
+\end{center}
+\tableofcontents
+\newpage
+
+\section{第五章\quad 统计量及其分布}
+\subsection{§5.1\quad 总体与样本}
+\begin{knowledge}{总体、个体与样本}
+	
+	总体：研究对象的全体.
+	
+	个体：总体的每个成员.
+	
+	样本：从总体中抽取 $X_1, \dots, X_n$，每一个称为样本点.
+	
+	样本容量：$n$.
+	
+	完全样本：每一个具体数值均已知.
+	
+	不完全样本：信息缺失（值 $\to$ 区间）.
+\end{knowledge}
+
+\begin{knowledge}{随机抽样的要求}
+	
+	代表性：同等机会被选入样本.
+	
+	独立性：抽样不影响取值.
+	
+	上述两条要求即 $X_1,\dots,X_n$ 独立同分布，记作 i.i.d.
+\end{knowledge}
+
+\subsection{§5.2\quad 样本数据的整理与显示}
+\begin{knowledge}{经验分布函数}
+	
+	设样本观测值为 $x_1,\dots,x_n$，排序后为 $x_{(1)} \leq \dots \leq x_{(n)}$，则经验分布函数为
+	\[
+	F_n(x) =
+	\begin{cases}
+		0, & x < x_{(1)}, \\[4pt]
+		\dfrac{k}{n}, & x_{(k)} \leq x < x_{(k+1)},\quad k=1,2,\dots,n-1, \\[4pt]
+		1, & x \geq x_{(n)}.
+	\end{cases}
+	\]
+	或记
+	\[
+	I_i(x) =
+	\begin{cases}
+		1, & x_i \leq x, \\
+		0, & x_i > x,
+	\end{cases}
+	\]
+	则
+	\[
+	F_n(x) = \frac{1}{n} \sum_{i=1}^n I_i(x).
+	\]
+\end{knowledge}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{频率分布表与直方图}
+		
+		频率分布表各列：组序、分组区间、组中值、频数、频率、累计频率（累计）.
+		
+		直方图以分组区间为横轴、以频数（或频率/组距）为纵轴，每个矩形的宽为组距、高为频数，用以直观显示样本数据的分布.
+	\end{knowledge}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.3,0) -- (4.6,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.2) -- (0,2.6) node[above] {频数};
+		\draw[thick, DarkRed] (0.4,0) rectangle (1.2,1.1);
+		\draw[thick, DarkRed] (1.2,0) rectangle (2.0,2.1);
+		\draw[thick, DarkRed] (2.0,0) rectangle (2.8,0.9);
+		\draw[thick, DarkRed] (2.8,0) rectangle (3.6,0.4);
+		\foreach \t in {0.4,1.2,2.0,2.8,3.6}
+		\draw (\t,0.06) -- (\t,-0.06);
+	\end{tikzpicture}
+\end{minipage}
+
+\subsection{§5.3\quad 统计量及其分布}
+\begin{knowledge}{统计量与抽样分布}
+	
+	设 $X_1,\dots,X_n$ 为样本，$T(X_1,\dots,X_n)$（不含未知参数）为统计量，其分布称为抽样分布.
+\end{knowledge}
+
+\begin{knowledge}{定理（样本均值的精确分布）}
+	
+	若总体分布为 $N(\mu, \sigma^2)$，则 $\bar{X}$ 的精确分布为
+	\[
+	\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right).
+	\]
+\end{knowledge}
+
+\begin{knowledge}{样本矩、偏度与峰度}
+	
+	$k$ 阶原点矩：$a_k = \dfrac{1}{n} \displaystyle\sum_{i=1}^n X_i^k$.
+	
+	$k$ 阶中心矩：$b_k = \dfrac{1}{n} \displaystyle\sum_{i=1}^n (X_i - \bar{X})^k$.
+	
+	样本偏度：$\hat{\beta}_s = \dfrac{b_3}{b_2^{3/2}}$.
+	
+	样本峰度：$\hat{\beta}_k = \dfrac{b_4}{b_2^2} - 3$.
+\end{knowledge}
+
+\begin{knowledge}{次序统计量}
+	
+	排序后得到的第 $i$ 个观测值记为 $X_{(i)}$.
+	
+	$X_{(1)}$ 为最小次序统计量；$X_{(n)}$ 为最大次序统计量.
+	
+	$(X_{(1)}, \dots, X_{(n)})$ 称为样本次序统计量.
+\end{knowledge}
+
+\begin{knowledge}{单个次序统计量的分布}
+	
+	设总体密度函数为 $p(x)$，分布函数为 $F(x)$，则 $X_{(k)}$ 的密度函数为
+	\[
+	p_k(x) = \frac{n!}{(k-1)!\,(n-k)!} \left[F(x)\right]^{k-1} \left[1-F(x)\right]^{n-k} p(x).
+	\]
+	离散型：
+	\[
+	P(X_{(k)} \leq m) = \sum_{j=k}^n C_n^j \left[F(m)\right]^j \left[1-F(m)\right]^{n-j},
+	\]
+	特别地，
+	\[
+	P(X_{(n)} \leq m) = \left[F(m)\right]^n, \quad P(X_{(n)} = m) = \left[F(m)\right]^n - \left[F(m^-)\right]^n,
+	\]
+	\[
+	P(X_{(1)} = m) = \left[1-F(m^-)\right]^n - \left[1-F(m)\right]^n.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{中位数与 $p$ 分位数}
+	
+	中位数：
+	\[
+	m_{0.5} =
+	\begin{cases}
+		X_{\left(\frac{n+1}{2}\right)}, & n \text{ 为奇数}, \\[8pt]
+		\dfrac{1}{2}\left(X_{\left(\frac{n}{2}\right)} + X_{\left(\frac{n}{2}+1\right)}\right), & n \text{ 为偶数}.
+	\end{cases}
+	\]
+	$p$ 分位数（$0<p<1$）：
+	\[
+	m_p =
+	\begin{cases}
+		X_{([np]+1)}, & np \text{ 不是整数}, \\[6pt]
+		\dfrac{1}{2}\left(X_{(np)} + X_{(np+1)}\right), & np \text{ 是整数},
+	\end{cases}
+	\]
+	其中 $[\cdot]$ 取整数部分；$np$ 不是整数时取 $[np]+1$，即向上取整.
+\end{knowledge}
+
+\begin{knowledge}{定理（$p$ 分位数的渐近分布）}
+	
+	\[
+	m_p \sim N\left(x_p,\ \frac{p(1-p)}{n \cdot p^2(x_p)}\right),
+	\]
+	其中 $x_p$ 为总体的 $p$ 分位数，$p(\cdot)$ 为总体密度函数. 特别地，中位数：
+	\[
+	m_{0.5} \sim N\left(x_{0.5},\ \frac{1}{4n \cdot p^2(x_{0.5})}\right).
+	\]
+\end{knowledge}
+
+\subsection{五数概括与箱线图}
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{五数概括}
+		
+		下列五个数
+		\[
+		X_{(1)},\quad m_{0.25},\quad m_{0.5},\quad m_{0.75},\quad X_{(n)},
+		\]
+		即
+		\[
+		X_{\min},\quad Q_1,\quad m_{0.5}\ (Q_2),\quad Q_3,\quad X_{\max},
+		\]
+		称为五数概括.
+	\end{knowledge}
+	
+	\begin{knowledge}{箱线图}
+		
+		箱体自 $Q_1$ 画到 $Q_3$，箱内竖线为中位数 $m_{0.5}$；两侧须分别延伸至 $X_{\min}$ 与 $X_{\max}$. 箱线图可快速读出数据的中心、散布与对称性.
+	\end{knowledge}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-0.4,0) -- (6.2,0) node[right] {$x$};
+		\foreach \t in {0.5,1.8,2.9,4.0,5.4}
+		\draw[thick] (\t,0.12) -- (\t,-0.12);
+		\draw[thick, DarkRed] (0.5,0.5) -- (1.8,0.5);
+		\draw[thick, DarkRed] (4.0,0.5) -- (5.4,0.5);
+		\draw[thick, DarkRed] (1.8,0.15) rectangle (4.0,0.85);
+		\draw[thick, DarkRed] (2.9,0.15) -- (2.9,0.85);
+		\node[below] at (0.5,-0.18) {$X_{\min}$};
+		\node[below] at (1.8,-0.18) {$Q_1$};
+		\node[below] at (2.9,-0.18) {$m_{0.5}$};
+		\node[below] at (4.0,-0.18) {$Q_3$};
+		\node[below] at (5.4,-0.18) {$X_{\max}$};
+	\end{tikzpicture}
+\end{minipage}
+
+\subsection{§5.4\quad 三大抽样分布}
+
+\begin{minipage}[t]{0.5\textwidth}
+	
+	\begin{knowledge}{$\chi^2$ 分布（卡方分布）}
+		
+		设 $X_1,\dots,X_n$ 独立同分布于 $N(0,1)$，则统计量
+		\[
+		\chi^2 = X_1^2 + \dots + X_n^2 \sim \chi^2(n),
+		\]
+		其中 $n$ 称为自由度. 其密度函数为
+		\[
+		p(y) = \frac{1}{\Gamma\left(\frac{n}{2}\right) 2^{\frac{n}{2}}} \, y^{\frac{n}{2}-1} e^{-\frac{y}{2}}, \quad y>0.
+		\]
+		期望 $=$ 自由度 $= n$；方差 $= 2n$.
+	\end{knowledge}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.5\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=1.3, baseline=(current bounding box.north)]
+		% chi2
+		\begin{scope}[shift={(0,0)}]
+			\draw[->, gray!40] (-0.3,0) -- (4.3,0) node[right] {$y$};
+			\draw[->, gray!40] (0,-0.2) -- (0,1.5) node[above] {$p(y)$};
+			\draw[thick, DarkRed, domain=0.01:4, smooth, samples=60, variable=\y] plot ({\y}, {exp(-\y/2)});
+			\draw[thick, SkyBlue, domain=0:4, smooth, samples=60, variable=\y] plot ({\y}, {0.5*\y*exp(-\y/2)});
+			\draw[thick, DarkGreen, domain=0:4, smooth, samples=60, variable=\y] plot ({\y}, {0.125*\y*\y*exp(-\y/2)});
+			\node[right, DarkRed] at (2.4,0.6) {$n=2$};
+			\node[right, SkyBlue] at (2.8,0.4) {$n=4$};
+			\node[right, DarkGreen] at (3.2,0.28) {$n=6$};
+			\node[above] at (3.6,0.95) {$\chi^2(n)$};
+		\end{scope}
+		% t
+		\begin{scope}[shift={(0,-2.3)}]
+			\draw[->, gray!40] (-3,0) -- (3,0) node[right] {$y$};
+			\draw[->, gray!40] (0,-0.2) -- (0,1.3) node[above] {$p(y)$};
+			\draw[thick, DarkRed, domain=-2.8:2.8, smooth, samples=60, variable=\y] plot ({\y}, {0.35/(1+\y*\y)});
+			\draw[thick, SkyBlue, domain=-2.8:2.8, smooth, samples=60, variable=\y] plot ({\y}, {0.8*exp(-\y*\y/2)});
+			\node[right, DarkRed] at (1.7,0.1) {$t(1)$};
+			\node[right, SkyBlue] at (1.9,0.4) {$n\to\infty$};
+			\node[above] at (2.4,0.95) {$t(n)$};
+		\end{scope}
+		% F
+		\begin{scope}[shift={(0,-4.6)}]
+			\draw[->, gray!40] (-0.3,0) -- (4.3,0) node[right] {$y$};
+			\draw[->, gray!40] (0,-0.2) -- (0,1.5) node[above] {$p(y)$};
+			\draw[thick, DarkRed, domain=0.03:4, smooth, samples=80, variable=\y] plot ({\y}, {0.55*(1+\y)^(-2.2)});
+			\draw[thick, SkyBlue, domain=0:4, smooth, samples=80, variable=\y] plot ({\y}, {2.2*\y*(1+0.7*\y)^(-4.5)});
+			\node[right, DarkRed] at (2.4,0.3) {$m$ 较小};
+			\node[right, SkyBlue] at (2.6,0.2) {$m$ 较大};
+			\node[above] at (3.5,0.95) {$F(m,n)$};
+		\end{scope}
+	\end{tikzpicture}
+\end{minipage}
+
+\begin{knowledge}{$F$ 分布}
+	
+	设 $Y_1,\dots,Y_m$ 与 $X_1,\dots,X_n$ 相互独立且均服从 $N(0,1)$，则
+	\[
+	F = \frac{\left(Y_1^2 + \dots + Y_m^2\right)/m}{\left(X_1^2 + \dots + X_n^2\right)/n} \sim F(m,n),
+	\]
+	其中 $m$ 为分子自由度，$n$ 为分母自由度. 密度函数为
+	\[
+	p(y) = \frac{\Gamma\left(\frac{m+n}{2}\right)}{\Gamma\left(\frac{m}{2}\right)\Gamma\left(\frac{n}{2}\right)} \left(\frac{m}{n}\right)^{\frac{m}{2}} y^{\frac{m}{2}-1} \left(1+\frac{m}{n}y\right)^{-\frac{m+n}{2}}, \quad y>0.
+	\]
+	当 $n>2$ 时 $E(X)=\dfrac{n}{n-2}$；当 $n>4$ 时 $\operatorname{Var}(X)=\dfrac{2n^2(m+n-2)}{m(n-2)^2(n-4)}$.
+	
+	等价地，若 $X_1 \sim \chi^2(m)$，$X_2 \sim \chi^2(n)$ 且相互独立，则 $F = \dfrac{X_1/m}{X_2/n} \sim F(m,n)$（分子自由度在上，分母自由度在下）.
+	
+	分位数关系：
+	\[
+	F_\alpha(n,m) = \frac{1}{F_{1-\alpha}(m,n)}.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{$t$ 分布}
+	
+	设 $X_1$ 与 $X_2$ 独立，$X_1$ 服从标准正态，$X_2 \sim \chi^2(n)$，则
+	\[
+	t = \frac{X_1}{\sqrt{X_2/n}} \sim t(n),
+	\]
+	自由度为 $n$. 密度函数为
+	\[
+	p(y) = \frac{\Gamma\left(\frac{n+1}{2}\right)}{\sqrt{n\pi}\,\Gamma\left(\frac{n}{2}\right)} \left(1+\frac{y^2}{n}\right)^{-\frac{n+1}{2}}.
+	\]
+	当 $n>1$ 时 $E(X)=0$；当 $n>2$ 时 $\operatorname{Var}(X)=\dfrac{n}{n-2}$.
+\end{knowledge}
+
+\begin{knowledge}{定理（$\bar{X}$ 与 $s^2$ 相互独立）}
+	
+	设 $X_1,\dots,X_n$ 来自 $N(\mu,\sigma^2)$，则 $\bar{X}$ 与 $s^2$ 相互独立，且
+	\[
+	\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right), \quad \frac{(n-1)s^2}{\sigma^2} \sim \chi^2(n-1).
+	\]
+\end{knowledge}
+
+\begin{knowledge}{推论（$F$ 统计量的构造）}
+	
+	设 $X_1,\dots,X_m$ 来自 $N(\mu_1,\sigma_1^2)$，$Y_1,\dots,Y_n$ 来自 $N(\mu_2,\sigma_2^2)$，两样本相互独立. 记
+	\[
+	s_x^2 = \frac{1}{m-1}\sum_{i=1}^m (X_i-\bar{X})^2, \quad \bar{X} = \frac{1}{m}\sum_{i=1}^m X_i,
+	\]
+	$s_y^2$，$\bar{Y}$ 类似定义，则
+	\[
+	F = \frac{s_x^2/\sigma_1^2}{s_y^2/\sigma_2^2} \sim F(m-1, n-1).
+	\]
+\end{knowledge}
+
+\begin{knowledge}{推论（$t$ 统计量的构造）}
+	
+	设 $X_1,\dots,X_n$ 来自 $N(\mu,\sigma^2)$，$\bar{X}$ 为样本均值，$s$ 为样本标准差，则
+	\[
+	t = \frac{\sqrt{n}\,(\bar{X}-\mu)}{s} \sim t(n-1).
+	\]
+\end{knowledge}
+
+\subsection{§5.5\quad 充分统计量}
+
+\begin{knowledge}{充分统计量的定义}
+	
+	设总体分布函数为 $F(x;\theta)$. 若条件概率
+	\[
+	P(X_1=x_1,\ X_2=x_2,\ \dots,\ X_n=x_n \mid T=t)
+	\]
+	与 $\theta$ 无关，则称 $T=T(X_1,\dots,X_n)$ 为 $\theta$ 的充分统计量.
+\end{knowledge}
+
+\begin{question}{判定：总体 $b(1,\theta)$，$T=\sum_{i=1}^n X_i$}
+	
+	记 $t=x_1+\cdots+x_n$. 由独立性且 $T\sim b(n,\theta)$：
+	\[
+	P(X_1=x_1,\dots,X_n=x_n \mid T=t) = \frac{\prod_{i=1}^{n-1} P(X_i=x_i)\cdot P\Big(X_n=t-\sum_{i=1}^{n-1}x_i\Big)}{P\Big(\sum_{i=1}^n X_i=t\Big)}
+	\]
+	\[
+	= \frac{\prod_{i=1}^{n-1}\theta^{x_i}(1-\theta)^{1-x_i}\cdot \theta^{\,t-\sum_{i=1}^{n-1}x_i}\,(1-\theta)^{1-t+\sum_{i=1}^{n-1}x_i}}{C_n^t\,\theta^t(1-\theta)^{n-t}} = \frac{1}{C_n^t},
+	\]
+	与 $\theta$ 无关，故 $T$ 为 $\theta$ 的充分统计量.
+\end{question}
+
+\begin{question}{正态总体 $N(\mu,1)$：$T=\bar{X}$ 是 $\mu$ 的充分统计量}
+	
+	$p(x)=\dfrac{1}{\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2}}$，故
+	\[
+	p(x_1,\dots,x_n)=\left(\frac{1}{\sqrt{2\pi}}\right)^n \exp\left\{-\frac{\sum_{i=1}^n (x_i-\mu)^2}{2}\right\}.
+	\]
+	作变换 $x_n=nt-\sum_{i=1}^{n-1}x_i$（雅可比行列式 $|J|=n$），得 $(X_1,\dots,X_{n-1},T)$ 的联合密度
+	\[
+	p(x_1,\dots,x_{n-1},t)=n\,(2\pi)^{-\frac{n}{2}} \exp\left\{-\frac{1}{2}\left[\sum_{i=1}^{n-1}(x_i-\mu)^2+\Big(nt-\sum_{i=1}^{n-1}x_i-\mu\Big)^2\right]\right\};
+	\]
+	又 $T\sim N\Big(\mu,\dfrac1n\Big)$，边缘密度为
+	\[
+	p_T(t)=\left(\frac{2\pi}{n}\right)^{-\frac12}\exp\left\{-\frac{n}{2}(t-\mu)^2\right\}.
+	\]
+	两式相除（即给定 $T=t$ 的条件密度）不含 $\mu$，故 $T=\bar{X}$ 是 $\mu$ 的充分统计量.
+\end{question}
+
+\begin{knowledge}{均匀总体 $U(0,\theta)$：$T=X_{(n)}$ 充分}
+	
+	$p(x)=\dfrac1\theta\,\mathbf{1}_{\{0<x<\theta\}}$，故
+	\[
+	p(x_1)\cdots p(x_n)=\left(\frac1\theta\right)^n \mathbf{1}_{\{0<x_{(n)}<\theta\}}.
+	\]
+	取 $T=X_{(n)}$，$g(t,\theta)=\left(\dfrac1\theta\right)^n \mathbf{1}_{\{t<\theta\}}$，$h(x)=1$，由因子分解定理知 $T$ 是 $\theta$ 的充分统计量.
+\end{knowledge}
+
+\begin{knowledge}{定理（因子分解定理）}
+	
+	设总体概率函数为 $f(x;\theta)$，则 $T=T(X_1,\dots,X_n)$ 是充分统计量 $\iff$ 存在 $g(t,\theta)$ 与 $h(x_1,\dots,x_n)$，使得对任意 $\theta$ 及 $x_1,\dots,x_n$，有
+	\[
+	f(x_1,\dots,x_n;\theta)=g\big(T(x_1,\dots,x_n),\,\theta\big)\cdot h(x_1,\dots,x_n).
+	\]
+\end{knowledge}
+
+\begin{question}{正态总体 $N(\mu,\sigma^2)$，$\theta=(\mu,\sigma^2)$}
+	
+	联合密度
+	\[
+	p(x_1,\dots,x_n;\theta)=\left(\frac{1}{\sqrt{2\pi}\,\sigma}\right)^n \exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n x_i^2+\frac{\mu}{\sigma^2}\sum_{i=1}^n x_i-\frac{n\mu^2}{2\sigma^2}\right\}.
+	\]
+	取 $T=(T_1,T_2)=\Big(\sum_{i=1}^n X_i,\ \sum_{i=1}^n X_i^2\Big)$，$h(x)=1$，
+	\[
+	g(t_1,t_2)=\left(\frac{1}{\sqrt{2\pi}\,\sigma}\right)^n \exp\left\{-\frac{1}{2\sigma^2}t_2+\frac{\mu}{\sigma^2}t_1-\frac{n\mu^2}{2\sigma^2}\right\},
+	\]
+	则 $T$ 是 $\theta$ 的充分统计量.
+\end{question}
+
+\begin{knowledge}{似然函数与分解技巧}
+	
+	似然函数：$L(\theta;x_1,\dots,x_n)=\prod_{i=1}^n p(x_i;\theta)$.
+	
+	分解技巧：令与 $\theta$ 有关的 $x$ 的代数式为 $T$；$g(T,\theta)$ 取其余只含 $T$ 与 $\theta$ 的因子；$h(x)$ 取范围示性函数 $\prod_{i=1}^n \mathbf{1}_{\{x_i\in\text{范围}\}}$.
+\end{knowledge}
+
+\section{第六章\quad 参数估计}
+\subsection{§6.1\quad 无偏性与有效性}
+
+\begin{knowledge}{无偏估计}
+	
+	$E_\theta(\hat\theta)=\theta$.
+\end{knowledge}
+
+\begin{knowledge}{有效性}
+	
+	前提为无偏估计；$\operatorname{Var}$ 越小越有效.
+	
+	常用恒等式：$E(X^2)=\operatorname{Var}(X)+E^2(X)$.
+\end{knowledge}
+
+\subsection{§6.2\quad 矩估计与相合性}
+
+\begin{knowledge}{矩估计步骤}
+	
+	1$^\circ$ 写 $E(X)$；两参数再写 $\operatorname{Var}(X)$，$E(X^2)$.
+	
+	2$^\circ$ 反解：把参数解成矩的函数 $\theta=f[E(X)]$；两参数就建立方程组.
+	
+	3$^\circ$ 替换：$E(X)\to\bar{X}$，$\operatorname{Var}(X)\to m_2=\dfrac1n\sum_{i=1}^n (X_i-\bar{X})^2$，得 $\hat\theta=f(\bar{X})$.
+\end{knowledge}
+
+\begin{center}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		分布 & $E(X)$ & $\operatorname{Var}(X)$ \\
+		\midrule
+		指数 $E(\lambda)$ & $\dfrac1\lambda$ & $\dfrac{1}{\lambda^2}$ \\[6pt]
+		均匀 $U(a,b)$ & $\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\[6pt]
+		均匀 $U(0,\theta)$ & $\dfrac\theta2$ & $\dfrac{\theta^2}{12}$ \\[6pt]
+		二项 $b(m,p)$ & $mp$ & $mp(1-p)$ \\[6pt]
+		负二项 $NB(r,\theta)$ & $\dfrac r\theta$ & $\dfrac{r(1-\theta)}{\theta^2}$ \\[6pt]
+		泊松 $P(\lambda)$ & $\lambda$ & $\lambda$ \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+附：$\int_0^1 x^a\,dx=\dfrac{1}{a+1}$；给了 $P$ 先用 $\Sigma$ 或 $\int$ 算 $E$，然后反解.
+
+\begin{knowledge}{相合性与证明步骤}
+	
+	证明 $\hat\theta_n$ 是相合估计：
+	
+	1$^\circ$ 算 $E(\hat\theta_n)$，$\operatorname{Var}(\hat\theta_n)$；
+	
+	2$^\circ$ 证 $\lim_{n\to\infty} E(\hat\theta_n)=\theta$，$\lim_{n\to\infty}\operatorname{Var}(\hat\theta_n)=0$；
+	
+	则 $\lim_{n\to\infty} P(|\hat\theta_n-\theta|\geq\varepsilon)=0$，即 $\hat\theta_n$ 相合.
+	
+	矩估计一般都相合.
+\end{knowledge}
+
+\begin{question}{$U(0,\theta)$：$X_{(n)}$ 是 $\theta$ 的相合估计}
+	
+	$X_{(n)}$ 的密度：
+	\[
+	p_n(x)=\frac{n!}{(n-1)!\,(n-n)!}\,[F(x)]^{n-1}p(x)=n\left(\frac{x}{\theta}\right)^{n-1}\cdot\frac1\theta=\frac{n\,x^{n-1}}{\theta^n},\quad 0<x<\theta.
+	\]
+	\[
+	E(\hat\theta)=\int_0^\theta x\,p_n(x)\,dx=\frac{n}{n+1}\,\theta \to \theta.
+	\]
+	\[
+	E(\hat\theta^2)=\int_0^\theta x^2\,p_n(x)\,dx=\frac{n}{n+2}\,\theta^2.
+	\]
+	\[
+	\operatorname{Var}(\hat\theta)=\frac{n}{n+2}\,\theta^2-\left(\frac{n}{n+1}\,\theta\right)^2=\frac{n}{(n+1)^2(n+2)}\,\theta^2 \to 0.
+	\]
+	$\therefore X_{(n)}$ 是 $\theta$ 的相合估计.
+\end{question}
+
+\begin{knowledge}{定理（连续映射保持相合性）}
+	
+	若 $\hat\theta_{n1},\dots,\hat\theta_{nk}$ 分别是 $\theta_1,\theta_2,\dots,\theta_k$ 的相合估计，$\eta=g(\theta_1,\dots,\theta_k)$ 为连续函数，则
+	\[
+	\hat\eta_n=g(\hat\theta_{n1},\dots,\hat\theta_{nk})
+	\]
+	是 $\eta$ 的相合估计.
+\end{knowledge}
+
+\subsection{§6.3\quad 最大似然估计（MLE）与EM算法}
+
+\begin{knowledge}{似然函数与MLE步骤}
+	
+	似然函数：$L(\theta)=\prod_{i=1}^n p(x_i;\theta)$.
+	
+	1$^\circ$ 写似然：$L(\theta)=\prod_{i=1}^n p(x_i;\theta)$，离散用 $P(X=x_i)$.
+	
+	2$^\circ$ 写出参数约束.
+	
+	3$^\circ$ 取对数：$\ln L=\sum_{i=1}^n \ln p(x_i;\theta)$.
+	
+	4$^\circ$ 求导置 $0$：$\dfrac{d\ln L}{d\theta}=0$；多参数时用 $\dfrac{\partial}{\partial\theta_j}$ 联立.
+\end{knowledge}
+
+\begin{knowledge}{不变性}
+	
+	若 $\hat\theta$ 是 $\theta$ 的 MLE，则 $g(\hat\theta)$ 是 $g(\theta)$ 的 MLE.
+\end{knowledge}
+
+\begin{knowledge}{带约束求MLE（均匀分布型）}
+	
+	$X>\theta \implies \theta\leq X_{(1)}$；
+	
+	$\theta<X<2\theta \implies \dfrac{X_{(n)}}{2}\leq\theta\leq X_{(1)}$.
+	
+	当似然关于 $\theta$ 单调时，MLE 在约束区间的端点处取得.
+\end{knowledge}
+
+\subsubsection{§6.3.3\quad 渐近正态性}
+
+\begin{knowledge}{渐近正态性}
+	
+	若存在趋于 $0$ 的非负常数序列 $a_n(\theta)$，使
+	\[
+	\frac{\hat\theta_n-\theta}{a_n(\theta)} \xrightarrow{d} N(0,1),
+	\]
+	则称 $\hat\theta_n$ 服从渐近正态分布，记作
+	\[
+	\hat\theta_n \sim AN\left(\theta,\ a_n^2(\theta)\right),
+	\]
+	其中 $a_n^2(\theta)$ 称为渐近方差.
+\end{knowledge}
+
+\subsection{§6.4\quad 最小方差无偏估计}
+
+\begin{knowledge}{均方误差}
+	
+	$MSE(\hat\theta) = E(\hat\theta-\theta)^2$.
+	
+	一致最小均方误差估计：对一切 $\theta$ 同时使 $MSE_\theta(\hat\theta)$ 最小.
+\end{knowledge}
+
+\begin{knowledge}{一致最小方差无偏估计（UMVUE）}
+	
+	设 $\hat\theta$ 为 $\theta$ 的无偏估计；若对一切 $\theta$，$Var_\theta(\hat\theta)$ 在所有无偏估计中最小，则称 $\hat\theta$ 为 $\theta$ 的一致最小方差无偏估计，记为 UMVUE.
+\end{knowledge}
+
+\begin{knowledge}{定理（UMVUE 的充要条件）}
+	
+	设 $X=(X_1,X_2,\dots,X_n)$ 为样本，$\hat\theta(X)$ 为无偏估计且 $Var(\hat\theta)<\infty$，则 $\hat\theta$ 是 $\theta$ 的 UMVUE $\iff$ 对任一满足 $E(\varphi(X))=0$ 且 $Var(\varphi(X))<\infty$ 的 $\varphi(X)$，都有
+	\[
+	Cov_\theta(\hat\theta,\ \varphi)=0.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{充分性原则（Rao--Blackwell）}
+	
+	设总体概率函数为 $p(x;\theta)$，$T(X_1,X_2,\dots,X_n)$ 是 $\theta$ 的充分统计量，则任一无偏估计 $\tilde\theta$，$\hat\theta=E(\tilde\theta\mid T)$ 仍是无偏估计，且
+	\[
+	Var(\hat\theta) \leq Var(\tilde\theta).
+	\]
+\end{knowledge}
+
+\begin{knowledge}{完全性与唯一性（Lehmann--Scheffé）}
+	
+	完全：若 $E_\theta[h(T)]=0$（对一切 $\theta$）$\Rightarrow h(T)=0$，则称 $T$ 完全；完全时无偏估计唯一.
+	
+	若 $T$ 充分完全，且 $E_\theta[g(T)]=g(\theta)$，则 $g(T)$ 是 $g(\theta)$ 的 UMVUE.
+	
+	步骤：1$^\circ$ 找 $T$（充分完全）；2$^\circ$ 找无偏（化为 $T$ 的函数）.
+\end{knowledge}
+
+\subsubsection{§6.4.4\quad 克拉默--拉奥不等式}
+
+\begin{knowledge}{费希尔信息量与正则条件}
+	
+	费希尔信息量：
+	\[
+	I(\theta) = E\left[\frac{\partial}{\partial\theta}\ln p(X;\theta)\right]^2.
+	\]
+	$p(x;\theta)$ 满足的正则条件：
+	
+	1$^\circ$ 参数空间 $\Theta$ 是直线上一个开区间；
+	
+	2$^\circ$ 支撑 $S=\{x: p(x;\theta)>0\}$ 与 $\theta$ 无关；
+	
+	3$^\circ$ $\frac{\partial}{\partial\theta}p(x;\theta)$ 对一切 $\theta\in\Theta$ 存在；
+	
+	4$^\circ$ $\frac{\partial}{\partial\theta}\int_{-\infty}^{+\infty} p\,dx = \int_{-\infty}^{+\infty}\frac{\partial}{\partial\theta}p\,dx$；
+	
+	5$^\circ$ $E\left[\frac{\partial}{\partial\theta}\ln p\right]^2$ 存在.
+\end{knowledge}
+
+\begin{question}{例：指数分布 $p(x;\theta)=\frac1\theta e^{-x/\theta}$，$x>0$，$\theta>0$}
+	
+	$\ln p = -\ln\theta - \dfrac{x}{\theta}$.
+	
+	$\dfrac{\partial}{\partial\theta}\ln p = -\dfrac1\theta + \dfrac{x}{\theta^2} = \dfrac{x-\theta}{\theta^2}$.
+	
+	$\therefore I(\theta) = E\left(\dfrac{X-\theta}{\theta^2}\right)^2 = \dfrac{1}{\theta^4}E(X-EX)^2 = \dfrac{Var(X)}{\theta^4} = \dfrac{1}{\theta^2}$.
+\end{question}
+
+\begin{knowledge}{定理（克拉默--拉奥不等式）}
+	
+	设 $T$ 为 $g(\theta)$ 的无偏估计，在正则条件下
+	\[
+	Var(T) \geq \frac{[g'(\theta)]^2}{n\,I(\theta)},
+	\]
+	右端称为 $g(\theta)$ 的无偏估计的 C--R 下界.
+\end{knowledge}
+
+\begin{question}{例：两点分布 $p(x;\theta)=\theta^x(1-\theta)^{1-x}$，$x=0,1$}
+	
+	$E(X)=\theta$，$E(X^2)=\theta$，$Var(X)=\theta-\theta^2$.
+	
+	$\ln p = x\ln\theta + (1-x)\ln(1-\theta)$，$\dfrac{\partial\ln p}{\partial\theta} = \dfrac{x}{\theta}-\dfrac{1-x}{1-\theta} = \dfrac{x-\theta}{\theta(1-\theta)}$.
+	
+	$I(\theta) = E\left[\dfrac{(X-\theta)^2}{\theta^2(1-\theta)^2}\right] = \dfrac{Var(X)}{\theta^2(1-\theta)^2} = \dfrac{1}{\theta(1-\theta)}$.
+	
+	取 $g(\theta)=\theta$：
+	\[
+	Var(\hat g) \geq \frac{[g'(\theta)]^2}{n I(\theta)} = \frac{1}{n/[\theta(1-\theta)]} = \frac{\theta(1-\theta)}{n}.
+	\]
+\end{question}
+
+\subsection{§6.5\quad 贝叶斯估计}
+
+\begin{knowledge}{后验分布与步骤}
+	
+	后验密度：
+	\[
+	\pi(\theta\mid x) = \frac{L(\theta\mid x)\,\pi(\theta)}{\int L(\theta\mid x)\,\pi(\theta)\,d\theta}.
+	\]
+	1$^\circ$ 写先验 $\pi(\theta)$、似然 $L(\theta\mid x)=\prod_{i=1}^n f(x_i;\theta)$.
+	
+	2$^\circ$ 相乘，只保留含 $\theta$ 的因子，整理成 $\theta^{A-1}e^{-B\theta}$ 或 $\theta^{A-1}(1-\theta)^{B-1}$ 以凑标准分布.
+	
+	3$^\circ$ 对照分布核，读出后验参数；按题目取均值／中位数／众数／分位数作为贝叶斯估计.
+\end{knowledge}
+
+\subsection{§6.6\quad 区间估计：枢轴量法}
+
+\begin{knowledge}{枢轴量法步骤}
+	
+	1$^\circ$ 定条件：总体分布是否正态？$\sigma$ 已知？单总体／双总体？
+	
+	2$^\circ$ 选枢轴量 $G$.
+	
+	3$^\circ$ 套分位数：$P\left(G_{\frac{\alpha}{2}}\leq G\leq G_{1-\frac{\alpha}{2}}\right)=1-\alpha$.
+	
+	4$^\circ$ 解不等式，得 $[\hat\theta_L,\hat\theta_U]$，把 $n,\bar{x},s$ 代入；即 $P_\theta(\hat\theta_L\leq\theta\leq\hat\theta_U)\geq 1-\alpha$.
+\end{knowledge}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{knowledge}{1. $\sigma$ 已知，$\mu$ 未知}
+		
+		$\bar{X}\sim N\left(\mu,\frac{\sigma^2}{n}\right)$，取 $G=\dfrac{\bar{X}-\mu}{\sqrt{\sigma^2/n}}\sim N(0,1)$.
+		
+		$P(c\leq G\leq d)=\Phi(d)-\Phi(c)=1-\alpha$，取 $c=-u_{1-\frac{\alpha}{2}}$，$d=u_{1-\frac{\alpha}{2}}$：
+		\[
+		-u_{1-\frac{\alpha}{2}} \leq \frac{\bar{X}-\mu}{\sqrt{\sigma^2/n}} \leq u_{1-\frac{\alpha}{2}}.
+		\]
+		解出
+		\[
+		\mu \in \left[\bar{X}-u_{1-\frac{\alpha}{2}}\sqrt{\frac{\sigma^2}{n}},\ \bar{X}+u_{1-\frac{\alpha}{2}}\sqrt{\frac{\sigma^2}{n}}\right].
+		\]
+	\end{knowledge}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	
+	\centering
+	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-3.2,0) -- (3.2,0) node[right] {$x$};
+		\draw[->, gray!40] (0,-0.2) -- (0,1.3) node[above] {$p$};
+		\fill[LightPink] (-3,0) -- plot[domain=-3:-1.96, smooth, samples=40, variable=\x] ({\x}, {exp(-\x*\x/2)}) -- (-1.96,0) -- cycle;
+		\fill[LightPink] (1.96,0) -- plot[domain=1.96:3, smooth, samples=40, variable=\x] ({\x}, {exp(-\x*\x/2)}) -- (3,0) -- cycle;
+		\draw[thick, DarkRed, domain=-3:3, smooth, samples=80, variable=\x] plot ({\x}, {exp(-\x*\x/2)});
+		\draw[dashed, SkyBlue] (-1.96,0) -- (-1.96,{exp(-1.96*1.96/2)});
+		\draw[dashed, SkyBlue] (1.96,0) -- (1.96,{exp(-1.96*1.96/2)});
+		\node[below] at (-1.96,-0.05) {$c$};
+		\node[below] at (1.96,-0.05) {$d$};
+		\node at (0,0.45) {$1-\alpha$};
+		\node[above] at (-2.5,0.12) {$\frac{\alpha}{2}$};
+		\node[above] at (2.5,0.12) {$\frac{\alpha}{2}$};
+	\end{tikzpicture}
+\end{minipage}
+
+\begin{knowledge}{2. $\sigma$ 未知，$\mu$ 的估计}
+	
+	取 $G=\dfrac{\bar{X}-\mu}{\sqrt{S^2/n}}\sim t(n-1)$，
+	\[
+	-t_{1-\frac{\alpha}{2}} \leq \frac{\bar{X}-\mu}{\sqrt{S^2/n}} \leq t_{1-\frac{\alpha}{2}},
+	\]
+	\[
+	\bar{X}-t_{1-\frac{\alpha}{2}}\sqrt{\frac{S^2}{n}} \leq \mu \leq \bar{X}+t_{1-\frac{\alpha}{2}}\sqrt{\frac{S^2}{n}}.
+	\]
+	例：12 个轮胎，$n=12$，查 $t_{0.975}(11)$.
+\end{knowledge}
+
+\begin{knowledge}{3. $\mu$ 未知，$\sigma$ 的置信区间}
+	
+	\[
+	P\left(\chi^2_{\frac{\alpha}{2}}(n-1) \leq \frac{(n-1)S^2}{\sigma^2} \leq \chi^2_{1-\frac{\alpha}{2}}(n-1)\right)=1-\alpha.
+	\]
+	$\sigma$ 的置信区间为
+	\[
+	\left[\sqrt{\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}},\ \sqrt{\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)}}\right].
+	\]
+\end{knowledge}
+
+\subsubsection{§6.6.4\quad 大样本置信区间}
+
+\begin{knowledge}{两点分布 $b(1,p)$ 的近似区间}
+	
+	$\bar{X} \approx N\left(p,\frac{p(1-p)}{n}\right)$，$u=\dfrac{\bar{X}-p}{\sqrt{p(1-p)/n}} \approx N(0,1)$.
+	
+	$p$ 的近似置信区间（标准误中 $p$ 用 $\bar{X}$ 代替）：
+	\[
+	\left[\bar{X}-u_{1-\frac{\alpha}{2}}\sqrt{\frac{\bar{X}(1-\bar{X})}{n}},\ \bar{X}+u_{1-\frac{\alpha}{2}}\sqrt{\frac{\bar{X}(1-\bar{X})}{n}}\right].
+	\]
+\end{knowledge}
+
+\subsubsection{§6.6.5\quad 样本量的确定}
+
+\begin{knowledge}{样本量确定}
+	
+	要求置信区间半长不超过 $d$：由 $u_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\leq d$ 解出
+	\[
+	n \geq \left(\frac{u_{1-\frac{\alpha}{2}}\,\sigma}{d}\right)^2.
+	\]
+	对比例，利用 $p(1-p)\leq \frac14$，得 $n \geq \dfrac{u_{1-\frac{\alpha}{2}}^2}{4d^2}$.
+\end{knowledge}
+
+\subsubsection{§6.6.6\quad 两个正态总体的置信区间}
+
+\begin{knowledge}{一、$\mu_1-\mu_2$：$\sigma_1^2,\sigma_2^2$ 已知}
+	
+	$\bar{X}-\bar{Y}\sim N\left(\mu_1-\mu_2,\ \frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}\right)$，$u=\dfrac{(\bar{X}-\bar{Y})-(\mu_1-\mu_2)}{\sqrt{\sigma_1^2/m+\sigma_2^2/n}}\sim N(0,1)$.
+	
+	置信区间为
+	\[
+	\bar{X}-\bar{Y} \pm u_{1-\frac{\alpha}{2}}\sqrt{\frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}}.
+	\]
+\end{knowledge}
+
+\begin{knowledge}{一、$\mu_1-\mu_2$：$\sigma_1^2=\sigma_2^2=\sigma^2$ 未知}
+	
+	$\bar{X}-\bar{Y}\sim N\left(\mu_1-\mu_2,\ \left(\frac1m+\frac1n\right)\sigma^2\right)$.
+	
+	令 $S_w^2=\dfrac{(m-1)S_x^2+(n-1)S_y^2}{m+n-2}$，则 $t=\dfrac{(\bar{X}-\bar{Y})-(\mu_1-\mu_2)}{S_w\sqrt{1/m+1/n}}\sim t(m+n-2)$，
+	
+	置信区间为 $\bar{X}-\bar{Y}\pm t_{1-\frac{\alpha}{2}}(m+n-2)\,S_w\sqrt{\frac1m+\frac1n}$.
+\end{knowledge}
+
+\section{第七章\quad 假设检验}
+\subsection{基本概念与步骤}
+
+\begin{knowledge}{假设检验五步}
+	
+	1$^\circ$ 建立假设：如 $H_0:\theta\in\Theta_0=\{\theta:\theta\geq 100\}$ vs $H_1:\theta\in\Theta_1=\{\theta:\theta<100\}$.
+	
+	2$^\circ$ 选择检验统计量，给出拒绝域形式：$(x_1,\dots,x_n)\in W=\{(x_1,\dots,x_n):\bar{x}\leq c\}$ 时拒绝 $H_0$.
+	
+	3$^\circ$ 选择显著性水平.
+	
+	4$^\circ$ 确定拒绝域.
+	
+	5$^\circ$ 判断.
+\end{knowledge}
+
+\begin{knowledge}{两类错误与显著性水平}
+	
+	第一类错误：$H_0$ 真，但拒绝了.
+	
+	第二类错误：$H_0$ 假，但接受了.
+	
+	设 $H_0:\theta\in\Theta_0$，$H_1:\theta\in\Theta_1$. 若对一切 $\theta\in\Theta_0$，$g(\theta)\leq\alpha$（$g(\theta)=P_\theta(\text{拒绝}H_0)$），称为显著性水平为 $\alpha$ 的显著性检验；控制第一类错误，通常 $\alpha=0.05$.
+\end{knowledge}
+
+\begin{knowledge}{$p$ 值}
+	
+	检验的 $p$ 值：利用样本观测值能够作出拒绝原假设的最小显著性水平.
+	
+	$p\leq\alpha$ 拒；$p>\alpha$ 接受.
+\end{knowledge}
+
+\subsection{单正态总体的 $u$ 检验与 $t$ 检验}
+
+\begin{question}{$u$ 检验例（$\mu_0=15$，$\sigma$ 已知）}
+	
+	若 $H_0$ 成立，$\bar{X}\sim N\left(15,\frac{\sigma^2}{n}\right)$，$u=\dfrac{\bar{X}-15}{\sigma/\sqrt{n}}\sim N(0,1)$.
+	
+	$P(|u|\geq c)=0.05$，$c=u_{1-\frac{\alpha}{2}}=u_{0.975}=1.96$.
+\end{question}
+
+\begin{knowledge}{三组假设与拒绝域}
+	
+	(1) $\sigma$ 已知，进行 $\mu$ 检验，检验统计量 $u=\dfrac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$；
+	
+	(2) $\sigma$ 未知，$t$ 检验，$t=\dfrac{\bar{X}-\mu_0}{S/\sqrt{n}}$.
 	
 	\begin{center}
 		
-		{\LARGE \textbf{数理统计笔记}} \\[0.5cm]
-		{\large {\kaishu 石继楷 \quad 编写}} \\[0.3cm]
-		{\normalsize 2026年9月16日}
-	\end{center}
-	\tableofcontents
-	\newpage
-	
-	\section{第五章\quad 统计量及其分布}
-	\subsection{§5.1\quad 总体与样本}
-	\begin{knowledge}{总体、个体与样本}
-		
-		总体：研究对象的全体.
-		
-		个体：总体的每个成员.
-		
-		样本：从总体中抽取 $X_1, \dots, X_n$，每一个称为样本点.
-		
-		样本容量：$n$.
-		
-		完全样本：每一个具体数值均已知.
-		
-		不完全样本：信息缺失（值 $\to$ 区间）.
-	\end{knowledge}
-	
-	\begin{knowledge}{随机抽样的要求}
-		
-		代表性：同等机会被选入样本.
-		
-		独立性：抽样不影响取值.
-		
-		上述两条要求即 $X_1,\dots,X_n$ 独立同分布，记作 i.i.d.
-	\end{knowledge}
-	
-	\subsection{§5.2\quad 样本数据的整理与显示}
-	\begin{knowledge}{经验分布函数}
-		
-		设样本观测值为 $x_1,\dots,x_n$，排序后为 $x_{(1)} \leq \dots \leq x_{(n)}$，则经验分布函数为
-		\[
-		F_n(x) =
-		\begin{cases}
-			0, & x < x_{(1)}, \\[4pt]
-			\dfrac{k}{n}, & x_{(k)} \leq x < x_{(k+1)},\quad k=1,2,\dots,n-1, \\[4pt]
-			1, & x \geq x_{(n)}.
-		\end{cases}
-		\]
-		或记
-		\[
-		I_i(x) =
-		\begin{cases}
-			1, & x_i \leq x, \\
-			0, & x_i > x,
-		\end{cases}
-		\]
-		则
-		\[
-		F_n(x) = \frac{1}{n} \sum_{i=1}^n I_i(x).
-		\]
-	\end{knowledge}
-	
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{频率分布表与直方图}
-			
-			频率分布表各列：组序、分组区间、组中值、频数、频率、累计频率（累计）.
-			
-			直方图以分组区间为横轴、以频数（或频率/组距）为纵轴，每个矩形的宽为组距、高为频数，用以直观显示样本数据的分布.
-		\end{knowledge}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.8, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-0.3,0) -- (4.6,0) node[right] {$x$};
-			\draw[->, gray!40] (0,-0.2) -- (0,2.6) node[above] {频数};
-			\draw[thick, DarkRed] (0.4,0) rectangle (1.2,1.1);
-			\draw[thick, DarkRed] (1.2,0) rectangle (2.0,2.1);
-			\draw[thick, DarkRed] (2.0,0) rectangle (2.8,0.9);
-			\draw[thick, DarkRed] (2.8,0) rectangle (3.6,0.4);
-			\foreach \t in {0.4,1.2,2.0,2.8,3.6}
-			\draw (\t,0.06) -- (\t,-0.06);
-		\end{tikzpicture}
-	\end{minipage}
-	
-	\subsection{§5.3\quad 统计量及其分布}
-	\begin{knowledge}{统计量与抽样分布}
-		
-		设 $X_1,\dots,X_n$ 为样本，$T(X_1,\dots,X_n)$（不含未知参数）为统计量，其分布称为抽样分布.
-	\end{knowledge}
-	
-	\begin{knowledge}{定理（样本均值的精确分布）}
-		
-		若总体分布为 $N(\mu, \sigma^2)$，则 $\bar{X}$ 的精确分布为
-		\[
-		\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right).
-		\]
-	\end{knowledge}
-	
-	\begin{knowledge}{样本矩、偏度与峰度}
-		
-		$k$ 阶原点矩：$a_k = \dfrac{1}{n} \displaystyle\sum_{i=1}^n X_i^k$.
-		
-		$k$ 阶中心矩：$b_k = \dfrac{1}{n} \displaystyle\sum_{i=1}^n (X_i - \bar{X})^k$.
-		
-		样本偏度：$\hat{\beta}_s = \dfrac{b_3}{b_2^{3/2}}$.
-		
-		样本峰度：$\hat{\beta}_k = \dfrac{b_4}{b_2^2} - 3$.
-	\end{knowledge}
-	
-	\begin{knowledge}{次序统计量}
-		
-		排序后得到的第 $i$ 个观测值记为 $X_{(i)}$.
-		
-		$X_{(1)}$ 为最小次序统计量；$X_{(n)}$ 为最大次序统计量.
-		
-		$(X_{(1)}, \dots, X_{(n)})$ 称为样本次序统计量.
-	\end{knowledge}
-	
-	\begin{knowledge}{单个次序统计量的分布}
-		
-		设总体密度函数为 $p(x)$，分布函数为 $F(x)$，则 $X_{(k)}$ 的密度函数为
-		\[
-		p_k(x) = \frac{n!}{(k-1)!\,(n-k)!} \left[F(x)\right]^{k-1} \left[1-F(x)\right]^{n-k} p(x).
-		\]
-		离散型：
-		\[
-		P(X_{(k)} \leq m) = \sum_{j=k}^n C_n^j \left[F(m)\right]^j \left[1-F(m)\right]^{n-j},
-		\]
-		特别地，
-		\[
-		P(X_{(n)} \leq m) = \left[F(m)\right]^n, \quad P(X_{(n)} = m) = \left[F(m)\right]^n - \left[F(m^-)\right]^n,
-		\]
-		\[
-		P(X_{(1)} = m) = \left[1-F(m^-)\right]^n - \left[1-F(m)\right]^n.
-		\]
-	\end{knowledge}
-	
-	\begin{knowledge}{中位数与 $p$ 分位数}
-		
-		中位数：
-		\[
-		m_{0.5} =
-		\begin{cases}
-			X_{\left(\frac{n+1}{2}\right)}, & n \text{ 为奇数}, \\[8pt]
-			\dfrac{1}{2}\left(X_{\left(\frac{n}{2}\right)} + X_{\left(\frac{n}{2}+1\right)}\right), & n \text{ 为偶数}.
-		\end{cases}
-		\]
-		$p$ 分位数（$0<p<1$）：
-		\[
-		m_p =
-		\begin{cases}
-			X_{([np]+1)}, & np \text{ 不是整数}, \\[6pt]
-			\dfrac{1}{2}\left(X_{(np)} + X_{(np+1)}\right), & np \text{ 是整数},
-		\end{cases}
-		\]
-		其中 $[\cdot]$ 取整数部分；$np$ 不是整数时取 $[np]+1$，即向上取整.
-	\end{knowledge}
-	
-	\begin{knowledge}{定理（$p$ 分位数的渐近分布）}
-		
-		\[
-		m_p \sim N\left(x_p,\ \frac{p(1-p)}{n \cdot p^2(x_p)}\right),
-		\]
-		其中 $x_p$ 为总体的 $p$ 分位数，$p(\cdot)$ 为总体密度函数. 特别地，中位数：
-		\[
-		m_{0.5} \sim N\left(x_{0.5},\ \frac{1}{4n \cdot p^2(x_{0.5})}\right).
-		\]
-	\end{knowledge}
-	
-	\subsection{五数概括与箱线图}
-	\begin{minipage}[t]{0.7\textwidth}
-		
-		\begin{knowledge}{五数概括}
-			
-			下列五个数
-			\[
-			X_{(1)},\quad m_{0.25},\quad m_{0.5},\quad m_{0.75},\quad X_{(n)},
-			\]
-			即
-			\[
-			X_{\min},\quad Q_1,\quad m_{0.5}\ (Q_2),\quad Q_3,\quad X_{\max},
-			\]
-			称为五数概括.
-		\end{knowledge}
-		
-		\begin{knowledge}{箱线图}
-			
-			箱体自 $Q_1$ 画到 $Q_3$，箱内竖线为中位数 $m_{0.5}$；两侧须分别延伸至 $X_{\min}$ 与 $X_{\max}$. 箱线图可快速读出数据的中心、散布与对称性.
-		\end{knowledge}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.3\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=0.85, baseline=(current bounding box.north)]
-			\draw[->, gray!40] (-0.4,0) -- (6.2,0) node[right] {$x$};
-			\foreach \t in {0.5,1.8,2.9,4.0,5.4}
-			\draw[thick] (\t,0.12) -- (\t,-0.12);
-			\draw[thick, DarkRed] (0.5,0.5) -- (1.8,0.5);
-			\draw[thick, DarkRed] (4.0,0.5) -- (5.4,0.5);
-			\draw[thick, DarkRed] (1.8,0.15) rectangle (4.0,0.85);
-			\draw[thick, DarkRed] (2.9,0.15) -- (2.9,0.85);
-			\node[below] at (0.5,-0.18) {$X_{\min}$};
-			\node[below] at (1.8,-0.18) {$Q_1$};
-			\node[below] at (2.9,-0.18) {$m_{0.5}$};
-			\node[below] at (4.0,-0.18) {$Q_3$};
-			\node[below] at (5.4,-0.18) {$X_{\max}$};
-		\end{tikzpicture}
-	\end{minipage}
-	
-	\subsection{§5.4\quad 三大抽样分布}
-	
-	\begin{minipage}[t]{0.5\textwidth}
-		
-		\begin{knowledge}{$\chi^2$ 分布（卡方分布）}
-			
-			设 $X_1,\dots,X_n$ 独立同分布于 $N(0,1)$，则统计量
-			\[
-			\chi^2 = X_1^2 + \dots + X_n^2 \sim \chi^2(n),
-			\]
-			其中 $n$ 称为自由度. 其密度函数为
-			\[
-			p(y) = \frac{1}{\Gamma\left(\frac{n}{2}\right) 2^{\frac{n}{2}}} \, y^{\frac{n}{2}-1} e^{-\frac{y}{2}}, \quad y>0.
-			\]
-			期望 $=$ 自由度 $= n$；方差 $= 2n$.
-		\end{knowledge}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.5\textwidth}
-		
-		\centering
-		\begin{tikzpicture}[scale=1.3, baseline=(current bounding box.north)]
-			% chi2
-			\begin{scope}[shift={(0,0)}]
-				\draw[->, gray!40] (-0.3,0) -- (4.3,0) node[right] {$y$};
-				\draw[->, gray!40] (0,-0.2) -- (0,1.5) node[above] {$p(y)$};
-				\draw[thick, DarkRed, domain=0.01:4, smooth, samples=60, variable=\y] plot ({\y}, {exp(-\y/2)});
-				\draw[thick, SkyBlue, domain=0:4, smooth, samples=60, variable=\y] plot ({\y}, {0.5*\y*exp(-\y/2)});
-				\draw[thick, DarkGreen, domain=0:4, smooth, samples=60, variable=\y] plot ({\y}, {0.125*\y*\y*exp(-\y/2)});
-				\node[right, DarkRed] at (2.4,0.6) {$n=2$};
-				\node[right, SkyBlue] at (2.8,0.4) {$n=4$};
-				\node[right, DarkGreen] at (3.2,0.28) {$n=6$};
-				\node[above] at (3.6,0.95) {$\chi^2(n)$};
-			\end{scope}
-			% t
-			\begin{scope}[shift={(0,-2.3)}]
-				\draw[->, gray!40] (-3,0) -- (3,0) node[right] {$y$};
-				\draw[->, gray!40] (0,-0.2) -- (0,1.3) node[above] {$p(y)$};
-				\draw[thick, DarkRed, domain=-2.8:2.8, smooth, samples=60, variable=\y] plot ({\y}, {0.35/(1+\y*\y)});
-				\draw[thick, SkyBlue, domain=-2.8:2.8, smooth, samples=60, variable=\y] plot ({\y}, {0.8*exp(-\y*\y/2)});
-				\node[right, DarkRed] at (1.7,0.1) {$t(1)$};
-				\node[right, SkyBlue] at (1.9,0.4) {$n\to\infty$};
-				\node[above] at (2.4,0.95) {$t(n)$};
-			\end{scope}
-			% F
-			\begin{scope}[shift={(0,-4.6)}]
-				\draw[->, gray!40] (-0.3,0) -- (4.3,0) node[right] {$y$};
-				\draw[->, gray!40] (0,-0.2) -- (0,1.5) node[above] {$p(y)$};
-				\draw[thick, DarkRed, domain=0.03:4, smooth, samples=80, variable=\y] plot ({\y}, {0.55*(1+\y)^(-2.2)});
-				\draw[thick, SkyBlue, domain=0:4, smooth, samples=80, variable=\y] plot ({\y}, {2.2*\y*(1+0.7*\y)^(-4.5)});
-				\node[right, DarkRed] at (2.4,0.3) {$m$ 较小};
-				\node[right, SkyBlue] at (2.6,0.2) {$m$ 较大};
-				\node[above] at (3.5,0.95) {$F(m,n)$};
-			\end{scope}
-		\end{tikzpicture}
-	\end{minipage}
-	
-	\begin{knowledge}{$F$ 分布}
-		
-		设 $Y_1,\dots,Y_m$ 与 $X_1,\dots,X_n$ 相互独立且均服从 $N(0,1)$，则
-		\[
-		F = \frac{\left(Y_1^2 + \dots + Y_m^2\right)/m}{\left(X_1^2 + \dots + X_n^2\right)/n} \sim F(m,n),
-		\]
-		其中 $m$ 为分子自由度，$n$ 为分母自由度. 密度函数为
-		\[
-		p(y) = \frac{\Gamma\left(\frac{m+n}{2}\right)}{\Gamma\left(\frac{m}{2}\right)\Gamma\left(\frac{n}{2}\right)} \left(\frac{m}{n}\right)^{\frac{m}{2}} y^{\frac{m}{2}-1} \left(1+\frac{m}{n}y\right)^{-\frac{m+n}{2}}, \quad y>0.
-		\]
-		当 $n>2$ 时 $E(X)=\dfrac{n}{n-2}$；当 $n>4$ 时 $\operatorname{Var}(X)=\dfrac{2n^2(m+n-2)}{m(n-2)^2(n-4)}$.
-		
-		等价地，若 $X_1 \sim \chi^2(m)$，$X_2 \sim \chi^2(n)$ 且相互独立，则 $F = \dfrac{X_1/m}{X_2/n} \sim F(m,n)$（分子自由度在上，分母自由度在下）.
-		
-		分位数关系：
-		\[
-		F_\alpha(n,m) = \frac{1}{F_{1-\alpha}(m,n)}.
-		\]
-	\end{knowledge}
-	
-	\begin{knowledge}{$t$ 分布}
-		
-		设 $X_1$ 与 $X_2$ 独立，$X_1$ 服从标准正态，$X_2 \sim \chi^2(n)$，则
-		\[
-		t = \frac{X_1}{\sqrt{X_2/n}} \sim t(n),
-		\]
-		自由度为 $n$. 密度函数为
-		\[
-		p(y) = \frac{\Gamma\left(\frac{n+1}{2}\right)}{\sqrt{n\pi}\,\Gamma\left(\frac{n}{2}\right)} \left(1+\frac{y^2}{n}\right)^{-\frac{n+1}{2}}.
-		\]
-		当 $n>1$ 时 $E(X)=0$；当 $n>2$ 时 $\operatorname{Var}(X)=\dfrac{n}{n-2}$.
-	\end{knowledge}
-	
-	\begin{knowledge}{定理（$\bar{X}$ 与 $s^2$ 相互独立）}
-		
-		设 $X_1,\dots,X_n$ 来自 $N(\mu,\sigma^2)$，则 $\bar{X}$ 与 $s^2$ 相互独立，且
-		\[
-		\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right), \quad \frac{(n-1)s^2}{\sigma^2} \sim \chi^2(n-1).
-		\]
-	\end{knowledge}
-	
-	\begin{knowledge}{推论（$F$ 统计量的构造）}
-		
-		设 $X_1,\dots,X_m$ 来自 $N(\mu_1,\sigma_1^2)$，$Y_1,\dots,Y_n$ 来自 $N(\mu_2,\sigma_2^2)$，两样本相互独立. 记
-		\[
-		s_x^2 = \frac{1}{m-1}\sum_{i=1}^m (X_i-\bar{X})^2, \quad \bar{X} = \frac{1}{m}\sum_{i=1}^m X_i,
-		\]
-		$s_y^2$，$\bar{Y}$ 类似定义，则
-		\[
-		F = \frac{s_x^2/\sigma_1^2}{s_y^2/\sigma_2^2} \sim F(m-1, n-1).
-		\]
-	\end{knowledge}
-	
-	\begin{knowledge}{推论（$t$ 统计量的构造）}
-		
-		设 $X_1,\dots,X_n$ 来自 $N(\mu,\sigma^2)$，$\bar{X}$ 为样本均值，$s$ 为样本标准差，则
-		\[
-		t = \frac{\sqrt{n}\,(\bar{X}-\mu)}{s} \sim t(n-1).
-		\]
-	\end{knowledge}
-	
-	\subsection{§5.5\quad 充分统计量}
-	
-	\begin{knowledge}{充分统计量的定义}
-		
-		设总体分布函数为 $F(x;\theta)$. 若条件概率
-		\[
-		P(X_1=x_1,\ X_2=x_2,\ \dots,\ X_n=x_n \mid T=t)
-		\]
-		与 $\theta$ 无关，则称 $T=T(X_1,\dots,X_n)$ 为 $\theta$ 的充分统计量.
-	\end{knowledge}
-	
-	\begin{question}{判定：总体 $b(1,\theta)$，$T=\sum_{i=1}^n X_i$}
-		
-		记 $t=x_1+\cdots+x_n$. 由独立性且 $T\sim b(n,\theta)$：
-		\[
-		P(X_1=x_1,\dots,X_n=x_n \mid T=t) = \frac{\prod_{i=1}^{n-1} P(X_i=x_i)\cdot P\Big(X_n=t-\sum_{i=1}^{n-1}x_i\Big)}{P\Big(\sum_{i=1}^n X_i=t\Big)}
-		\]
-		\[
-		= \frac{\prod_{i=1}^{n-1}\theta^{x_i}(1-\theta)^{1-x_i}\cdot \theta^{\,t-\sum_{i=1}^{n-1}x_i}\,(1-\theta)^{1-t+\sum_{i=1}^{n-1}x_i}}{C_n^t\,\theta^t(1-\theta)^{n-t}} = \frac{1}{C_n^t},
-		\]
-		与 $\theta$ 无关，故 $T$ 为 $\theta$ 的充分统计量.
-	\end{question}
-	
-	\begin{question}{正态总体 $N(\mu,1)$：$T=\bar{X}$ 是 $\mu$ 的充分统计量}
-		
-		$p(x)=\dfrac{1}{\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2}}$，故
-		\[
-		p(x_1,\dots,x_n)=\left(\frac{1}{\sqrt{2\pi}}\right)^n \exp\left\{-\frac{\sum_{i=1}^n (x_i-\mu)^2}{2}\right\}.
-		\]
-		作变换 $x_n=nt-\sum_{i=1}^{n-1}x_i$（雅可比行列式 $|J|=n$），得 $(X_1,\dots,X_{n-1},T)$ 的联合密度
-		\[
-		p(x_1,\dots,x_{n-1},t)=n\,(2\pi)^{-\frac{n}{2}} \exp\left\{-\frac{1}{2}\left[\sum_{i=1}^{n-1}(x_i-\mu)^2+\Big(nt-\sum_{i=1}^{n-1}x_i-\mu\Big)^2\right]\right\};
-		\]
-		又 $T\sim N\Big(\mu,\dfrac1n\Big)$，边缘密度为
-		\[
-		p_T(t)=\left(\frac{2\pi}{n}\right)^{-\frac12}\exp\left\{-\frac{n}{2}(t-\mu)^2\right\}.
-		\]
-		两式相除（即给定 $T=t$ 的条件密度）不含 $\mu$，故 $T=\bar{X}$ 是 $\mu$ 的充分统计量.
-	\end{question}
-	
-	\begin{knowledge}{均匀总体 $U(0,\theta)$：$T=X_{(n)}$ 充分}
-		
-		$p(x)=\dfrac1\theta\,\mathbf{1}_{\{0<x<\theta\}}$，故
-		\[
-		p(x_1)\cdots p(x_n)=\left(\frac1\theta\right)^n \mathbf{1}_{\{0<x_{(n)}<\theta\}}.
-		\]
-		取 $T=X_{(n)}$，$g(t,\theta)=\left(\dfrac1\theta\right)^n \mathbf{1}_{\{t<\theta\}}$，$h(x)=1$，由因子分解定理知 $T$ 是 $\theta$ 的充分统计量.
-	\end{knowledge}
-	
-	\begin{knowledge}{定理（因子分解定理）}
-		
-		设总体概率函数为 $f(x;\theta)$，则 $T=T(X_1,\dots,X_n)$ 是充分统计量 $\iff$ 存在 $g(t,\theta)$ 与 $h(x_1,\dots,x_n)$，使得对任意 $\theta$ 及 $x_1,\dots,x_n$，有
-		\[
-		f(x_1,\dots,x_n;\theta)=g\big(T(x_1,\dots,x_n),\,\theta\big)\cdot h(x_1,\dots,x_n).
-		\]
-	\end{knowledge}
-	
-	\begin{question}{正态总体 $N(\mu,\sigma^2)$，$\theta=(\mu,\sigma^2)$}
-		
-		联合密度
-		\[
-		p(x_1,\dots,x_n;\theta)=\left(\frac{1}{\sqrt{2\pi}\,\sigma}\right)^n \exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n x_i^2+\frac{\mu}{\sigma^2}\sum_{i=1}^n x_i-\frac{n\mu^2}{2\sigma^2}\right\}.
-		\]
-		取 $T=(T_1,T_2)=\Big(\sum_{i=1}^n X_i,\ \sum_{i=1}^n X_i^2\Big)$，$h(x)=1$，
-		\[
-		g(t_1,t_2)=\left(\frac{1}{\sqrt{2\pi}\,\sigma}\right)^n \exp\left\{-\frac{1}{2\sigma^2}t_2+\frac{\mu}{\sigma^2}t_1-\frac{n\mu^2}{2\sigma^2}\right\},
-		\]
-		则 $T$ 是 $\theta$ 的充分统计量.
-	\end{question}
-	
-	\begin{knowledge}{似然函数与分解技巧}
-		
-		似然函数：$L(\theta;x_1,\dots,x_n)=\prod_{i=1}^n p(x_i;\theta)$.
-		
-		分解技巧：令与 $\theta$ 有关的 $x$ 的代数式为 $T$；$g(T,\theta)$ 取其余只含 $T$ 与 $\theta$ 的因子；$h(x)$ 取范围示性函数 $\prod_{i=1}^n \mathbf{1}_{\{x_i\in\text{范围}\}}$.
-	\end{knowledge}
-	
-	\section{第六章\quad 参数估计}
-	\subsection{§6.1\quad 无偏性与有效性}
-	
-	\begin{knowledge}{无偏估计}
-		
-		$E_\theta(\hat\theta)=\theta$.
-	\end{knowledge}
-	
-	\begin{knowledge}{有效性}
-		
-		前提为无偏估计；$\operatorname{Var}$ 越小越有效.
-		
-		常用恒等式：$E(X^2)=\operatorname{Var}(X)+E^2(X)$.
-	\end{knowledge}
-	
-	\subsection{§6.2\quad 矩估计与相合性}
-	
-	\begin{knowledge}{矩估计步骤}
-		
-		1$^\circ$ 写 $E(X)$；两参数再写 $\operatorname{Var}(X)$，$E(X^2)$.
-		
-		2$^\circ$ 反解：把参数解成矩的函数 $\theta=f[E(X)]$；两参数就建立方程组.
-		
-		3$^\circ$ 替换：$E(X)\to\bar{X}$，$\operatorname{Var}(X)\to m_2=\dfrac1n\sum_{i=1}^n (X_i-\bar{X})^2$，得 $\hat\theta=f(\bar{X})$.
-	\end{knowledge}
-	
-	\begin{center}
-		
-		\begin{tabular}{lcc}
+		\begin{tabular}{ccc}
 			\toprule
-			分布 & $E(X)$ & $\operatorname{Var}(X)$ \\
+			原假设 $H_0$ & 备择假设 $H_1$ & 拒绝域（$u$ 检验） \\
 			\midrule
-			指数 $E(\lambda)$ & $\dfrac1\lambda$ & $\dfrac{1}{\lambda^2}$ \\[6pt]
-			均匀 $U(a,b)$ & $\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\[6pt]
-			均匀 $U(0,\theta)$ & $\dfrac\theta2$ & $\dfrac{\theta^2}{12}$ \\[6pt]
-			二项 $b(m,p)$ & $mp$ & $mp(1-p)$ \\[6pt]
-			负二项 $NB(r,\theta)$ & $\dfrac r\theta$ & $\dfrac{r(1-\theta)}{\theta^2}$ \\[6pt]
-			泊松 $P(\lambda)$ & $\lambda$ & $\lambda$ \\
+			$\mu\leq\mu_0$ & $\mu>\mu_0$ & $u\geq u_{1-\alpha}$ \\
+			$\mu\geq\mu_0$ & $\mu<\mu_0$ & $u\leq u_{\alpha}$ \\
+			$\mu=\mu_0$ & $\mu\neq\mu_0$ & $|u|\geq u_{1-\frac{\alpha}{2}}$ \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
 	
-	附：$\int_0^1 x^a\,dx=\dfrac{1}{a+1}$；给了 $P$ 先用 $\Sigma$ 或 $\int$ 算 $E$，然后反解.
+	\begin{center}
+		
+		\begin{tabular}{ccc}
+			\toprule
+			原假设 $H_0$ & 备择假设 $H_1$ & 拒绝域（$t$ 检验） \\
+			\midrule
+			$\mu\leq\mu_0$ & $\mu>\mu_0$ & $t\geq t_{1-\alpha}(n-1)$ \\
+			$\mu\geq\mu_0$ & $\mu<\mu_0$ & $t\leq t_{\alpha}(n-1)$ \\
+			$\mu=\mu_0$ & $\mu\neq\mu_0$ & $|t|\geq t_{1-\frac{\alpha}{2}}(n-1)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{knowledge}
+
+\subsection{双正态总体的均值检验}
+
+\begin{knowledge}{$\sigma_1^2,\sigma_2^2$ 已知：$u$ 检验}
 	
-	\begin{knowledge}{相合性与证明步骤}
-		
-		证明 $\hat\theta_n$ 是相合估计：
-		
-		1$^\circ$ 算 $E(\hat\theta_n)$，$\operatorname{Var}(\hat\theta_n)$；
-		
-		2$^\circ$ 证 $\lim_{n\to\infty} E(\hat\theta_n)=\theta$，$\lim_{n\to\infty}\operatorname{Var}(\hat\theta_n)=0$；
-		
-		则 $\lim_{n\to\infty} P(|\hat\theta_n-\theta|\geq\varepsilon)=0$，即 $\hat\theta_n$ 相合.
-		
-		矩估计一般都相合.
-	\end{knowledge}
+	$\bar{X}-\bar{Y}\sim N\left(\mu_1-\mu_2,\ \frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}\right)$，检验统计量
+	\[
+	u=\frac{\bar{X}-\bar{Y}}{\sqrt{\frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}}}\sim N(0,1)\quad(H_0:\mu_1=\mu_2\ \text{下}).
+	\]
+	拒绝域与单正态总体 $u$ 检验相同.
+\end{knowledge}
+
+\begin{knowledge}{$\sigma_1^2=\sigma_2^2=\sigma^2$ 未知：$t$ 检验}
 	
-	\begin{question}{$U(0,\theta)$：$X_{(n)}$ 是 $\theta$ 的相合估计}
+	\[
+	T=\frac{\bar{X}-\bar{Y}}{S_w\sqrt{\frac1m+\frac1n}}\sim t(m+n-2),
+	\]
+	\[
+	S_w=\sqrt{\frac{1}{m+n-2}\left[\sum_{i=1}^m (X_i-\bar{X})^2+\sum_{i=1}^n (Y_i-\bar{Y})^2\right]}.
+	\]
+	
+	\begin{center}
 		
-		$X_{(n)}$ 的密度：
+		\begin{tabular}{cc}
+			\toprule
+			备择假设 $H_1$ & 拒绝域 \\
+			\midrule
+			$\mu_1>\mu_2$ & $T\geq t_{1-\alpha}(m+n-2)$ \\
+			$\mu_1<\mu_2$ & $T\leq t_{\alpha}(m+n-2)$ \\
+			$\mu_1\neq\mu_2$ & $|T|\geq t_{1-\frac{\alpha}{2}}(m+n-2)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{knowledge}
+
+\subsection{正态总体方差的检验}
+
+\begin{knowledge}{单个正态总体方差：$\chi^2$ 检验}
+	
+	检验统计量 $\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}$（$H_0:\sigma^2=\sigma_0^2$ 下 $\sim\chi^2(n-1)$）.
+	
+	\begin{center}
+		
+		\begin{tabular}{cc}
+			\toprule
+			备择假设 $H_1$ & 拒绝域 \\
+			\midrule
+			$\sigma^2>\sigma_0^2$ & $\chi^2\geq\chi^2_{1-\alpha}(n-1)$ \\
+			$\sigma^2<\sigma_0^2$ & $\chi^2\leq\chi^2_{\alpha}(n-1)$ \\
+			$\sigma^2\neq\sigma_0^2$ & $\chi^2\leq\chi^2_{\frac{\alpha}{2}}(n-1)$ 或 $\chi^2\geq\chi^2_{1-\frac{\alpha}{2}}(n-1)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{knowledge}
+
+\begin{knowledge}{两个正态总体方差比：$F$ 检验}
+	
+	检验统计量 $F=\dfrac{S_x^2}{S_y^2}$（$H_0:\sigma_1^2=\sigma_2^2$ 下 $\sim F(m-1,n-1)$）.
+	
+	\begin{center}
+		
+		\begin{tabular}{cc}
+			\toprule
+			备择假设 $H_1$ & 拒绝域 \\
+			\midrule
+			$\sigma_1^2>\sigma_2^2$ & $F\geq F_{1-\alpha}(m-1,n-1)$ \\
+			$\sigma_1^2<\sigma_2^2$ & $F\leq F_{\alpha}(m-1,n-1)$ \\
+			$\sigma_1^2\neq\sigma_2^2$ & $F\leq F_{\frac{\alpha}{2}}(m-1,n-1)$ 或 $F\geq F_{1-\frac{\alpha}{2}}(m-1,n-1)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{knowledge}
+
+\subsection{§7.3\quad 其他分布参数的假设检验}
+
+\begin{knowledge}{指数分布均值的检验}
+	
+	设总体 $\sim E\left(\frac1\theta\right)$，$\theta$ 为均值. $H_0:\theta=\theta_0$ 下
+	\[
+	\chi^2=\frac{2n\bar{X}}{\theta_0}\sim\chi^2(2n).
+	\]
+	拒绝域：
+	\[
+	\begin{aligned}
+		W_1&=\{\chi^2\geq\chi^2_{1-\alpha}(2n)\},\\
+		W_2&=\{\chi^2\leq\chi^2_{\alpha}(2n)\},\\
+		W_3&=\{\chi^2\leq\chi^2_{\frac{\alpha}{2}}(2n)\ \text{或}\ \chi^2\geq\chi^2_{1-\frac{\alpha}{2}}(2n)\}.
+	\end{aligned}
+	\]
+\end{knowledge}
+
+\begin{minipage}[t]{0.7\textwidth}
+	
+	\begin{question}{比率 $p$ 的检验（$p$ 值法，例 $n=20$，观测 $T=7$）}
+		
+		双侧 $p$ 值：
 		\[
-		p_n(x)=\frac{n!}{(n-1)!\,(n-n)!}\,[F(x)]^{n-1}p(x)=n\left(\frac{x}{\theta}\right)^{n-1}\cdot\frac1\theta=\frac{n\,x^{n-1}}{\theta^n},\quad 0<x<\theta.
+		p=2\min\{P(T\geq 7),\ P(T\leq 7)\},
 		\]
+		其中（$H_0$ 下 $p=p_0$，$T\sim b(20,p_0)$）
 		\[
-		E(\hat\theta)=\int_0^\theta x\,p_n(x)\,dx=\frac{n}{n+1}\,\theta \to \theta.
+		P(T\leq 7)=\sum_{k=0}^{7}C_{20}^k\,p_0^k(1-p_0)^{20-k}.
 		\]
-		\[
-		E(\hat\theta^2)=\int_0^\theta x^2\,p_n(x)\,dx=\frac{n}{n+2}\,\theta^2.
-		\]
-		\[
-		\operatorname{Var}(\hat\theta)=\frac{n}{n+2}\,\theta^2-\left(\frac{n}{n+1}\,\theta\right)^2=\frac{n}{(n+1)^2(n+2)}\,\theta^2 \to 0.
-		\]
-		$\therefore X_{(n)}$ 是 $\theta$ 的相合估计.
+		判断：$p<\alpha$ 拒绝；$p\geq\alpha$ 接受.
 	\end{question}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
 	
-	\begin{knowledge}{定理（连续映射保持相合性）}
-		
-		若 $\hat\theta_{n1},\dots,\hat\theta_{nk}$ 分别是 $\theta_1,\theta_2,\dots,\theta_k$ 的相合估计，$\eta=g(\theta_1,\dots,\theta_k)$ 为连续函数，则
-		\[
-		\hat\eta_n=g(\hat\theta_{n1},\dots,\hat\theta_{nk})
-		\]
-		是 $\eta$ 的相合估计.
-	\end{knowledge}
+	\centering
+	\begin{tikzpicture}[scale=0.7, baseline=(current bounding box.north)]
+		\draw[->, gray!40] (-3.2,0) -- (3.2,0) node[right] {$T$};
+		\draw[->, gray!40] (0,-0.2) -- (0,1.3) node[above] {$p$};
+		\fill[LightPink] (-3,0) -- plot[domain=-3:-1.5, smooth, samples=40, variable=\x] ({\x}, {exp(-\x*\x/2)}) -- (-1.5,0) -- cycle;
+		\fill[LightPink] (1.5,0) -- plot[domain=1.5:3, smooth, samples=40, variable=\x] ({\x}, {exp(-\x*\x/2)}) -- (3,0) -- cycle;
+		\draw[thick, DarkRed, domain=-3:3, smooth, samples=80, variable=\x] plot ({\x}, {exp(-\x*\x/2)});
+		\draw[dashed, SkyBlue] (-1.5,0) -- (-1.5,{exp(-1.5*1.5/2)});
+		\draw[dashed, SkyBlue] (1.5,0) -- (1.5,{exp(-1.5*1.5/2)});
+		\node[above] at (-2.3,0.12) {$\frac{p}{2}$};
+		\node[above] at (2.3,0.12) {$\frac{p}{2}$};
+		\node[below] at (-1.5,-0.05) {$-t$};
+		\node[below] at (1.5,-0.05) {$t$};
+	\end{tikzpicture}
+\end{minipage}
+
+\begin{knowledge}{大样本的检验}
 	
-	\subsection{§6.3\quad 最大似然估计（MLE）与EM算法}
-	
-	\begin{knowledge}{似然函数与MLE步骤}
-		
-		似然函数：$L(\theta)=\prod_{i=1}^n p(x_i;\theta)$.
-		
-		1$^\circ$ 写似然：$L(\theta)=\prod_{i=1}^n p(x_i;\theta)$，离散用 $P(X=x_i)$.
-		
-		2$^\circ$ 写出参数约束.
-		
-		3$^\circ$ 取对数：$\ln L=\sum_{i=1}^n \ln p(x_i;\theta)$.
-		
-		4$^\circ$ 求导置 $0$：$\dfrac{d\ln L}{d\theta}=0$；多参数时用 $\dfrac{\partial}{\partial\theta_j}$ 联立.
-	\end{knowledge}
-	
-	\begin{knowledge}{不变性}
-		
-		若 $\hat\theta$ 是 $\theta$ 的 MLE，则 $g(\hat\theta)$ 是 $g(\theta)$ 的 MLE.
-	\end{knowledge}
-	
-	\begin{knowledge}{带约束求MLE（均匀分布型）}
-		
-		$X>\theta \implies \theta\leq X_{(1)}$；
-		
-		$\theta<X<2\theta \implies \dfrac{X_{(n)}}{2}\leq\theta\leq X_{(1)}$.
-		
-		当似然关于 $\theta$ 单调时，MLE 在约束区间的端点处取得.
-	\end{knowledge}
-	
-	
-	
+	检验统计量（检验均值）：
+	\[
+	u=\frac{\sqrt{n}\,(\bar{X}-\theta_0)}{\sqrt{\sigma^2(\hat\theta)}}\ \xrightarrow{\ \text{近似}\ }\ N(0,1),
+	\]
+	其中 $\sigma^2(\hat\theta)$ 为用估计代入的（渐近）方差. 拒绝域：
+	\[
+	u\geq u_{1-\alpha};\qquad u\leq u_{\alpha};\qquad |u|\geq u_{1-\frac{\alpha}{2}}.
+	\]
+\end{knowledge}
+
+
+
 \end{document}
